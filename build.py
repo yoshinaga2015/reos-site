@@ -3,6 +3,7 @@
 content/<slug>/ の記事(index.md・meta.json・画像)と pages/ の固定ページから、docs/ に静的なHTMLを書き出す。
 GitHub Pages は main ブランチの docs/ を公開する。記事を置くのは公開の門番(reos-harness/src/publish_gate.py)だけ。
 使い方: build.py [--out docs]"""
+import hashlib
 import argparse, datetime as dt, html, json, re, shutil
 from pathlib import Path
 
@@ -96,6 +97,9 @@ def body_without_title(text):
     return re.sub(r"^#\s+.+\n", "", text.lstrip(), count=1)
 
 # ---------- ページの型 ----------
+# スタイルシートを直したとき、ブラウザに残った古いものを使わせないため、中身のハッシュをURLに付ける
+CSS_VER = hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
+
 def page(title, body, *, desc="", path="/", image="", kind="website", extra_head=""):
     full_title = title if title == SITE["title"] else f"{title} | {SITE['title']}"
     url = BASE + path
@@ -115,7 +119,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <link rel="alternate" type="application/atom+xml" title="{SITE['title']}" href="{PATH}/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{PATH}/style.css">
+<link rel="stylesheet" href="{PATH}/style.css?v={CSS_VER}">
 {extra_head}
 </head>
 <body>
