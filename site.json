@@ -1,0 +1,8 @@
+{
+  "title": "reos",
+  "base_url": "https://yoshinaga2015.github.io/reos-site",
+  "tagline": "公表の前に推定を出し、あとで答え合わせする不動産データの記録",
+  "intro": "国の不動産取引データから、市区町村ごとの中古マンションの価格を、国の公表より前に推定して公開しています。公表されたら答え合わせをして、外れも含めて載せます。収益物件の書類や指標の読み方の解説も置いています。",
+  "prereg_url": "https://github.com/yoshinaga2015/reos-preregistrations",
+  "footer": "このサイトの記事は、AIのbotが書き、別の編集長botのレビューを通ったものを自動で公開しています。投資の助言ではありません。"
+}

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""reos のサイトを作る(ADR-0031)。依存なし(Python 3.10以上の標準ライブラリだけ)。
+content/<slug>/ の記事(index.md・meta.json・画像)と pages/ の固定ページから、docs/ に静的なHTMLを書き出す。
+GitHub Pages は main ブランチの docs/ を公開する。記事を置くのは公開の門番(reos-harness/src/publish_gate.py)だけ。
+使い方: build.py [--out docs]"""
+import argparse, datetime as dt, html, json, re, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+BASE = SITE["base_url"].rstrip("/")            # 例 https://yoshinaga2015.github.io/reos-site
+PATH = "/" + BASE.split("://", 1)[1].split("/", 1)[1] if BASE.count("/") > 2 else ""   # 例 /reos-site
+KIND = {"market": "相場の記録", "answer": "答え合わせ", "seo": "書類と指標の解説"}
+
+# ---------- Markdown(記事で使う範囲だけ) ----------
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", lambda m: f'<img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy">', s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|[^)\s:]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"(?<![\"'=>])(https?://[^\s<>()（）、。」]+)", r'<a href="\1">\1</a>', s)   # むき出しのURL
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    return s
+
+def md(text):
+    """見出し(#〜###)、段落、太字、リンク、画像、箇条書き(- と 1.)、引用(>)、表(|)、コード(`)。HTMLコメントは消す。"""
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    lines, out, i = text.splitlines(), [], 0
+    def para(buf):
+        if buf: out.append("<p>" + "<br>".join(inline(x) for x in buf) + "</p>")
+    buf = []
+    while i < len(lines):
+        l = lines[i].rstrip()
+        if not l.strip():
+            para(buf); buf = []; i += 1; continue
+        m = re.match(r"^(#{1,3})\s+(.*)", l)
+        if m:
+            para(buf); buf = []
+            n = len(m.group(1)); hid = re.sub(r"\s+", "-", re.sub(r"[^\w\s\-ぁ-んァ-ヶ一-龠ー]", "", m.group(2))).strip("-")
+            out.append(f'<h{n} id="{html.escape(hid)}">{inline(m.group(2))}</h{n}>'); i += 1; continue
+        if re.match(r"^!\[[^\]]*\]\([^)]+\)\s*$", l.strip()):
+            para(buf); buf = []; out.append(f"<figure>{inline(l.strip())}</figure>"); i += 1; continue
+        if l.lstrip().startswith(">"):
+            para(buf); buf = []; q = []
+            while i < len(lines) and lines[i].lstrip().startswith(">"):
+                q.append(lines[i].lstrip()[1:].strip()); i += 1
+            out.append("<blockquote>" + md("\n".join(q)) + "</blockquote>"); continue
+        if l.lstrip().startswith("|"):
+            para(buf); buf = []; rows = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")]); i += 1
+            head, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-{2,}:?", c) for c in r if c)]
+            t = "<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+            t += "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody>"
+            out.append(f'<div class="table"><table>{t}</table></div>'); continue
+        m = re.match(r"^\s*(-|\d+\.)\s+", l)
+        if m:
+            para(buf); buf = []; tag = "ol" if m.group(1) != "-" else "ul"; items = []
+            while i < len(lines) and re.match(r"^\s*(-|\d+\.)\s+", lines[i]):
+                items.append(re.sub(r"^\s*(-|\d+\.)\s+", "", lines[i].rstrip())); i += 1
+                while i < len(lines) and lines[i].startswith("  ") and lines[i].strip() and not re.match(r"^\s*(-|\d+\.)\s+", lines[i]):
+                    items[-1] += " " + lines[i].strip(); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>"); continue
+        buf.append(l.strip()); i += 1
+    para(buf)
+    return "\n".join(out)
+
+def plain(text):
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    for l in text.splitlines():
+        l = l.strip()
+        if l and not l.startswith(("#", "!", "|", ">", "-")):
+            l = re.sub(r"\*\*|`", "", l); l = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", l)
+            return l
+    return ""
+
+def title_of(text):
+    m = re.search(r"^#\s+(.+)$", re.sub(r"<!--.*?-->", "", text, flags=re.S), re.M)
+    return m.group(1).strip() if m else "無題"
+
+def body_without_title(text):
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    return re.sub(r"^#\s+.+\n", "", text.lstrip(), count=1)
+
+# ---------- ページの型 ----------
+def page(title, body, *, desc="", path="/", image="", kind="website", extra_head=""):
+    full_title = title if title == SITE["title"] else f"{title} | {SITE['title']}"
+    url = BASE + path
+    og_img = f'<meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">' if image else '<meta name="twitter:card" content="summary">'
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(full_title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{SITE['title']}">
+{og_img}
+<link rel="alternate" type="application/atom+xml" title="{SITE['title']}" href="{PATH}/feed.xml">
+<link rel="stylesheet" href="{PATH}/style.css">
+{extra_head}
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="{PATH}/">{SITE['title']}</a>
+<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開した推定</a></nav>
+</div></header>
+<main class="wrap">
+{body}
+</main>
+<footer class="site"><div class="wrap">
+<p>{html.escape(SITE['footer'])}</p>
+<p><a href="{PATH}/about/">reosについて</a> · <a href="{PATH}/feed.xml">更新情報(Atom)</a></p>
+</div></footer>
+</body>
+</html>
+"""
+
+def jdate(s):
+    d = dt.date.fromisoformat(s[:10]); return f"{d.year}年{d.month}月{d.day}日"
+
+def load_articles():
+    arts = []
+    for d in sorted((ROOT / "content").glob("*/")):
+        f, m = d / "index.md", d / "meta.json"
+        if not f.exists() or not m.exists(): continue
+        meta = json.loads(m.read_text(encoding="utf-8"))
+        if meta.get("hidden"): continue
+        text = f.read_text(encoding="utf-8")
+        arts.append(dict(slug=d.name, dir=d, text=text, title=title_of(text), desc=plain(body_without_title(text))[:140], **meta))
+    arts.sort(key=lambda a: (a.get("published", ""), a["slug"]), reverse=True)
+    return arts
+
+def first_image(a):
+    m = re.search(r"!\[[^\]]*\]\(([^)\s]+)\)", a["text"])
+    return f"{BASE}/articles/{a['slug']}/{m.group(1)}" if m and not m.group(1).startswith("http") else ""
+
+def build(out):
+    if out.exists(): shutil.rmtree(out)
+    out.mkdir(parents=True)
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copy(ROOT / "static" / "style.css", out / "style.css")
+    arts = load_articles()
+    for a in arts:
+        o = out / "articles" / a["slug"]; o.mkdir(parents=True)
+        for p in a["dir"].iterdir():
+            if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".svg", ".csv", ".xlsx"): shutil.copy(p, o / p.name)
+        dates = f'公開 <time datetime="{a["published"][:10]}">{jdate(a["published"])}</time>'
+        if a.get("updated") and a["updated"][:10] != a["published"][:10]:
+            dates += f' · 更新 <time datetime="{a["updated"][:10]}">{jdate(a["updated"])}</time>'
+        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["published"][:10],
+                         "dateModified": (a.get("updated") or a["published"])[:10], "author": {"@type": "Organization", "name": SITE["title"]},
+                         "description": a["desc"]}, ensure_ascii=False)
+        body = (f'<article><p class="kind">{KIND.get(a.get("kind"), "")}</p><h1>{inline(a["title"])}</h1>'
+                f'<p class="dates">{dates}</p>{md(body_without_title(a["text"]))}</article>')
+        (o / "index.html").write_text(page(a["title"], body, desc=a["desc"], path=f"/articles/{a['slug']}/", image=first_image(a), kind="article",
+                                           extra_head=f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
+    cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/"><span class="kind">{KIND.get(a.get("kind"), "")}</span>'
+                    f'<span class="t">{inline(a["title"])}</span><span class="d">{html.escape(a["desc"])}</span>'
+                    f'<time datetime="{a["published"][:10]}">{jdate(a["published"])}</time></a></li>' for a in arts)
+    intro = f'<section class="intro"><h1>{html.escape(SITE["tagline"])}</h1><p>{html.escape(SITE["intro"])}</p><p><a href="{PATH}/about/">仕組みを読む</a></p></section>'
+    lst = f'<ul class="cards">{cards}</ul>' if arts else '<p class="empty">まだ記事はありません。</p>'
+    (out / "index.html").write_text(page(SITE["title"], intro + "<h2 class=\"list\">記事</h2>" + lst, desc=SITE["intro"]), encoding="utf-8")
+    for p in (ROOT / "pages").glob("*.md"):
+        t = p.read_text(encoding="utf-8"); o = out / p.stem; o.mkdir(parents=True, exist_ok=True)
+        (o / "index.html").write_text(page(title_of(t), f'<article><h1>{inline(title_of(t))}</h1>{md(body_without_title(t))}</article>',
+                                           desc=plain(body_without_title(t))[:140], path=f"/{p.stem}/"), encoding="utf-8")
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entries = "".join(f"""<entry><title>{html.escape(a['title'])}</title><link href="{BASE}/articles/{a['slug']}/"/><id>{BASE}/articles/{a['slug']}/</id>
+<published>{a['published'][:10]}T00:00:00Z</published><updated>{(a.get('updated') or a['published'])[:10]}T00:00:00Z</updated><summary>{html.escape(a['desc'])}</summary></entry>
+""" for a in arts[:30])
+    (out / "feed.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>{SITE['title']}</title><link href="{BASE}/"/><id>{BASE}/</id><updated>{now}</updated>
+<author><name>{SITE['title']}</name></author>
+{entries}</feed>
+""", encoding="utf-8")
+    urls = [f"{BASE}/", f"{BASE}/about/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    return arts
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default=str(ROOT / "docs")); a = ap.parse_args()
+    arts = build(Path(a.out)); print(f"記事 {len(arts)} 本を {a.out} に書き出した")

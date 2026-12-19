@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yoshinaga2015.github.io/reos-site/sitemap.xml
