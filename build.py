@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base_url"].rstrip("/")            # 例 https://yoshinaga2015.github.io/reos-site
 PATH = "/" + BASE.split("://", 1)[1].split("/", 1)[1] if BASE.count("/") > 2 else ""   # 例 /reos-site
-KIND = {"market": "相場の記録", "answer": "答え合わせ", "seo": "書類と指標の解説"}
+KIND = {"market": "相場の分析", "answer": "推定の検証", "seo": "書類と指標の解説"}
 
 # ---------- Markdown(記事で使う範囲だけ) ----------
 def inline(s):
@@ -65,6 +65,11 @@ def md(text):
     para(buf)
     return "\n".join(out)
 
+def abstract_box(h):
+    """「要旨」の節を、記事の冒頭の枠にする(調査レポートの体裁、ADR-0031)。"""
+    m = re.search(r'<h2 id="要旨">要旨</h2>(.*?)(?=<h2 |$)', h, re.S)
+    return h if not m else h[:m.start()] + f'<section class="abstract"><h2>要旨</h2>{m.group(1)}</section>' + h[m.end():]
+
 def plain(text):
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     for l in text.splitlines():
@@ -104,8 +109,8 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="{PATH}/">{SITE['title']}</a>
-<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開した推定</a></nav>
+<a class="brand" href="{PATH}/">{SITE['title']}<span>{html.escape(SITE.get("descriptor", ""))}</span></a>
+<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開中の推定</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -147,22 +152,22 @@ def build(out):
         o = out / "articles" / a["slug"]; o.mkdir(parents=True)
         for p in a["dir"].iterdir():
             if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".svg", ".csv", ".xlsx"): shutil.copy(p, o / p.name)
-        dates = f'公開 <time datetime="{a["published"][:10]}">{jdate(a["published"])}</time>'
+        dates = f'<span>公開日 <time datetime="{a["published"][:10]}">{jdate(a["published"])}</time></span>'
         if a.get("updated") and a["updated"][:10] != a["published"][:10]:
-            dates += f' · 更新 <time datetime="{a["updated"][:10]}">{jdate(a["updated"])}</time>'
+            dates += f'<span>更新日 <time datetime="{a["updated"][:10]}">{jdate(a["updated"])}</time></span>'
         ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["published"][:10],
                          "dateModified": (a.get("updated") or a["published"])[:10], "author": {"@type": "Organization", "name": SITE["title"]},
                          "description": a["desc"]}, ensure_ascii=False)
-        body = (f'<article><p class="kind">{KIND.get(a.get("kind"), "")}</p><h1>{inline(a["title"])}</h1>'
-                f'<p class="dates">{dates}</p>{md(body_without_title(a["text"]))}</article>')
+        body = (f'<article class="report"><header class="report-head"><p class="kind">{KIND.get(a.get("kind"), "")}</p><h1>{inline(a["title"])}</h1>'
+                f'<p class="dates">{dates}</p></header>{abstract_box(md(body_without_title(a["text"])))}</article>')
         (o / "index.html").write_text(page(a["title"], body, desc=a["desc"], path=f"/articles/{a['slug']}/", image=first_image(a), kind="article",
                                            extra_head=f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
-    cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/"><span class="kind">{KIND.get(a.get("kind"), "")}</span>'
-                    f'<span class="t">{inline(a["title"])}</span><span class="d">{html.escape(a["desc"])}</span>'
-                    f'<time datetime="{a["published"][:10]}">{jdate(a["published"])}</time></a></li>' for a in arts)
-    intro = f'<section class="intro"><h1>{html.escape(SITE["tagline"])}</h1><p>{html.escape(SITE["intro"])}</p><p><a href="{PATH}/about/">仕組みを読む</a></p></section>'
-    lst = f'<ul class="cards">{cards}</ul>' if arts else '<p class="empty">まだ記事はありません。</p>'
-    (out / "index.html").write_text(page(SITE["title"], intro + "<h2 class=\"list\">記事</h2>" + lst, desc=SITE["intro"]), encoding="utf-8")
+    cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/"><time datetime="{a["published"][:10]}">{a["published"][:10].replace("-", ".")}</time>'
+                    f'<span class="kind">{KIND.get(a.get("kind"), "")}</span><span class="t">{inline(a["title"])}</span>'
+                    f'<span class="d">{html.escape(a["desc"])}</span></a></li>' for a in arts)
+    intro = f'<section class="intro"><h1>{html.escape(SITE["tagline"])}</h1><p>{html.escape(SITE["intro"])}</p><p><a href="{PATH}/about/">reosの概要と、執筆・レビューの体制</a></p></section>'
+    lst = f'<ul class="cards">{cards}</ul>' if arts else '<p class="empty">公開済みの記事はまだない。</p>'
+    (out / "index.html").write_text(page(SITE["title"], intro + "<h2 class=\"list\">公開レポート</h2>" + lst, desc=SITE["intro"]), encoding="utf-8")
     for p in (ROOT / "pages").glob("*.md"):
         t = p.read_text(encoding="utf-8"); o = out / p.stem; o.mkdir(parents=True, exist_ok=True)
         (o / "index.html").write_text(page(title_of(t), f'<article><h1>{inline(title_of(t))}</h1>{md(body_without_title(t))}</article>',
