@@ -79,6 +79,14 @@ def plain(text):
             return l
     return ""
 
+def summary(p, limit=140):
+    """一覧に出す要旨。文の切れ目(。)で、limit字以内に収める。1文目が長いときだけ途中で切って「…」を付ける。"""
+    out = ""
+    for s in re.findall(r"[^。]+。?", p):
+        if len(out) + len(s) > limit: break
+        out += s
+    return out or (p[:limit - 1] + "…")
+
 def title_of(text):
     m = re.search(r"^#\s+(.+)$", re.sub(r"<!--.*?-->", "", text, flags=re.S), re.M)
     return m.group(1).strip() if m else "無題"
@@ -102,14 +110,17 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{SITE['title']}">
+<meta name="application-name" content="{SITE['title']}">
 {og_img}
 <link rel="alternate" type="application/atom+xml" title="{SITE['title']}" href="{PATH}/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{PATH}/style.css">
 {extra_head}
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="{PATH}/">{SITE['title']}<span>{html.escape(SITE.get("descriptor", ""))}</span></a>
+<div class="brandbox"><a class="brand" href="{PATH}/">{SITE['title']}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
 <nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開中の推定</a></nav>
 </div></header>
 <main class="wrap">
@@ -134,7 +145,7 @@ def load_articles():
         meta = json.loads(m.read_text(encoding="utf-8"))
         if meta.get("hidden"): continue
         text = f.read_text(encoding="utf-8")
-        arts.append(dict(slug=d.name, dir=d, text=text, title=title_of(text), desc=plain(body_without_title(text))[:140], **meta))
+        arts.append(dict(slug=d.name, dir=d, text=text, title=title_of(text), desc=summary(plain(body_without_title(text))), lead_text=plain(body_without_title(text)), **meta))
     arts.sort(key=lambda a: (a.get("published", ""), a["slug"]), reverse=True)
     return arts
 
@@ -162,12 +173,27 @@ def build(out):
                 f'<p class="dates">{dates}</p></header>{abstract_box(md(body_without_title(a["text"])))}</article>')
         (o / "index.html").write_text(page(a["title"], body, desc=a["desc"], path=f"/articles/{a['slug']}/", image=first_image(a), kind="article",
                                            extra_head=f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
-    cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/"><time datetime="{a["published"][:10]}">{a["published"][:10].replace("-", ".")}</time>'
-                    f'<span class="kind">{KIND.get(a.get("kind"), "")}</span><span class="t">{inline(a["title"])}</span>'
-                    f'<span class="d">{html.escape(a["desc"])}</span></a></li>' for a in arts)
+    def meta_line(a):
+        return (f'<p class="meta"><time datetime="{a["published"][:10]}">{a["published"][:10].replace("-", ".")}</time>'
+                f'<span>{KIND.get(a.get("kind"), "")}</span></p>')
+    lead, rest = (arts[0], arts[1:]) if arts else (None, [])
+    feature = ""
+    if lead:
+        img = re.search(r"!\[([^\]]*)\]\(([^)\s/]+)\)", lead["text"])
+        fig = (f'<a class="lead-fig" href="{PATH}/articles/{lead["slug"]}/"><img src="{PATH}/articles/{lead["slug"]}/{img.group(2)}" alt="{html.escape(img.group(1))}"></a>'
+               if img else "")
+        feature = (f'<section class="lead"><h2 class="list">最新のレポート</h2>{meta_line(lead)}'
+                   f'<h3 class="lead-t"><a href="{PATH}/articles/{lead["slug"]}/">{inline(lead["title"])}</a></h3>'
+                   f'<p class="lead-d">{html.escape(lead["lead_text"])}</p>{fig}'
+                   f'<p class="more"><a href="{PATH}/articles/{lead["slug"]}/">レポートを読む</a></p></section>')
+    cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/">{meta_line(a)}<span class="t">{inline(a["title"])}</span>'
+                    f'<span class="d">{html.escape(a["desc"])}</span></a></li>' for a in rest)
     intro = f'<section class="intro"><h1>{html.escape(SITE["tagline"])}</h1><p>{html.escape(SITE["intro"])}</p><p><a href="{PATH}/about/">reosの概要と、執筆・レビューの体制</a></p></section>'
-    lst = f'<ul class="cards">{cards}</ul>' if arts else '<p class="empty">公開済みの記事はまだない。</p>'
-    (out / "index.html").write_text(page(SITE["title"], intro + "<h2 class=\"list\">公開レポート</h2>" + lst, desc=SITE["intro"]), encoding="utf-8")
+    lst = (feature + (f'<h2 class="list">過去のレポート</h2><ul class="cards">{cards}</ul>' if rest else "")) if arts else '<h2 class="list">公開レポート</h2><p class="empty">公開済みの記事はまだない。</p>'
+    site_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["title"], "alternateName": f'{SITE["title"]} {SITE["descriptor"]}',
+                          "description": SITE["descriptor"], "url": BASE + "/"}, ensure_ascii=False)
+    (out / "index.html").write_text(page(SITE["title"], intro + lst, desc=f'{SITE["descriptor"]}。{SITE["intro"]}',
+                                         extra_head=f'<script type="application/ld+json">{site_ld}</script>'), encoding="utf-8")
     for p in (ROOT / "pages").glob("*.md"):
         t = p.read_text(encoding="utf-8"); o = out / p.stem; o.mkdir(parents=True, exist_ok=True)
         (o / "index.html").write_text(page(title_of(t), f'<article><h1>{inline(title_of(t))}</h1>{md(body_without_title(t))}</article>',
