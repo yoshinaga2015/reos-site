@@ -26,7 +26,8 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav { display: flex; gap: 20px; font-size: 14px; }
 nav a { color: var(--ink2); text-decoration: none; }
 nav a:hover { color: var(--accent); }
-main { padding: 40px 24px 80px; }
+/* .wrap の padding より強くするため main.wrap で指定する(main だけだと .wrap に負けて上の余白が0になっていた) */
+main.wrap { padding-top: 56px; padding-bottom: 80px; }
 footer.site { border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; line-height: 1.8; padding: 24px 0 48px; }
 footer.site a { color: var(--ink2); }
 
@@ -83,6 +84,7 @@ h2.list { font-size: 15px; color: var(--ink); margin: 16px 0 0; padding-bottom: 
 .more { margin: 16px 0 0; font-size: 15px; }
 
 @media (max-width: 560px) {
+  main.wrap { padding-top: 40px; }
   body { font-size: 15.5px; }
   h1 { font-size: 22px; }
   .sub { display: none; }
