@@ -97,6 +97,16 @@ def body_without_title(text):
     return re.sub(r"^#\s+.+\n", "", text.lstrip(), count=1)
 
 # ---------- ページの型 ----------
+# ロゴ(Yuki 作の reos-logo-kit の横組み。2026-12-20)。文字の色と、アイコンの地の色・縁はCSSの変数で、ダークモードに合わせる
+LOGO = ('<svg class="logo" viewBox="0 0 224 64" width="98" height="28" role="img" aria-label="reos">'
+        '<rect class="logo-bg" x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25"/>'
+        '<rect x="12" y="48" width="40" height="4" fill="#3b82d6"/><rect x="16" y="32" width="8" height="16" rx="1" fill="#fff"/>'
+        '<rect x="28" y="24" width="8" height="24" rx="1" fill="#fff"/><rect x="40" y="36" width="8" height="12" rx="1" fill="#fff"/>'
+        '<circle cx="32" cy="16" r="4" fill="#3b82d6"/><g transform="translate(84 14.5) scale(1.25)"><g fill="none" stroke="currentColor" stroke-width="5">'
+        '<path d="M2.5 28V0M2.5 16C2.5 8 8 2.5 16 2.5"/><path d="M23.5 14H46.5A11.5 11.5 0 1 0 43.13 22.13"/><circle cx="69" cy="14" r="11.5"/>'
+        '<path d="M107 6.5C104.5 4 101.5 2.5 98.5 2.5C94 2.5 91 5 91 8C91 11.5 94 12.5 99 13.5C104 14.5 107.5 16 107.5 20C107.5 24 104 25.5 99 25.5C95 25.5 91.5 24 89 21"/>'
+        '</g></g></svg>')
+
 # フィードのアイコン(点と2本の弧。currentColor で文字と同じ色になる)
 FEED_ICON = ('<svg class="feed-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
              '<circle cx="3" cy="13" r="2" fill="currentColor"/>'
@@ -108,7 +118,8 @@ CSS_VER = hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()
 def page(title, body, *, desc="", path="/", image="", kind="website", extra_head=""):
     full_title = title if title == SITE["title"] else f"{title} | {SITE['title']}"
     url = BASE + path
-    og_img = f'<meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">' if image else '<meta name="twitter:card" content="summary">'
+    og_img = (f'<meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">' if image
+              else f'<meta property="og:image" content="{BASE}/brand/icon-512x512.png"><meta name="twitter:card" content="summary">')
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -120,6 +131,8 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{SITE['title']}">
 <meta name="application-name" content="{SITE['title']}">
+<link rel="icon" href="{PATH}/brand/favicon.ico" sizes="any"><link rel="icon" href="{PATH}/brand/reos-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{PATH}/brand/apple-touch-icon.png">
 {og_img}
 <link rel="alternate" type="application/rss+xml" title="{SITE['title']}(RSS)" href="{PATH}/rss.xml">
 <link rel="alternate" type="application/atom+xml" title="{SITE['title']}(Atom)" href="{PATH}/feed.xml">
@@ -130,7 +143,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 </head>
 <body>
 <header class="site"><div class="wrap">
-<div class="brandbox"><a class="brand" href="{PATH}/">{SITE['title']}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
+<div class="brandbox"><a class="brand" href="{PATH}/">{LOGO}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
 <nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開中の推定</a></nav>
 </div></header>
 <main class="wrap">
@@ -168,6 +181,8 @@ def build(out):
     out.mkdir(parents=True)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy(ROOT / "static" / "style.css", out / "style.css")
+    shutil.copytree(ROOT / "static" / "brand", out / "brand")
+    shutil.copy(ROOT / "static" / "brand" / "favicon.ico", out / "favicon.ico")   # /favicon.ico を直接見に来るブラウザ向け
     arts = load_articles()
     for a in arts:
         o = out / "articles" / a["slug"]; o.mkdir(parents=True)
@@ -215,7 +230,7 @@ def build(out):
 """ for a in arts[:30])
     (out / "feed.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>{SITE['title']}</title><link href="{BASE}/"/><id>{BASE}/</id><updated>{now}</updated>
-<author><name>{SITE['title']}</name></author>
+<author><name>{SITE['title']}</name></author><icon>{BASE}/brand/favicon-32x32.png</icon><logo>{BASE}/brand/icon-512x512.png</logo>
 {entries}</feed>
 """, encoding="utf-8")
     items = "".join(f"""<item><title>{html.escape(a['title'])}</title><link>{BASE}/articles/{a['slug']}/</link><guid isPermaLink="true">{BASE}/articles/{a['slug']}/</guid>
@@ -223,7 +238,7 @@ def build(out):
 """ for a in arts[:30])
     (out / "rss.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{SITE['title']}</title><link>{BASE}/</link>
-<description>{html.escape(SITE['descriptor'])}</description><language>ja</language><atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>
+<description>{html.escape(SITE['descriptor'])}</description><language>ja</language><image><url>{BASE}/brand/icon-512x512.png</url><title>{SITE['title']}</title><link>{BASE}/</link></image><atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>
 {items}</channel></rss>
 """, encoding="utf-8")
     # フィードの案内のページ。フッターの RSS ボタンはここに来る(XMLのファイルはブラウザで開いても読めないため)

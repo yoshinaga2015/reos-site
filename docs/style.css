@@ -8,6 +8,7 @@
 @media (prefers-color-scheme: dark) {
   :root { --bg: #15181b; --ink: #e6e9ec; --ink2: #a3acb6; --line: #2c3238; --rule: #e6e9ec; --soft: #1d2125; --accent: #8fbcf0; }
   img { background: #fff; }
+  .logo-bg { stroke: #333b44; stroke-width: 1.5; }   /* ダークの地では、ロゴキットの dark 版と同じ縁を付ける */
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -20,8 +21,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* ヘッダーとフッター */
 header.site { border-bottom: 2px solid var(--rule); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-.brandbox { display: flex; align-items: baseline; gap: 12px; }
-.brand { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+.brandbox { display: flex; align-items: center; gap: 12px; }
+.brand { color: var(--ink); text-decoration: none; display: flex; align-self: center; }
+.logo { display: block; }
+.logo-bg { fill: #1d2125; stroke: none; }
 .sub { font-weight: 400; font-size: 13px; color: var(--ink2); }
 nav { display: flex; gap: 20px; font-size: 14px; }
 nav a { color: var(--ink2); text-decoration: none; }
