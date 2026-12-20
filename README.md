@@ -12,7 +12,7 @@ reos のサイト。https://yoshinaga2015.github.io/reos-site/ (GitHub Pages、m
 - `site.json` — サイト名、添え書き(`descriptor`)、検索結果用の説明(`intro`。画面には出さない)、フッターの文
 - `static/style.css` — 見た目。決まりは reos-media の `docs/voice-and-tone.md`「図と画像」。2026-12-20 に unslop(Damir Sokolovsky、CC BY 4.0)の手順で点検した
 - `static/brand/` — ロゴキット(Yuki 作)から使うもの: ファビコン、ホーム画面用アイコン、SNSとフィードの画像。ヘッダーの横組みロゴは `build.py` にSVGで埋め込み、ダークモードで色が変わる
-- `static/map/japan.json` — 地図の行政界。国土地理院「地球地図日本」(2016年公開、行政界は2015年1月1日時点)を jpn-atlas 1.0.2 経由で取り、簡略化して投影したSVGのパス(沖縄県は左上の囲み)。政令指定都市は区に分かれていない
+- `static/map/japan.json` — 地図の形。国土交通省 国土数値情報「行政区域」(2021年1月1日時点、政令指定都市の区まで)を、japan-topography(スマートニュース メディア研究所)の1%簡素化版から `tools/make_map.py` で投影・間引きしたもの。沖縄県は右下の囲み。小笠原村・南大東村・北大東村は描かない
 - `build.py` — `docs/` を作る(Python 3.10以上の標準ライブラリだけ)。`python3 build.py`
 - `docs/` — 公開されるHTML(build.py が作る)
 
@@ -20,7 +20,7 @@ reos のサイト。https://yoshinaga2015.github.io/reos-site/ (GitHub Pages、m
 
 - トップ: 最新のレポート(題・要旨・図1)と、過去のレポートの一覧。サイトの説明は置かない(「reosについて」とフッター)
 - 記事のページ、固定ページ
-- `estimates/` — 公開中の推定(ヘッダーの「公開中の推定」の行き先)。登録ごとに、要点の数字、都道府県別の図、地名の検索、表と地図の切り替え(地図は前年同期比で塗り分け、政令指定都市は区の中央値)、ページ下部に推定の条件と証拠
+- `estimates/` — 公開中の推定(ヘッダーの「公開中の推定」の行き先)。登録ごとに、要点の数字、都道府県別の図、地名の検索、表と地図の切り替え(地図は前年同期比で塗り分け。地図を開いたときに estimates/map-<登録>.svg を読み込む)、ページ下部に推定の条件と証拠
 - `feed/` — RSSの案内ページ(フッター右端のRSSボタンの行き先)
 - `rss.xml`(RSS 2.0)と `feed.xml`(Atom)、`sitemap.xml`、`robots.txt`
 - スタイルシートのURLには中身のハッシュを付ける(`style.css?v=…`)。見た目を直すと、ブラウザに残った古いものを使わずにすぐ反映される

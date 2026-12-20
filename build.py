@@ -224,9 +224,9 @@ def estimate_chart(e, n):
     return (f'<figure class="fig"><figcaption>図{n} 都道府県別の、推定値の前年同期比(市区町村の中央値)</figcaption>'
             + "".join(s) + "</figure>")
 
-# ---------- 地図(static/map/japan.json。国土地理院「地球地図日本」の行政界を簡略化したもの) ----------
-# 地図の行政界は2015年時点で、政令指定都市は区に分かれていない。区の推定は市にまとめて(区の値の中央値)塗る
-MAP_ALIAS = {"11246": "11445", "23238": "23304", "43101": "43201", "43102": "43201", "43103": "43201", "43104": "43201", "43105": "43201"}
+# ---------- 地図(static/map/japan.json。tools/make_map.py が国土数値情報「行政区域」2021年から作る。政令指定都市の区まで分かれている) ----------
+# 2021年より後に区が再編された浜松市は、新しい区に当たる2021年時点の区を同じ色で塗る(北区は大半が浜名区に入ったので浜名区に含める)
+MAP_ALIAS = {"22138": ["22131", "22132", "22133", "22134"], "22139": ["22135", "22136"]}
 BINS = [(-1e9, -0.10, "#b4521c"), (-0.10, -0.05, "#e0702f"), (-0.05, -0.02, "#f2b48a"), (-0.02, 0.02, "#cfd5dc"),
         (0.02, 0.05, "#9dbbe3"), (0.05, 0.10, "#4f86c6"), (0.10, 1e9, "#1f5fae")]
 BIN_LABEL = ["−10%以下", "−10〜−5%", "−5〜−2%", "−2〜+2%", "+2〜+5%", "+5〜+10%", "+10%以上"]
@@ -234,44 +234,47 @@ BIN_LABEL = ["−10%以下", "−10〜−5%", "−5〜−2%", "−2〜+2%", "+2�
 def color(v):
     return next(c for lo, hi, c in BINS if lo <= v < hi)
 
-def estimate_map(e):
-    import statistics as stt
+def estimate_map_svg(e):
+    """地図のSVG(別ファイル。地図を開いたときに読み込む)。塗った区域には data-i(値のカードの番号)と data-q(検索用の地名)を付ける。"""
     f = ROOT / "static" / "map" / "japan.json"
-    if not f.exists(): return ""
-    geo = json.loads(f.read_text(encoding="utf-8")); muni = geo["muni"]; codes = sorted(muni); own = {r["code"] for r in e["rows"]}
-    def mcode(c):
-        if c in muni: return c
-        if c in MAP_ALIAS: return MAP_ALIAS[c]
-        cand = [x for x in codes if x[:2] == c[:2] and x.endswith("0") and x <= c and int(c) - int(x) < 50 and x not in own]
-        return cand[-1] if cand else None
-    agg = {}
+    if not f.exists(): return None
+    geo = json.loads(f.read_text(encoding="utf-8")); muni, names = geo["muni"], geo["names"]
+    by = {}
     for r in e["rows"]:
-        m = mcode(r["code"])
-        if m and pct(r) is not None: agg.setdefault(m, []).append(r)
+        if pct(r) is None: continue
+        for c in MAP_ALIAS.get(r["code"], [r["code"]]):
+            if c in muni: by[c] = r
+    info, idx = [], {}
     x0, y0, x1, y1 = geo["bbox"]; ok = geo["okinawa_box"]
-    s = [f'<svg class="map" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" data-full="{x0} {y0} {x1 - x0} {y1 - y0}" tabindex="0" role="application" aria-roledescription="地図" aria-label="市区町村別の、推定値の前年同期比の地図。プラスとマイナスのキーで拡大・縮小、矢印キーで移動、0で全国">',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" class="map" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" data-full="{x0} {y0} {x1 - x0} {y1 - y0}">',
          f'<rect x="{ok[0]}" y="{ok[1]}" width="{ok[2] - ok[0]}" height="{ok[3] - ok[1]}" class="inset"/><g class="land">']
     for c, d in muni.items():
-        if c in agg: continue
-        s.append(f'<path d="{d}"/>')
+        if c not in by: s.append(f'<path d="{d}" data-n="{html.escape("".join(names[c]))}"/>')
     s.append('</g><g class="data">')
-    info = []   # 地図で押した所の値(JSが読む)。[見出し, 色, 前年同期比, [[名前, 推定値, 前年同期の実績, 前年同期比, 件数], ...]]
-    for c, rs in agg.items():
-        v = stt.median(pct(r) for r in rs)
-        head = rs[0]["pref"] + (rs[0]["name"] if len(rs) == 1 else re.sub(r"区$", "", rs[0]["name"]).rsplit("市", 1)[0] + "市")
-        info.append([head, color(v), fmt_pct(v), [[r["name"].split("市", 1)[1] if len(rs) > 1 and "市" in r["name"][:-1] else r["name"], man(r["estimate"]), man(r["last_year"]), fmt_pct(pct(r)), r["last_year_n"]] for r in rs]])
-        q = "".join(r["pref"] + r["name"] for r in rs)
-        s.append(f'<path d="{muni[c]}" fill="{color(v)}" data-q="{html.escape(q)}" data-i="{len(info) - 1}"/>')
-    s.append('</g><g class="pref">' + "".join(f'<path d="{d}"/>' for d in geo["pref"].values()) + '</g></svg>')
-    legend = "".join(f'<li><i style="background:{c}"></i>{lab}</li>' for (_, _, c), lab in zip(BINS, BIN_LABEL))
-    return (f'<div class="mapview" hidden><div class="mapbar"><ul class="legend">{legend}<li><i class="nodata"></i>推定なし</li></ul>'
-            f'<div class="zoom"><button type="button" data-z="in" aria-label="拡大">+</button><button type="button" data-z="out" aria-label="縮小">−</button>'
-            f'<button type="button" data-z="reset">全国</button></div></div>' + "".join(s)
-            + '<div class="mapinfo" hidden></div>'
-            + '<script type="application/json" class="mapdata">' + json.dumps(info, ensure_ascii=False).replace("</", "<\\/") + '</script>'
-            + f'<div class="maphint" hidden><kbd class="mac">⌘</kbd><kbd class="win">Ctrl</kbd> + スクロールで拡大・縮小</div></div>')
+    for c, d in muni.items():
+        if c not in by: continue
+        r = by[c]
+        if r["code"] not in idx:
+            idx[r["code"]] = len(info)
+            info.append([r["pref"] + r["name"], color(pct(r)), fmt_pct(pct(r)), man(r["estimate"]), man(r["last_year"]), r["last_year_n"]])
+        s.append(f'<path d="{d}" fill="{color(pct(r))}" data-i="{idx[r["code"]]}" data-q="{html.escape(r["pref"] + r["name"])}"/>')
+    s.append(f'</g><path class="pref" d="{geo["pref_border"]}"/></svg>')
+    return "".join(s), info
 
-def estimate_main(e, n):
+def estimate_map(e, out):
+    m = estimate_map_svg(e)
+    if not m: return ""
+    svg, info = m
+    (out / "estimates" / f"map-{e['name']}.svg").write_text(svg, encoding="utf-8")
+    legend = "".join(f'<li><i style="background:{c}"></i>{lab}</li>' for (_, _, c), lab in zip(BINS, BIN_LABEL))
+    return (f'<div class="mapview" hidden data-src="{PATH}/estimates/map-{e["name"]}.svg?v={CSS_VER}"><div class="mapbar"><ul class="legend">{legend}<li><i class="nodata"></i>推定なし</li></ul></div>'
+            '<div class="mapframe" tabindex="0" role="application" aria-roledescription="地図" aria-label="市区町村別の、推定値の前年同期比の地図。プラスとマイナスのキーで拡大・縮小、矢印キーで移動、0で全国">'
+            '<div class="zoom"><button type="button" data-z="in" aria-label="拡大">+</button><button type="button" data-z="out" aria-label="縮小">−</button>'
+            '<button type="button" data-z="reset">全国</button></div><div class="mapinfo" hidden></div>'
+            '<div class="maphint" hidden><kbd class="mac">⌘</kbd><kbd class="win">Ctrl</kbd> + スクロールで拡大・縮小</div></div>'
+            '<script type="application/json" class="mapdata">' + json.dumps(info, ensure_ascii=False).replace("</", "<\\/") + '</script></div>')
+
+def estimate_main(e, n, out):
     rows = e["rows"]; by = {}
     for r in rows: by.setdefault(r["pref"], []).append(r)
     groups = ""
@@ -293,7 +296,7 @@ def estimate_main(e, n):
 <div class="toolbar"><div class="search"><label for="q-{e['name']}">地名で探す</label><input id="q-{e['name']}" type="search" placeholder="港区、札幌市、福岡県" autocomplete="off"><span class="hits" aria-live="polite"></span></div>
 <div class="views" role="tablist"><button type="button" role="tab" aria-selected="true" data-view="table">表</button><button type="button" role="tab" aria-selected="false" data-view="map">地図</button></div></div>
 <div class="tableview groups">{groups}</div>
-{estimate_map(e)}</section>
+{estimate_map(e, out)}</section>
 
 """
 
@@ -308,16 +311,13 @@ def estimate_conditions(e):
 <tr><th>評価する市区町村</th><td>{html.escape(e['cells'])}</td></tr>
 <tr><th>公表前に固定した証拠</th><td><a href="{e['doc_url']}">登録の文書</a>(GitHub)と、<a href="{e['archive_url']}">Internet Archive の魚拓</a></td></tr>
 </tbody></table>
-<p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。図は、前年同期の取引が10件以上の市区町村が3つ以上ある都道府県について、市区町村の前年同期比の中央値を示した。地図の行政界は2015年時点のもので、政令指定都市は区の値の中央値で市を塗っている。</p>"""
+<p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。図は、前年同期の取引が10件以上の市区町村が3つ以上ある都道府県について、市区町村の前年同期比の中央値を示した。地図の行政界は2021年1月1日時点のもので、2024年に区を再編した浜松市は、新しい区に当たる2021年時点の区を同じ色で塗っている。</p>"""
 
 SEARCH_JS = """<script>
 if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('win');
 document.querySelectorAll('.estimate').forEach(function (sec) {
   var inp = sec.querySelector('.search input'), hits = sec.querySelector('.hits');
-  var tv = sec.querySelector('.tableview'), mv = sec.querySelector('.mapview'), svg = mv && mv.querySelector('svg');
-  var full = svg ? svg.getAttribute('data-full').split(' ').map(Number) : null, vb = full && full.slice();
-  var setVB = function (v) { vb = v; svg.setAttribute('viewBox', v.join(' ')); };
-  function zoomTo(cx, cy, w) { var h = w * full[3] / full[2]; setVB([cx - w / 2, cy - h / 2, w, h]); }
+  var tv = sec.querySelector('.tableview'), mv = sec.querySelector('.mapview'), map = null;
   function run() {
     var q = inp.value.trim(), n = 0;
     tv.querySelectorAll('details').forEach(function (d) {
@@ -326,84 +326,72 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
       d.hidden = q && !m; d.open = !!(q && m); n += q ? m : 0;
     });
     hits.textContent = q ? n + '件' : '';
-    if (!svg) return;
-    var box = null;
-    svg.querySelectorAll('.data path').forEach(function (p) {
-      var on = q && p.dataset.q.indexOf(q) >= 0; p.classList.toggle('hit', !!on);
-      if (on) { var b = p.getBBox(); box = box ? [Math.min(box[0], b.x), Math.min(box[1], b.y), Math.max(box[2], b.x + b.width), Math.max(box[3], b.y + b.height)] : [b.x, b.y, b.x + b.width, b.y + b.height]; }
-    });
-    if (!mv.hidden) { if (box) zoomTo((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, Math.max(box[2] - box[0], (box[3] - box[1]) * full[2] / full[3], 60) * 1.6); else if (!q) setVB(full.slice()); }
+    if (map) map.search(q);
   }
   inp.addEventListener('input', run);
   sec.querySelectorAll('.views button').forEach(function (b) {
     b.addEventListener('click', function () {
-      var map = b.dataset.view === 'map';
+      var on = b.dataset.view === 'map';
       sec.querySelectorAll('.views button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      tv.hidden = map; if (mv) mv.hidden = !map; run();
+      tv.hidden = on; if (mv) mv.hidden = !on;
+      if (on && mv && !map) {   // 地図は初めて開いたときに読み込む
+        fetch(mv.dataset.src).then(function (r) { return r.text(); }).then(function (txt) {
+          mv.querySelector('.mapframe').insertAdjacentHTML('afterbegin', txt); map = makeMap(mv); run();
+        });
+      } else run();
     });
   });
-  if (!svg) return;
-  // 地図の操作(地図アプリの慣習に合わせる)
+});
+
+function makeMap(mv) {
+  // 操作は地図アプリの慣習に合わせる
   //  Ctrl(Mac は Command)+スクロール、トラックパッドのピンチ: カーソルの位置を中心に拡大・縮小。ただのスクロールはページを動かす
   //  ドラッグ: 移動 / ダブルクリック: その位置で拡大、Shift+ダブルクリック: 縮小 / 2本指のピンチ(タッチ): 拡大・縮小
-  //  キーボード(地図を選んだ状態): + = 拡大、- 縮小、矢印 移動(Shift で大きく)、0 か Home で全国
-  var MINW = full[2] / 16;
-  function clampVB(v) {
+  //  キーボード(地図を選んだ状態): + = 拡大、- 縮小、矢印 移動(Shift で大きく)、0 か Home で全国、Esc でカードを閉じる
+  var frame = mv.querySelector('.mapframe'), svg = frame.querySelector('svg');
+  var full = svg.getAttribute('data-full').split(' ').map(Number), vb = full.slice(), MINW = full[2] / 40;
+  function setVB(v) {
     var w = Math.max(MINW, Math.min(full[2], v[2])), h = w * full[3] / full[2];
     var cx = Math.max(full[0], Math.min(full[0] + full[2], v[0] + v[2] / 2)), cy = Math.max(full[1], Math.min(full[1] + full[3], v[1] + v[3] / 2));
-    return [cx - w / 2, cy - h / 2, w, h];
+    vb = [cx - w / 2, cy - h / 2, w, h]; svg.setAttribute('viewBox', vb.join(' '));
   }
-  setVB = function (v) { vb = clampVB(v); svg.setAttribute('viewBox', vb.join(' ')); };
-  function toMap(clientX, clientY) {
-    var r = svg.getBoundingClientRect();
-    return [vb[0] + (clientX - r.left) / r.width * vb[2], vb[1] + (clientY - r.top) / r.height * vb[3]];
-  }
-  function zoomAt(px, py, f) {          // (px, py) の地点を画面上の同じ場所に保ったまま f 倍に拡大
-    var w = Math.max(MINW, Math.min(full[2], vb[2] / f)), k = w / vb[2], h = vb[3] * k;
-    setVB([px - (px - vb[0]) * k, py - (py - vb[1]) * k, w, h]);
-  }
+  function toMap(cx, cy) { var r = svg.getBoundingClientRect(); return [vb[0] + (cx - r.left) / r.width * vb[2], vb[1] + (cy - r.top) / r.height * vb[3]]; }
+  function zoomAt(px, py, f) { var w = Math.max(MINW, Math.min(full[2], vb[2] / f)), k = w / vb[2]; setVB([px - (px - vb[0]) * k, py - (py - vb[1]) * k, w, vb[3] * k]); }
   function zoomCenter(f) { zoomAt(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, f); }
   function pan(dx, dy) { setVB([vb[0] + dx * vb[2], vb[1] + dy * vb[3], vb[2], vb[3]]); }
-  mv.querySelectorAll('.zoom button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.dataset.z === 'reset') return setVB(full.slice());
-      zoomCenter(b.dataset.z === 'in' ? 2 : 0.5);
-    });
+  function fit(box) { var w = Math.max(box[2] - box[0], (box[3] - box[1]) * full[2] / full[3], MINW) * 1.6, h = w * full[3] / full[2]; setVB([(box[0] + box[2] - w) / 2, (box[1] + box[3] - h) / 2, w, h]); }
+  frame.querySelectorAll('.zoom button').forEach(function (b) {
+    b.addEventListener('click', function () { if (b.dataset.z === 'reset') setVB(full.slice()); else zoomCenter(b.dataset.z === 'in' ? 2 : 0.5); });
   });
-  var hint = mv.querySelector('.maphint'), hintT;
+  var hint = frame.querySelector('.maphint'), hintT;
   svg.addEventListener('wheel', function (ev) {
-    if (!(ev.ctrlKey || ev.metaKey)) {   // ただのスクロールはページに渡し、拡大の方法を一瞬だけ示す
-      if (hint) { hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(function () { hint.hidden = true; }, 1200); }
-      return;
-    }
+    if (!(ev.ctrlKey || ev.metaKey)) { hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(function () { hint.hidden = true; }, 1200); return; }
     ev.preventDefault();
     var p = toMap(ev.clientX, ev.clientY), d = ev.deltaMode === 1 ? ev.deltaY * 16 : ev.deltaY;
     zoomAt(p[0], p[1], Math.exp(-d * 0.004));
   }, { passive: false });
-  svg.addEventListener('dblclick', function (ev) {
-    ev.preventDefault(); var p = toMap(ev.clientX, ev.clientY); zoomAt(p[0], p[1], ev.shiftKey ? 0.5 : 2);
-  });
-  var pts = {}, drag = null, pinch = null;
+  svg.addEventListener('dblclick', function (ev) { ev.preventDefault(); var p = toMap(ev.clientX, ev.clientY); zoomAt(p[0], p[1], ev.shiftKey ? 0.5 : 2); });
+  var pts = {}, drag = null, pinch = null, down = null;
   svg.addEventListener('pointerdown', function (ev) {
-    pts[ev.pointerId] = [ev.clientX, ev.clientY]; svg.setPointerCapture(ev.pointerId);
+    pts[ev.pointerId] = [ev.clientX, ev.clientY]; svg.setPointerCapture(ev.pointerId); down = [ev.clientX, ev.clientY];
     var ids = Object.keys(pts);
-    if (ids.length === 1) { drag = [ev.clientX, ev.clientY, vb.slice()]; svg.classList.add('dragging'); }
-    if (ids.length === 2) {
-      var a = pts[ids[0]], c = pts[ids[1]];
-      pinch = { d: Math.hypot(a[0] - c[0], a[1] - c[1]), w: vb[2], m: toMap((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) }; drag = null;
-    }
+    if (ids.length === 1) { drag = [ev.clientX, ev.clientY, vb.slice()]; }
+    if (ids.length === 2) { var a = pts[ids[0]], c = pts[ids[1]]; pinch = { d: Math.hypot(a[0] - c[0], a[1] - c[1]), w: vb[2], m: toMap((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) }; drag = null; }
   });
   svg.addEventListener('pointermove', function (ev) {
-    if (!pts[ev.pointerId]) return;
-    pts[ev.pointerId] = [ev.clientX, ev.clientY];
-    var ids = Object.keys(pts);
-    if (pinch && ids.length === 2) {
-      var a = pts[ids[0]], c = pts[ids[1]], d = Math.hypot(a[0] - c[0], a[1] - c[1]);
-      zoomAt(pinch.m[0], pinch.m[1], vb[2] / (pinch.w * pinch.d / d));
-    } else if (drag) {
-      var k = vb[2] / svg.getBoundingClientRect().width;
-      setVB([drag[2][0] - (ev.clientX - drag[0]) * k, drag[2][1] - (ev.clientY - drag[1]) * k, vb[2], vb[3]]);
+    if (pts[ev.pointerId]) {
+      pts[ev.pointerId] = [ev.clientX, ev.clientY];
+      var ids = Object.keys(pts);
+      if (pinch && ids.length === 2) {
+        var a = pts[ids[0]], c = pts[ids[1]], d = Math.hypot(a[0] - c[0], a[1] - c[1]);
+        zoomAt(pinch.m[0], pinch.m[1], vb[2] / (pinch.w * pinch.d / d));
+      } else if (drag && Math.hypot(ev.clientX - drag[0], ev.clientY - drag[1]) > 3) {
+        svg.classList.add('dragging'); var k = vb[2] / svg.getBoundingClientRect().width;
+        setVB([drag[2][0] - (ev.clientX - drag[0]) * k, drag[2][1] - (ev.clientY - drag[1]) * k, vb[2], vb[3]]);
+      }
+      return;
     }
+    if (ev.pointerType === 'mouse' && !pinned) { var p = at(ev); if (p) show(p, ev); else card.hidden = true; }
   });
   function up(ev) {
     delete pts[ev.pointerId];
@@ -411,42 +399,7 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
     if (!Object.keys(pts).length) { drag = null; svg.classList.remove('dragging'); }
   }
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-  // 値のカード: マウスは乗せた所を出し、押すと固定する。タッチは押した所を出す。何もない所を押すと閉じる
-  var data = JSON.parse(mv.querySelector('.mapdata').textContent), card = mv.querySelector('.mapinfo'), pinned = null, down = null;
-  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function at(ev) { var el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest ? el.closest('.data path') : null; }
-  function show(p, ev) {
-    var d = data[+p.dataset.i], rows = d[3], body;
-    if (rows.length === 1) {
-      var r = rows[0];
-      body = '<dl><div><dt>推定値</dt><dd>' + r[1] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の実績</dt><dd>' + r[2] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の件数</dt><dd>' + r[4] + '</dd></div></dl>';
-    } else {
-      body = '<table><thead><tr><th></th><th>推定値</th><th>前年同期比</th></tr></thead><tbody>' + rows.map(function (r) {
-        return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>';
-    }
-    card.innerHTML = '<p class="mi-head">' + esc(d[0]) + (rows.length > 1 ? '<span>' + rows.length + '区の中央値</span>' : '') + '</p>'
-      + '<p class="mi-big"><i style="background:' + d[1] + '"></i>' + d[2] + '<small>前年同期比</small></p>' + body;
-    card.hidden = false;
-    var m = mv.getBoundingClientRect(), x = ev.clientX - m.left + 16, y = ev.clientY - m.top + 16;
-    if (x + card.offsetWidth > m.width) x = Math.max(0, ev.clientX - m.left - card.offsetWidth - 16);
-    if (y + card.offsetHeight > m.height) y = Math.max(0, ev.clientY - m.top - card.offsetHeight - 16);
-    card.style.left = x + 'px'; card.style.top = y + 'px';
-  }
-  svg.addEventListener('pointerdown', function (ev) { down = [ev.clientX, ev.clientY]; });
-  svg.addEventListener('click', function (ev) {
-    if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;   // ドラッグのあとは押したことにしない
-    var p = at(ev);   // ドラッグのために pointer capture しているので、ev.target は svg になる。位置から引く
-    if (pinned) pinned.classList.remove('sel');
-    if (p) { pinned = p; p.classList.add('sel'); show(p, ev); } else { pinned = null; card.hidden = true; }
-  });
-  svg.addEventListener('pointermove', function (ev) {
-    if (ev.pointerType !== 'mouse' || pinned || drag) return;
-    var p = at(ev);
-    if (p) show(p, ev); else card.hidden = true;
-  });
-  svg.addEventListener('pointerleave', function () { if (!pinned) card.hidden = true; });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pinned) { pinned.classList.remove('sel'); pinned = null; card.hidden = true; } });
-  svg.addEventListener('keydown', function (ev) {
+  frame.addEventListener('keydown', function (ev) {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     var s = ev.shiftKey ? 0.5 : 0.15, k = ev.key, done = true;
     if (k === '+' || k === '=') zoomCenter(2);
@@ -456,22 +409,61 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
     else if (k === 'ArrowUp') pan(0, -s);
     else if (k === 'ArrowDown') pan(0, s);
     else if (k === '0' || k === 'Home') setVB(full.slice());
+    else if (k === 'Escape') unpin();
     else done = false;
     if (done) ev.preventDefault();
   });
-});
+  // 値のカード: マウスは乗せた所を出し、押すと固定する。タッチは押した所を出す。何もない所を押すと閉じる
+  var data = JSON.parse(mv.querySelector('.mapdata').textContent), card = frame.querySelector('.mapinfo'), pinned = null;
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function at(ev) { var el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest && svg.contains(el) ? el.closest('path[data-i], path[data-n]') : null; }
+  function show(p, ev) {
+    if (p.dataset.n) {
+      card.innerHTML = '<p class="mi-head">' + esc(p.dataset.n) + '</p><p class="mi-none">推定なし</p>';
+    } else {
+      var d = data[+p.dataset.i];
+      card.innerHTML = '<p class="mi-head">' + esc(d[0]) + '</p><p class="mi-big"><i style="background:' + d[1] + '"></i>' + d[2] + '<small>前年同期比</small></p>'
+        + '<dl><div><dt>推定値</dt><dd>' + d[3] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の実績</dt><dd>' + d[4] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の件数</dt><dd>' + d[5] + '</dd></div></dl>';
+    }
+    card.hidden = false;
+    var m = frame.getBoundingClientRect(), x = ev.clientX - m.left + 16, y = ev.clientY - m.top + 16;
+    if (x + card.offsetWidth > m.width) x = Math.max(0, ev.clientX - m.left - card.offsetWidth - 16);
+    if (y + card.offsetHeight > m.height) y = Math.max(0, ev.clientY - m.top - card.offsetHeight - 16);
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+  function unpin() { if (pinned) pinned.classList.remove('sel'); pinned = null; card.hidden = true; }
+  svg.addEventListener('click', function (ev) {
+    if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;   // ドラッグのあとは押したことにしない
+    var p = at(ev);
+    if (pinned) pinned.classList.remove('sel');
+    if (p) { pinned = p; p.classList.add('sel'); show(p, ev); } else unpin();
+  });
+  svg.addEventListener('pointerleave', function () { if (!pinned) card.hidden = true; });
+  setVB(full.slice());
+  return {
+    search: function (q) {   // 当てはまる区域を囲み、そこまで寄せる
+      var box = null;
+      svg.querySelectorAll('.data path').forEach(function (p) {
+        var on = !!q && p.dataset.q.indexOf(q) >= 0; p.classList.toggle('hit', on);
+        if (on) { var b = p.getBBox(); box = box ? [Math.min(box[0], b.x), Math.min(box[1], b.y), Math.max(box[2], b.x + b.width), Math.max(box[3], b.y + b.height)] : [b.x, b.y, b.x + b.width, b.y + b.height]; }
+      });
+      if (box) fit(box); else if (!q) setVB(full.slice());
+    }
+  };
+}
 </script>"""
 
 def estimates_page(out):
+    (out / "estimates").mkdir(parents=True, exist_ok=True)
     es = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "estimates").glob("*.json"), reverse=True)] if (ROOT / "data" / "estimates").exists() else []
     body = ('<article><h1>公開中の推定</h1>'
             '<p>国土交通省が取引価格を公表する前に推定した、市区町村別の中古マンションの1㎡あたり価格。</p>'
-            + ("".join(estimate_main(e, i + 1) for i, e in enumerate(es)) if es else "<p>公開中の推定はまだない。</p>")
+            + ("".join(estimate_main(e, i + 1, out) for i, e in enumerate(es)) if es else "<p>公開中の推定はまだない。</p>")
             + '<footer class="fine">'
             + ('<h2>推定の条件と証拠</h2><p>推定値は公表前にGitHubで固定し、Internet Archive に保存しているため、あとから書き換えられない。公表後に実績と照合し、外れた市区町村も含めて検証の記事で報告する。</p>'
                + "".join(estimate_conditions(e) for e in es) if es else "")
             + '<h2>出典</h2><p>出典:国土交通省 不動産情報ライブラリ(https://www.reinfolib.mlit.go.jp/)「不動産取引価格情報」をもとに作成者が加工して作成。推定は作成者によるもので、国土交通省が作成・公表したものではない。</p>'
-            '<p>地図:「地球地図日本」(国土地理院)(https://www.gsi.go.jp/kankyochiri/gm_jpn.html)の行政界をもとに作成者が加工して作成。</p>'
+            '<p>地図:「国土数値情報(行政区域データ)」(国土交通省)(https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html)をもとに作成者が加工して作成。原典は国土地理院「数値地図(国土基本情報)」の行政区画データ。</p>'
             '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></footer></article>'
             + SEARCH_JS)
     d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)

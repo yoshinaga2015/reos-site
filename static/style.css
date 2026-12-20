@@ -152,19 +152,23 @@ summary:hover { color: var(--accent); }
 .zoom { position: absolute; right: 8px; bottom: 12px; display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; z-index: 1; }
 .zoom button { padding: 4px 12px; }
 .zoom button + button { border-left: 1px solid var(--line); }
-.map { width: 100%; height: auto; display: block; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); touch-action: none; cursor: grab; aspect-ratio: 894 / 1121; max-height: 80vh; }
-.map path { vector-effect: non-scaling-stroke; }
-.map .land path { fill: var(--land); stroke: var(--bg); stroke-width: .5; }
-.map .data path { stroke: var(--bg); stroke-width: .5; }
-.map .data path { cursor: pointer; }
+.mapframe { position: relative; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); background: var(--sea); }
+.mapframe:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mapframe:focus:not(:focus-visible) { outline: none; }
+.map { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; aspect-ratio: 692 / 808; max-height: 82vh; }
+.map.dragging { cursor: grabbing; }
+.map path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.map .land path { fill: var(--land); stroke: var(--land-edge); stroke-width: .5; }
+.map .data path { stroke: var(--land-edge); stroke-width: .5; cursor: pointer; }
+.map .land path:hover { fill: var(--land-hover); }
 .map .data path:hover, .map .data path.hit, .map .data path.sel { stroke: var(--ink); stroke-width: 2; }
-.map .pref path { fill: none; stroke: var(--ink2); stroke-width: 1; pointer-events: none; }
-.map .inset { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
-:root { --land: #e9ecef; }
-@media (prefers-color-scheme: dark) { :root { --land: #262b31; } }
+.map .data path.sel { stroke-width: 2.5; }
+.map .pref { fill: none; stroke: var(--ink2); stroke-width: .9; pointer-events: none; }
+.map .inset { fill: none; stroke: var(--ink2); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+:root { --land: #e9ecef; --land-edge: #ffffff; --land-hover: #dde1e5; --sea: #f6f8fa; }
+@media (prefers-color-scheme: dark) { :root { --land: #2a3037; --land-edge: #15181b; --land-hover: #343b43; --sea: #111416; } }
 
 .map.dragging { cursor: grabbing; }
-.map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .maphint { position: absolute; inset: 40% 0 auto; margin: 0 auto; width: fit-content; padding: 8px 16px; border-radius: 4px; background: rgba(29, 33, 37, .82); color: #fff; font-size: 14px; pointer-events: none; }
 .maphint kbd { font: inherit; font-weight: 700; }
 .maphint .win { display: none; }
@@ -185,7 +189,6 @@ html.win .maphint .mac { display: none; }
 .mapinfo table { border: 0; font-size: 12px; margin: 0; }
 .mapinfo th, .mapinfo td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
 .mapinfo th:not(:first-child), .mapinfo td:not(:first-child) { text-align: right; }
-.map:focus:not(:focus-visible) { outline: none; }
 
 /* 本文のあとの、条件・証拠・出典。読みたい人が読めればよいので、小さく薄く置く */
 .fine { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; line-height: 1.7; }
@@ -198,3 +201,4 @@ html.win .maphint .mac { display: none; }
 .fine th, .fine td { padding: 4px 8px 4px 0; color: var(--ink2); }
 .fine .facts th { width: 11.5em; font-weight: 400; white-space: nowrap; }
 .fine a { color: var(--ink2); }
+.mi-none { color: var(--ink2); margin-top: 4px !important; }
