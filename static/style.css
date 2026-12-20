@@ -109,10 +109,8 @@ summary span { color: var(--ink2); font-weight: 400; font-size: 13px; font-varia
 .est { margin: 0 0 16px; }
 .est .n, .est th.n { text-align: right; font-variant-numeric: tabular-nums; }
 
-.meta-line { color: var(--ink2); font-size: 14px; }
 .fig { margin: 24px 0 32px; }
-.fig figcaption { display: grid; gap: 4px; margin-bottom: 8px; font-size: 15px; }
-.fig figcaption span { color: var(--ink2); font-size: 13px; }
+.fig figcaption { margin-bottom: 8px; font-size: 15px; font-weight: 700; }
 .chart { width: 100%; height: auto; display: block; font-family: var(--font); }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
 .chart .zero { stroke: #8b949e; stroke-width: 1.5; }
@@ -128,4 +126,38 @@ summary span { color: var(--ink2); font-weight: 400; font-size: 13px; font-varia
 .search input { flex: 1; min-width: 200px; font: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
 .search input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 .hits { color: var(--ink2); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 3em; }
-.unit { color: var(--ink2); font-size: 13px; margin: 4px 0 12px; }
+
+.stats { display: flex; gap: 40px; margin: 16px 0 8px; }
+.stats div { display: grid; gap: 4px; }
+.stats dt { color: var(--ink2); font-size: 13px; }
+.stats dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 32px 0 16px; }
+.toolbar .search { flex: 1; margin: 0; }
+.views { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.views button, .zoom button { font: inherit; font-size: 14px; padding: 8px 16px; border: 0; background: var(--bg); color: var(--ink2); cursor: pointer; }
+.views button + button { border-left: 1px solid var(--line); }
+.views button[aria-selected="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+.est th small { display: block; font-weight: 400; color: var(--ink2); font-size: 12px; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink2); border-bottom: 2px solid var(--ink2); transform: rotate(-45deg); transition: transform .15s; flex: none; align-self: center; margin: 0 4px 0 2px; }
+details[open] > summary::before { transform: rotate(45deg); }
+summary:hover { color: var(--accent); }
+.mapview { position: relative; }
+.mapbar { margin-bottom: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; padding: 0; margin: 0; font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.legend li { display: flex; align-items: center; gap: 4px; margin: 0; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.legend .nodata { background: var(--land); border: 1px solid var(--line); }
+.zoom { position: absolute; right: 8px; bottom: 12px; display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; z-index: 1; }
+.zoom button { padding: 4px 12px; }
+.zoom button + button { border-left: 1px solid var(--line); }
+.map { width: 100%; height: auto; display: block; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); touch-action: none; cursor: grab; aspect-ratio: 894 / 1121; max-height: 80vh; }
+.map path { vector-effect: non-scaling-stroke; }
+.map .land path { fill: var(--land); stroke: var(--bg); stroke-width: .5; }
+.map .data path { stroke: var(--bg); stroke-width: .5; }
+.map .data path:hover, .map .data path.hit { stroke: var(--ink); stroke-width: 2; }
+.map .pref path { fill: none; stroke: var(--ink2); stroke-width: 1; pointer-events: none; }
+.map .inset { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+:root { --land: #e9ecef; }
+@media (prefers-color-scheme: dark) { :root { --land: #262b31; } }

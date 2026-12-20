@@ -221,9 +221,54 @@ def estimate_chart(e, n):
                  f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="dot"/>'
                  f'<text x="{x + (10 if v >= 0 else -10):.1f}" y="{y + 4:.1f}" class="val" text-anchor="{"start" if v >= 0 else "end"}">{v * 100:+.1f}%</text></g>')
     s.append("</svg>")
-    return (f'<figure class="fig"><figcaption><strong>図{n} 都道府県別の、推定値の前年同期比</strong>'
-            f'<span>推定値 ÷ 前年同期の実績 − 1。市区町村ごとの値の中央値。前年同期の取引が10件以上の市区町村が3つ以上ある{len(prefs)}都道府県</span></figcaption>'
+    return (f'<figure class="fig"><figcaption>図{n} 都道府県別の、推定値の前年同期比(市区町村の中央値)</figcaption>'
             + "".join(s) + "</figure>")
+
+# ---------- 地図(static/map/japan.json。国土地理院「地球地図日本」の行政界を簡略化したもの) ----------
+# 地図の行政界は2015年時点で、政令指定都市は区に分かれていない。区の推定は市にまとめて(区の値の中央値)塗る
+MAP_ALIAS = {"11246": "11442", "23238": "23302", "43101": "43201", "43102": "43201", "43103": "43201", "43104": "43201", "43105": "43201"}
+BINS = [(-1e9, -0.10, "#b4521c"), (-0.10, -0.05, "#e0702f"), (-0.05, -0.02, "#f2b48a"), (-0.02, 0.02, "#cfd5dc"),
+        (0.02, 0.05, "#9dbbe3"), (0.05, 0.10, "#4f86c6"), (0.10, 1e9, "#1f5fae")]
+BIN_LABEL = ["−10%以下", "−10〜−5%", "−5〜−2%", "−2〜+2%", "+2〜+5%", "+5〜+10%", "+10%以上"]
+
+def color(v):
+    return next(c for lo, hi, c in BINS if lo <= v < hi)
+
+def estimate_map(e):
+    import statistics as stt
+    f = ROOT / "static" / "map" / "japan.json"
+    if not f.exists(): return ""
+    geo = json.loads(f.read_text(encoding="utf-8")); muni = geo["muni"]; codes = sorted(muni); own = {r["code"] for r in e["rows"]}
+    def mcode(c):
+        if c in muni: return c
+        if c in MAP_ALIAS: return MAP_ALIAS[c]
+        cand = [x for x in codes if x[:2] == c[:2] and x.endswith("0") and x <= c and int(c) - int(x) < 50 and x not in own]
+        return cand[-1] if cand else None
+    agg = {}
+    for r in e["rows"]:
+        m = mcode(r["code"])
+        if m and pct(r) is not None: agg.setdefault(m, []).append(r)
+    x0, y0, x1, y1 = geo["bbox"]; ok = geo["okinawa_box"]
+    s = [f'<svg class="map" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" data-full="{x0} {y0} {x1 - x0} {y1 - y0}" role="img" aria-label="市区町村別の、推定値の前年同期比の地図">',
+         f'<rect x="{ok[0]}" y="{ok[1]}" width="{ok[2] - ok[0]}" height="{ok[3] - ok[1]}" class="inset"/><g class="land">']
+    for c, d in muni.items():
+        if c in agg: continue
+        s.append(f'<path d="{d}"/>')
+    s.append('</g><g class="data">')
+    for c, rs in agg.items():
+        v = stt.median(pct(r) for r in rs)
+        if len(rs) == 1:
+            r = rs[0]; tip = f'{r["pref"]}{r["name"]}: 推定 {man(r["estimate"])}万円/㎡、前年同期 {man(r["last_year"])}万円/㎡({fmt_pct(v)}、件数 {r["last_year_n"]})'
+        else:
+            city = re.sub(r"区$", "", rs[0]["name"]).rsplit("市", 1)[0] + "市"
+            tip = f'{rs[0]["pref"]}{city}({len(rs)}区の中央値): {fmt_pct(v)}'
+        q = "".join(r["pref"] + r["name"] for r in rs)
+        s.append(f'<path d="{muni[c]}" fill="{color(v)}" data-q="{html.escape(q)}"><title>{html.escape(tip)}</title></path>')
+    s.append('</g><g class="pref">' + "".join(f'<path d="{d}"/>' for d in geo["pref"].values()) + '</g></svg>')
+    legend = "".join(f'<li><i style="background:{c}"></i>{lab}</li>' for (_, _, c), lab in zip(BINS, BIN_LABEL))
+    return (f'<div class="mapview" hidden><div class="mapbar"><ul class="legend">{legend}<li><i class="nodata"></i>推定なし</li></ul>'
+            f'<div class="zoom"><button type="button" data-z="in" aria-label="拡大">+</button><button type="button" data-z="out" aria-label="縮小">−</button>'
+            f'<button type="button" data-z="reset">全国</button></div></div>' + "".join(s) + '</div>')
 
 def estimate_main(e, n):
     rows = e["rows"]; by = {}
@@ -233,15 +278,23 @@ def estimate_main(e, n):
         trs = "".join(f'<tr data-q="{html.escape(p + r["name"])}"><td>{html.escape(r["name"])}</td><td class="n">{man(r["estimate"])}</td>'
                       f'<td class="n">{man(r["last_year"])}</td><td class="n">{fmt_pct(pct(r))}</td><td class="n">{r["last_year_n"]}</td></tr>' for r in by[p])
         groups += (f'<details><summary>{html.escape(p)}<span>{len(by[p])}市区町村</span></summary>'
-                   f'<table class="est"><thead><tr><th>市区町村</th><th class="n">推定値</th><th class="n">前年同期の実績</th><th class="n">前年同期比</th><th class="n">前年同期の件数</th></tr></thead>'
+                   f'<table class="est"><thead><tr><th>市区町村</th><th class="n">推定値<small>万円/㎡</small></th><th class="n">前年同期の実績<small>万円/㎡</small></th><th class="n">前年同期比</th><th class="n">前年同期の件数</th></tr></thead>'
                    f'<tbody>{trs}</tbody></table></details>')
     pub = re.sub(r"^.*?(（|\()", "", e["publication"]).rstrip("）)。") or e["publication"]
-    return f"""<section class="estimate"><h2>{e['year']}年第{e['quarter']}四半期の推定</h2>
-<p class="meta-line">{len(rows)}市区町村。{html.escape(pub)}。答え合わせ: {(f'<a href="{e["answer_url"]}">検証の記事</a>' if e.get("answer_url") else "未")}</p>
+    pub = re.search(r"(\d{4}年\d{1,2}月[上中下]旬)", e["publication"])
+    answer = '<a href="' + e["answer_url"] + '">検証の記事</a>' if e.get("answer_url") else "未"
+    stats = (f'<dl class="stats"><div><dt>市区町村</dt><dd>{len(rows)}</dd></div>'
+             f'<div><dt>国の公表</dt><dd>{pub.group(1) if pub else html.escape(e["publication"])}</dd></div>'
+             f'<div><dt>答え合わせ</dt><dd>{answer}</dd></div></dl>')
+    return f"""<section class="estimate" data-est="{e['name']}"><h2>{e['year']}年第{e['quarter']}四半期の推定</h2>
+{stats}
 {estimate_chart(e, n)}
-<div class="search"><label for="q-{e['name']}">市区町村を探す</label><input id="q-{e['name']}" type="search" placeholder="例: 港区、札幌市、福岡" autocomplete="off" data-target="t-{e['name']}"><span class="hits" aria-live="polite"></span></div>
-<p class="unit">値は1㎡あたりの価格の中央値(万円)。都道府県名を押すと開く。</p>
-<div id="t-{e['name']}" class="groups">{groups}</div></section>"""
+<div class="toolbar"><div class="search"><label for="q-{e['name']}">地名で探す</label><input id="q-{e['name']}" type="search" placeholder="港区、札幌市、福岡県" autocomplete="off"><span class="hits" aria-live="polite"></span></div>
+<div class="views" role="tablist"><button type="button" role="tab" aria-selected="true" data-view="table">表</button><button type="button" role="tab" aria-selected="false" data-view="map">地図</button></div></div>
+<div class="tableview groups">{groups}</div>
+{estimate_map(e)}</section>
+
+"""
 
 def estimate_conditions(e):
     jd = lambda s: f"{int(s[:4])}年{int(s[5:7])}月{int(s[8:10])}日" if s else ""
@@ -254,20 +307,53 @@ def estimate_conditions(e):
 <tr><th>評価する市区町村</th><td>{html.escape(e['cells'])}</td></tr>
 <tr><th>公表前に固定した証拠</th><td><a href="{e['doc_url']}">登録の文書</a>(GitHub)と、<a href="{e['archive_url']}">Internet Archive の魚拓</a></td></tr>
 </tbody></table>
-<p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。</p>"""
+<p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。図は、前年同期の取引が10件以上の市区町村が3つ以上ある都道府県について、市区町村の前年同期比の中央値を示した。地図の行政界は2015年時点のもので、政令指定都市は区の値の中央値で市を塗っている。</p>"""
 
 SEARCH_JS = """<script>
-document.querySelectorAll('.search input').forEach(function (inp) {
-  var box = document.getElementById(inp.dataset.target), hits = inp.parentNode.querySelector('.hits');
-  inp.addEventListener('input', function () {
+document.querySelectorAll('.estimate').forEach(function (sec) {
+  var inp = sec.querySelector('.search input'), hits = sec.querySelector('.hits');
+  var tv = sec.querySelector('.tableview'), mv = sec.querySelector('.mapview'), svg = mv && mv.querySelector('svg');
+  var full = svg ? svg.getAttribute('data-full').split(' ').map(Number) : null, vb = full && full.slice();
+  function setVB(v) { vb = v; svg.setAttribute('viewBox', v.join(' ')); }
+  function zoomTo(cx, cy, w) { var h = w * full[3] / full[2]; setVB([cx - w / 2, cy - h / 2, w, h]); }
+  function run() {
     var q = inp.value.trim(), n = 0;
-    box.querySelectorAll('details').forEach(function (d) {
+    tv.querySelectorAll('details').forEach(function (d) {
       var m = 0;
       d.querySelectorAll('tbody tr').forEach(function (tr) { var ok = !q || tr.dataset.q.indexOf(q) >= 0; tr.hidden = !ok; if (ok) m++; });
       d.hidden = q && !m; d.open = !!(q && m); n += q ? m : 0;
     });
     hits.textContent = q ? n + '件' : '';
+    if (!svg) return;
+    var box = null;
+    svg.querySelectorAll('.data path').forEach(function (p) {
+      var on = q && p.dataset.q.indexOf(q) >= 0; p.classList.toggle('hit', !!on);
+      if (on) { var b = p.getBBox(); box = box ? [Math.min(box[0], b.x), Math.min(box[1], b.y), Math.max(box[2], b.x + b.width), Math.max(box[3], b.y + b.height)] : [b.x, b.y, b.x + b.width, b.y + b.height]; }
+    });
+    if (!mv.hidden) { if (box) zoomTo((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, Math.max(box[2] - box[0], (box[3] - box[1]) * full[2] / full[3], 60) * 1.6); else if (!q) setVB(full.slice()); }
+  }
+  inp.addEventListener('input', run);
+  sec.querySelectorAll('.views button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var map = b.dataset.view === 'map';
+      sec.querySelectorAll('.views button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      tv.hidden = map; if (mv) mv.hidden = !map; run();
+    });
   });
+  if (!svg) return;
+  mv.querySelectorAll('.zoom button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.z === 'reset') return setVB(full.slice());
+      var f = b.dataset.z === 'in' ? 0.5 : 2, w = Math.min(full[2], vb[2] * f); zoomTo(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, w);
+    });
+  });
+  var drag = null;
+  svg.addEventListener('pointerdown', function (ev) { drag = [ev.clientX, ev.clientY, vb.slice()]; svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!drag) return; var k = vb[2] / svg.clientWidth;
+    setVB([drag[2][0] - (ev.clientX - drag[0]) * k, drag[2][1] - (ev.clientY - drag[1]) * k, vb[2], vb[3]]);
+  });
+  svg.addEventListener('pointerup', function () { drag = null; });
 });
 </script>"""
 
@@ -279,6 +365,7 @@ def estimates_page(out):
             + ('<h2>推定の条件と証拠</h2><p>推定値は公表前にGitHubで固定し、Internet Archive に保存しているため、あとから書き換えられない。公表後に実績と照合し、外れた市区町村も含めて検証の記事で報告する。</p>'
                + "".join(estimate_conditions(e) for e in es) if es else "")
             + '<h2>出典</h2><p>出典:国土交通省 不動産情報ライブラリ(https://www.reinfolib.mlit.go.jp/)「不動産取引価格情報」をもとに作成者が加工して作成。推定は作成者によるもので、国土交通省が作成・公表したものではない。</p>'
+            '<p>地図:「地球地図日本」(国土地理院)(https://www.gsi.go.jp/kankyochiri/gm_jpn.html)の行政界をもとに作成者が加工して作成。</p>'
             '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></article>'
             + SEARCH_JS)
     d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)
