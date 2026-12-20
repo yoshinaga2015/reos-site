@@ -186,3 +186,15 @@ html.win .maphint .mac { display: none; }
 .mapinfo th, .mapinfo td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
 .mapinfo th:not(:first-child), .mapinfo td:not(:first-child) { text-align: right; }
 .map:focus:not(:focus-visible) { outline: none; }
+
+/* 本文のあとの、条件・証拠・出典。読みたい人が読めればよいので、小さく薄く置く */
+.fine { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; line-height: 1.7; }
+.fine h2 { font-size: 13px; font-weight: 700; color: var(--ink2); margin: 24px 0 8px; padding: 0; border: 0; }
+.fine h2:first-child { margin-top: 0; }
+.fine h3 { font-size: 13px; font-weight: 700; color: var(--ink2); margin: 16px 0 4px; }
+.fine p { margin: 0 0 8px; }
+.fine .note { font-size: 13px; }
+.fine table { font-size: 13px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 8px; }
+.fine th, .fine td { padding: 4px 8px 4px 0; color: var(--ink2); }
+.fine .facts th { width: 11.5em; font-weight: 400; white-space: nowrap; }
+.fine a { color: var(--ink2); }

@@ -467,11 +467,12 @@ def estimates_page(out):
     body = ('<article><h1>公開中の推定</h1>'
             '<p>国土交通省が取引価格を公表する前に推定した、市区町村別の中古マンションの1㎡あたり価格。</p>'
             + ("".join(estimate_main(e, i + 1) for i, e in enumerate(es)) if es else "<p>公開中の推定はまだない。</p>")
+            + '<footer class="fine">'
             + ('<h2>推定の条件と証拠</h2><p>推定値は公表前にGitHubで固定し、Internet Archive に保存しているため、あとから書き換えられない。公表後に実績と照合し、外れた市区町村も含めて検証の記事で報告する。</p>'
                + "".join(estimate_conditions(e) for e in es) if es else "")
             + '<h2>出典</h2><p>出典:国土交通省 不動産情報ライブラリ(https://www.reinfolib.mlit.go.jp/)「不動産取引価格情報」をもとに作成者が加工して作成。推定は作成者によるもので、国土交通省が作成・公表したものではない。</p>'
             '<p>地図:「地球地図日本」(国土地理院)(https://www.gsi.go.jp/kankyochiri/gm_jpn.html)の行政界をもとに作成者が加工して作成。</p>'
-            '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></article>'
+            '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></footer></article>'
             + SEARCH_JS)
     d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page("公開中の推定", body, desc="国の公表前に公開した、市区町村別の中古マンションの1㎡あたり価格の推定値。", path="/estimates/"), encoding="utf-8")
