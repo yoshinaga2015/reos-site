@@ -192,7 +192,8 @@ def build(out):
                    f'<p class="more"><a href="{PATH}/articles/{lead["slug"]}/">レポートを読む</a></p></section>')
     cards = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/">{meta_line(a)}<span class="t">{inline(a["title"])}</span>'
                     f'<span class="d">{html.escape(a["desc"])}</span></a></li>' for a in rest)
-    intro = f'<section class="intro"><h1>{html.escape(SITE["tagline"])}</h1><p>{html.escape(SITE["intro"])}</p><p><a href="{PATH}/about/">reosの概要と、執筆・レビューの体制</a></p></section>'
+    # トップには説明の段落を置かない(サイトの説明は「reosについて」とフッター)。見出しの構造のため、h1 は画面に出さずに置く
+    intro = f'<h1 class="vh">{SITE["title"]} {html.escape(SITE["descriptor"])}</h1>'
     lst = (feature + (f'<h2 class="list">過去のレポート</h2><ul class="cards">{cards}</ul>' if rest else "")) if arts else '<h2 class="list">公開レポート</h2><p class="empty">公開済みの記事はまだない。</p>'
     site_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["title"], "alternateName": f'{SITE["title"]} {SITE["descriptor"]}',
                           "description": SITE["descriptor"], "url": BASE + "/"}, ensure_ascii=False)
