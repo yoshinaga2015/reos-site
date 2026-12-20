@@ -156,7 +156,8 @@ summary:hover { color: var(--accent); }
 .map path { vector-effect: non-scaling-stroke; }
 .map .land path { fill: var(--land); stroke: var(--bg); stroke-width: .5; }
 .map .data path { stroke: var(--bg); stroke-width: .5; }
-.map .data path:hover, .map .data path.hit { stroke: var(--ink); stroke-width: 2; }
+.map .data path { cursor: pointer; }
+.map .data path:hover, .map .data path.hit, .map .data path.sel { stroke: var(--ink); stroke-width: 2; }
 .map .pref path { fill: none; stroke: var(--ink2); stroke-width: 1; pointer-events: none; }
 .map .inset { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 :root { --land: #e9ecef; }
@@ -169,3 +170,19 @@ summary:hover { color: var(--accent); }
 .maphint .win { display: none; }
 html.win .maphint .win { display: inline; }
 html.win .maphint .mac { display: none; }
+
+.mapinfo { position: absolute; z-index: 2; min-width: 200px; max-width: 280px; padding: 12px 16px; background: var(--bg); border: 1px solid var(--line); border-top: 2px solid var(--rule); border-radius: 4px; box-shadow: 0 4px 16px rgba(0, 0, 0, .12); font-size: 13px; line-height: 1.5; pointer-events: none; }
+.mapinfo p { margin: 0; }
+.mi-head { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+.mi-head span { color: var(--ink2); font-weight: 400; font-size: 12px; }
+.mi-big { display: flex; align-items: baseline; gap: 8px; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0 8px !important; }
+.mi-big i { width: 12px; height: 12px; border-radius: 2px; align-self: center; }
+.mi-big small, .mapinfo dd small { font-size: 12px; font-weight: 400; color: var(--ink2); margin-left: 4px; }
+.mapinfo dl { margin: 0; display: grid; gap: 2px; }
+.mapinfo dl div { display: flex; justify-content: space-between; gap: 16px; }
+.mapinfo dt { color: var(--ink2); }
+.mapinfo dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+.mapinfo table { border: 0; font-size: 12px; margin: 0; }
+.mapinfo th, .mapinfo td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
+.mapinfo th:not(:first-child), .mapinfo td:not(:first-child) { text-align: right; }
+.map:focus:not(:focus-visible) { outline: none; }

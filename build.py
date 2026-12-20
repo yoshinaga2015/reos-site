@@ -226,7 +226,7 @@ def estimate_chart(e, n):
 
 # ---------- 地図(static/map/japan.json。国土地理院「地球地図日本」の行政界を簡略化したもの) ----------
 # 地図の行政界は2015年時点で、政令指定都市は区に分かれていない。区の推定は市にまとめて(区の値の中央値)塗る
-MAP_ALIAS = {"11246": "11442", "23238": "23302", "43101": "43201", "43102": "43201", "43103": "43201", "43104": "43201", "43105": "43201"}
+MAP_ALIAS = {"11246": "11445", "23238": "23304", "43101": "43201", "43102": "43201", "43103": "43201", "43104": "43201", "43105": "43201"}
 BINS = [(-1e9, -0.10, "#b4521c"), (-0.10, -0.05, "#e0702f"), (-0.05, -0.02, "#f2b48a"), (-0.02, 0.02, "#cfd5dc"),
         (0.02, 0.05, "#9dbbe3"), (0.05, 0.10, "#4f86c6"), (0.10, 1e9, "#1f5fae")]
 BIN_LABEL = ["−10%以下", "−10〜−5%", "−5〜−2%", "−2〜+2%", "+2〜+5%", "+5〜+10%", "+10%以上"]
@@ -255,20 +255,20 @@ def estimate_map(e):
         if c in agg: continue
         s.append(f'<path d="{d}"/>')
     s.append('</g><g class="data">')
+    info = []   # 地図で押した所の値(JSが読む)。[見出し, 色, 前年同期比, [[名前, 推定値, 前年同期の実績, 前年同期比, 件数], ...]]
     for c, rs in agg.items():
         v = stt.median(pct(r) for r in rs)
-        if len(rs) == 1:
-            r = rs[0]; tip = f'{r["pref"]}{r["name"]}: 推定 {man(r["estimate"])}万円/㎡、前年同期 {man(r["last_year"])}万円/㎡({fmt_pct(v)}、件数 {r["last_year_n"]})'
-        else:
-            city = re.sub(r"区$", "", rs[0]["name"]).rsplit("市", 1)[0] + "市"
-            tip = f'{rs[0]["pref"]}{city}({len(rs)}区の中央値): {fmt_pct(v)}'
+        head = rs[0]["pref"] + (rs[0]["name"] if len(rs) == 1 else re.sub(r"区$", "", rs[0]["name"]).rsplit("市", 1)[0] + "市")
+        info.append([head, color(v), fmt_pct(v), [[r["name"].split("市", 1)[1] if len(rs) > 1 and "市" in r["name"][:-1] else r["name"], man(r["estimate"]), man(r["last_year"]), fmt_pct(pct(r)), r["last_year_n"]] for r in rs]])
         q = "".join(r["pref"] + r["name"] for r in rs)
-        s.append(f'<path d="{muni[c]}" fill="{color(v)}" data-q="{html.escape(q)}"><title>{html.escape(tip)}</title></path>')
+        s.append(f'<path d="{muni[c]}" fill="{color(v)}" data-q="{html.escape(q)}" data-i="{len(info) - 1}"/>')
     s.append('</g><g class="pref">' + "".join(f'<path d="{d}"/>' for d in geo["pref"].values()) + '</g></svg>')
     legend = "".join(f'<li><i style="background:{c}"></i>{lab}</li>' for (_, _, c), lab in zip(BINS, BIN_LABEL))
     return (f'<div class="mapview" hidden><div class="mapbar"><ul class="legend">{legend}<li><i class="nodata"></i>推定なし</li></ul>'
             f'<div class="zoom"><button type="button" data-z="in" aria-label="拡大">+</button><button type="button" data-z="out" aria-label="縮小">−</button>'
             f'<button type="button" data-z="reset">全国</button></div></div>' + "".join(s)
+            + '<div class="mapinfo" hidden></div>'
+            + '<script type="application/json" class="mapdata">' + json.dumps(info, ensure_ascii=False).replace("</", "<\\/") + '</script>'
             + f'<div class="maphint" hidden><kbd class="mac">⌘</kbd><kbd class="win">Ctrl</kbd> + スクロールで拡大・縮小</div></div>')
 
 def estimate_main(e, n):
@@ -347,7 +347,7 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
   //  Ctrl(Mac は Command)+スクロール、トラックパッドのピンチ: カーソルの位置を中心に拡大・縮小。ただのスクロールはページを動かす
   //  ドラッグ: 移動 / ダブルクリック: その位置で拡大、Shift+ダブルクリック: 縮小 / 2本指のピンチ(タッチ): 拡大・縮小
   //  キーボード(地図を選んだ状態): + = 拡大、- 縮小、矢印 移動(Shift で大きく)、0 か Home で全国
-  var MINW = full[2] / 48;
+  var MINW = full[2] / 16;
   function clampVB(v) {
     var w = Math.max(MINW, Math.min(full[2], v[2])), h = w * full[3] / full[2];
     var cx = Math.max(full[0], Math.min(full[0] + full[2], v[0] + v[2] / 2)), cy = Math.max(full[1], Math.min(full[1] + full[3], v[1] + v[3] / 2));
@@ -411,6 +411,41 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
     if (!Object.keys(pts).length) { drag = null; svg.classList.remove('dragging'); }
   }
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  // 値のカード: マウスは乗せた所を出し、押すと固定する。タッチは押した所を出す。何もない所を押すと閉じる
+  var data = JSON.parse(mv.querySelector('.mapdata').textContent), card = mv.querySelector('.mapinfo'), pinned = null, down = null;
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function at(ev) { var el = document.elementFromPoint(ev.clientX, ev.clientY); return el && el.closest ? el.closest('.data path') : null; }
+  function show(p, ev) {
+    var d = data[+p.dataset.i], rows = d[3], body;
+    if (rows.length === 1) {
+      var r = rows[0];
+      body = '<dl><div><dt>推定値</dt><dd>' + r[1] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の実績</dt><dd>' + r[2] + '<small>万円/㎡</small></dd></div><div><dt>前年同期の件数</dt><dd>' + r[4] + '</dd></div></dl>';
+    } else {
+      body = '<table><thead><tr><th></th><th>推定値</th><th>前年同期比</th></tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + r[3] + '</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    card.innerHTML = '<p class="mi-head">' + esc(d[0]) + (rows.length > 1 ? '<span>' + rows.length + '区の中央値</span>' : '') + '</p>'
+      + '<p class="mi-big"><i style="background:' + d[1] + '"></i>' + d[2] + '<small>前年同期比</small></p>' + body;
+    card.hidden = false;
+    var m = mv.getBoundingClientRect(), x = ev.clientX - m.left + 16, y = ev.clientY - m.top + 16;
+    if (x + card.offsetWidth > m.width) x = Math.max(0, ev.clientX - m.left - card.offsetWidth - 16);
+    if (y + card.offsetHeight > m.height) y = Math.max(0, ev.clientY - m.top - card.offsetHeight - 16);
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+  }
+  svg.addEventListener('pointerdown', function (ev) { down = [ev.clientX, ev.clientY]; });
+  svg.addEventListener('click', function (ev) {
+    if (down && Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;   // ドラッグのあとは押したことにしない
+    var p = at(ev);   // ドラッグのために pointer capture しているので、ev.target は svg になる。位置から引く
+    if (pinned) pinned.classList.remove('sel');
+    if (p) { pinned = p; p.classList.add('sel'); show(p, ev); } else { pinned = null; card.hidden = true; }
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (ev.pointerType !== 'mouse' || pinned || drag) return;
+    var p = at(ev);
+    if (p) show(p, ev); else card.hidden = true;
+  });
+  svg.addEventListener('pointerleave', function () { if (!pinned) card.hidden = true; });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pinned) { pinned.classList.remove('sel'); pinned = null; card.hidden = true; } });
   svg.addEventListener('keydown', function (ev) {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     var s = ev.shiftKey ? 0.5 : 0.15, k = ev.key, done = true;
