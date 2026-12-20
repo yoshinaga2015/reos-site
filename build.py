@@ -144,7 +144,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <body>
 <header class="site"><div class="wrap">
 <div class="brandbox"><a class="brand" href="{PATH}/">{LOGO}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
-<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{SITE['prereg_url']}">公開中の推定</a></nav>
+<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{PATH}/estimates/">公開中の推定</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -175,6 +175,51 @@ def load_articles():
 def first_image(a):
     m = re.search(r"!\[[^\]]*\]\(([^)\s]+)\)", a["text"])
     return f"{BASE}/articles/{a['slug']}/{m.group(1)}" if m and not m.group(1).startswith("http") else ""
+
+# ---------- 公開中の推定(data/estimates/*.json。reos-harness の site_estimates.py が作る) ----------
+PREF_ORDER = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split()
+
+def man(v):
+    """円/㎡ を 万円/㎡ の小数1桁に。"""
+    return "—" if v is None else f"{v / 10000:.1f}"
+
+def estimate_section(e):
+    jd = lambda s: f"{int(s[:4])}年{int(s[5:7])}月{int(s[8:10])}日" if s else ""
+    rows = e["rows"]; by = {}
+    for r in rows: by.setdefault(r["pref"], []).append(r)
+    groups = ""
+    for p in sorted(by, key=lambda p: PREF_ORDER.index(p) if p in PREF_ORDER else 99):
+        trs = "".join(f'<tr><td>{html.escape(r["name"])}</td><td class="n">{man(r["estimate"])}</td><td class="n">{man(r["last_year"])}</td>'
+                      f'<td class="n">{r["last_year_n"]}</td></tr>' for r in by[p])
+        groups += (f'<details><summary>{html.escape(p)}<span>{len(by[p])}市区町村</span></summary>'
+                   f'<table class="est"><thead><tr><th>市区町村</th><th class="n">推定値(万円/㎡)</th><th class="n">前年同期の実績(万円/㎡)</th><th class="n">前年同期の件数</th></tr></thead>'
+                   f'<tbody>{trs}</tbody></table></details>')
+    py = e["year"] - 1
+    answer = (f'<a href="{e["answer_url"]}">検証の記事</a>' if e.get("answer_url") else "未(国の公表後に、検証の記事で報告する)")
+    pub = re.sub(r"^.*?(（|\()", "", e["publication"]).rstrip("）)。") or e["publication"]
+    return f"""<section class="estimate"><h2>{e['year']}年第{e['quarter']}四半期の推定({jd(e['registered'])}登録)</h2>
+<table class="facts"><tbody>
+<tr><th>国の公表</th><td>{html.escape(pub)}</td></tr>
+<tr><th>市区町村の数</th><td>{len(rows)}</td></tr>
+<tr><th>推定の方法</th><td>{html.escape(e['method'])}</td></tr>
+<tr><th>比べる相手</th><td>{html.escape(e['baseline'])}</td></tr>
+<tr><th>採否の基準</th><td>{html.escape(e['criterion'])}</td></tr>
+<tr><th>評価する市区町村</th><td>{html.escape(e['cells'])}</td></tr>
+<tr><th>答え合わせ</th><td>{answer}</td></tr>
+<tr><th>公表前に固定した証拠</th><td><a href="{e['doc_url']}">登録の文書</a>(GitHub)と、<a href="{e['archive_url']}">Internet Archive の魚拓</a></td></tr>
+</tbody></table>
+<p class="note">値は1㎡あたりの価格の中央値(万円)。前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。都道府県名を押すと開く。</p>
+{groups}</section>"""
+
+def estimates_page(out):
+    es = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "estimates").glob("*.json"), reverse=True)] if (ROOT / "data" / "estimates").exists() else []
+    body = ('<article><h1>公開中の推定</h1>'
+            '<p>国土交通省が取引価格を公表する前に、市区町村別の中古マンションの1㎡あたり価格を推定し、ここに公開している。推定値は公表前にGitHubで固定し、Internet Archive に保存しているので、あとから書き換えられない。公表後に実績と照合し、結果は検証の記事で報告する。外れた市区町村も含めて掲載する。</p>'
+            + ("".join(estimate_section(e) for e in es) if es else "<p>公開中の推定はまだない。</p>")
+            + '<h2>出典</h2><p>出典:国土交通省 不動産情報ライブラリ(https://www.reinfolib.mlit.go.jp/)「不動産取引価格情報」をもとに作成者が加工して作成。推定は作成者によるもので、国土交通省が作成・公表したものではない。</p>'
+            '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></article>')
+    d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(page("公開中の推定", body, desc="国の公表前に公開した、市区町村別の中古マンションの1㎡あたり価格の推定値。", path="/estimates/"), encoding="utf-8")
 
 def build(out):
     if out.exists(): shutil.rmtree(out)
@@ -250,7 +295,8 @@ def build(out):
 <p>Atom 形式に対応したリーダーでは <code>{BASE}/feed.xml</code> も使える。多くのリーダーは、サイトのアドレス <code>{BASE}/</code> を入れるだけでも見つける。</p>
 <h2>最近の記事</h2>{f'<ul>{latest}</ul>' if latest else '<p>公開済みの記事はまだない。</p>'}</article>""",
         desc="reos の新しい記事をフィードリーダーで受け取るためのアドレス。", path="/feed/"), encoding="utf-8")
-    urls = [f"{BASE}/", f"{BASE}/about/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
+    estimates_page(out)
+    urls = [f"{BASE}/", f"{BASE}/about/", f"{BASE}/estimates/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")

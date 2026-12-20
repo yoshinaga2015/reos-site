@@ -1,0 +1,3921 @@
+{
+"name": "20261117-m3-2026Q3",
+"registered": "2026-11-17",
+"year": 2026,
+"quarter": 3,
+"publication": "2026年第3四半期（不動産情報ライブラリでの公表は2027年1月下旬の見込み）。",
+"method": "直近8四半期の水準 × 都道府県と全国の伸び率の平均",
+"baseline": "前年同期と同じ値（2025年第3四半期の実績）。",
+"criterion": "推定の誤差率の中央値が、前年同期の値をそのまま使った場合の誤差率の中央値より小さければ採用、そうでなければ棄却。",
+"cells": "公表時点のデータで取引が10件以上、かつ前年同期も取引が10件以上の市区町村。",
+"doc_url": "https://github.com/yoshinaga2015/reos-preregistrations/blob/main/20261117-m3-2026Q3/20261117-m3-2026Q3.md",
+"archive_url": "https://github.com/yoshinaga2015/reos-preregistrations#一覧",
+"snapshot": "2026-10-28",
+"answer_url": null,
+"rows": [
+{
+"code": "01101",
+"pref": "北海道",
+"name": "札幌市中央区",
+"estimate": 358849,
+"last_year": 405556,
+"last_year_n": 116
+},
+{
+"code": "01102",
+"pref": "北海道",
+"name": "札幌市北区",
+"estimate": 189324,
+"last_year": 190357,
+"last_year_n": 40
+},
+{
+"code": "01103",
+"pref": "北海道",
+"name": "札幌市東区",
+"estimate": 307449,
+"last_year": 333333,
+"last_year_n": 25
+},
+{
+"code": "01104",
+"pref": "北海道",
+"name": "札幌市白石区",
+"estimate": 289245,
+"last_year": 273427,
+"last_year_n": 28
+},
+{
+"code": "01105",
+"pref": "北海道",
+"name": "札幌市豊平区",
+"estimate": 249802,
+"last_year": 285714,
+"last_year_n": 57
+},
+{
+"code": "01106",
+"pref": "北海道",
+"name": "札幌市南区",
+"estimate": 115698,
+"last_year": 95337,
+"last_year_n": 20
+},
+{
+"code": "01107",
+"pref": "北海道",
+"name": "札幌市西区",
+"estimate": 305978,
+"last_year": 303846,
+"last_year_n": 44
+},
+{
+"code": "01108",
+"pref": "北海道",
+"name": "札幌市厚別区",
+"estimate": 291717,
+"last_year": 288889,
+"last_year_n": 21
+},
+{
+"code": "01109",
+"pref": "北海道",
+"name": "札幌市手稲区",
+"estimate": 210360,
+"last_year": 200000,
+"last_year_n": 8
+},
+{
+"code": "01110",
+"pref": "北海道",
+"name": "札幌市清田区",
+"estimate": 197212,
+"last_year": 223529,
+"last_year_n": 9
+},
+{
+"code": "01202",
+"pref": "北海道",
+"name": "函館市",
+"estimate": 142560,
+"last_year": 190000,
+"last_year_n": 13
+},
+{
+"code": "01203",
+"pref": "北海道",
+"name": "小樽市",
+"estimate": 158353,
+"last_year": 66667,
+"last_year_n": 7
+},
+{
+"code": "01204",
+"pref": "北海道",
+"name": "旭川市",
+"estimate": 136116,
+"last_year": 206250,
+"last_year_n": 8
+},
+{
+"code": "01206",
+"pref": "北海道",
+"name": "釧路市",
+"estimate": 99636,
+"last_year": 72000,
+"last_year_n": 1
+},
+{
+"code": "01207",
+"pref": "北海道",
+"name": "帯広市",
+"estimate": 293335,
+"last_year": 226007,
+"last_year_n": 6
+},
+{
+"code": "01213",
+"pref": "北海道",
+"name": "苫小牧市",
+"estimate": 100712,
+"last_year": 122500,
+"last_year_n": 9
+},
+{
+"code": "01217",
+"pref": "北海道",
+"name": "江別市",
+"estimate": 130802,
+"last_year": 135088,
+"last_year_n": 6
+},
+{
+"code": "02201",
+"pref": "青森県",
+"name": "青森市",
+"estimate": 190284,
+"last_year": 129412,
+"last_year_n": 3
+},
+{
+"code": "02202",
+"pref": "青森県",
+"name": "弘前市",
+"estimate": 146714,
+"last_year": 118167,
+"last_year_n": 6
+},
+{
+"code": "02203",
+"pref": "青森県",
+"name": "八戸市",
+"estimate": 135155,
+"last_year": 306667,
+"last_year_n": 3
+},
+{
+"code": "03201",
+"pref": "岩手県",
+"name": "盛岡市",
+"estimate": 240967,
+"last_year": 200000,
+"last_year_n": 22
+},
+{
+"code": "04101",
+"pref": "宮城県",
+"name": "仙台市青葉区",
+"estimate": 346780,
+"last_year": 348333,
+"last_year_n": 80
+},
+{
+"code": "04102",
+"pref": "宮城県",
+"name": "仙台市宮城野区",
+"estimate": 327218,
+"last_year": 280000,
+"last_year_n": 21
+},
+{
+"code": "04103",
+"pref": "宮城県",
+"name": "仙台市若林区",
+"estimate": 308926,
+"last_year": 384615,
+"last_year_n": 15
+},
+{
+"code": "04104",
+"pref": "宮城県",
+"name": "仙台市太白区",
+"estimate": 349205,
+"last_year": 278571,
+"last_year_n": 34
+},
+{
+"code": "04105",
+"pref": "宮城県",
+"name": "仙台市泉区",
+"estimate": 320104,
+"last_year": 357143,
+"last_year_n": 21
+},
+{
+"code": "04202",
+"pref": "宮城県",
+"name": "石巻市",
+"estimate": 105177,
+"last_year": 205455,
+"last_year_n": 2
+},
+{
+"code": "04215",
+"pref": "宮城県",
+"name": "大崎市",
+"estimate": 73273,
+"last_year": 157143,
+"last_year_n": 3
+},
+{
+"code": "05201",
+"pref": "秋田県",
+"name": "秋田市",
+"estimate": 184822,
+"last_year": 157143,
+"last_year_n": 13
+},
+{
+"code": "06201",
+"pref": "山形県",
+"name": "山形市",
+"estimate": 213403,
+"last_year": 139650,
+"last_year_n": 10
+},
+{
+"code": "07201",
+"pref": "福島県",
+"name": "福島市",
+"estimate": 188297,
+"last_year": 244444,
+"last_year_n": 9
+},
+{
+"code": "07202",
+"pref": "福島県",
+"name": "会津若松市",
+"estimate": 229818,
+"last_year": 224286,
+"last_year_n": 2
+},
+{
+"code": "07203",
+"pref": "福島県",
+"name": "郡山市",
+"estimate": 213403,
+"last_year": 208333,
+"last_year_n": 26
+},
+{
+"code": "07204",
+"pref": "福島県",
+"name": "いわき市",
+"estimate": 298764,
+"last_year": 707692,
+"last_year_n": 3
+},
+{
+"code": "08201",
+"pref": "茨城県",
+"name": "水戸市",
+"estimate": 274375,
+"last_year": 264103,
+"last_year_n": 8
+},
+{
+"code": "08203",
+"pref": "茨城県",
+"name": "土浦市",
+"estimate": 231186,
+"last_year": 229762,
+"last_year_n": 8
+},
+{
+"code": "08208",
+"pref": "茨城県",
+"name": "龍ケ崎市",
+"estimate": 116140,
+"last_year": 65333,
+"last_year_n": 4
+},
+{
+"code": "08217",
+"pref": "茨城県",
+"name": "取手市",
+"estimate": 118665,
+"last_year": 98333,
+"last_year_n": 11
+},
+{
+"code": "08219",
+"pref": "茨城県",
+"name": "牛久市",
+"estimate": 335347,
+"last_year": 299519,
+"last_year_n": 4
+},
+{
+"code": "08220",
+"pref": "茨城県",
+"name": "つくば市",
+"estimate": 485007,
+"last_year": 547115,
+"last_year_n": 14
+},
+{
+"code": "08221",
+"pref": "茨城県",
+"name": "ひたちなか市",
+"estimate": 341445,
+"last_year": 361176,
+"last_year_n": 2
+},
+{
+"code": "08224",
+"pref": "茨城県",
+"name": "守谷市",
+"estimate": 544685,
+"last_year": 492982,
+"last_year_n": 4
+},
+{
+"code": "08235",
+"pref": "茨城県",
+"name": "つくばみらい市",
+"estimate": 442049,
+"last_year": 421429,
+"last_year_n": 2
+},
+{
+"code": "09201",
+"pref": "栃木県",
+"name": "宇都宮市",
+"estimate": 287771,
+"last_year": 261364,
+"last_year_n": 28
+},
+{
+"code": "09202",
+"pref": "栃木県",
+"name": "足利市",
+"estimate": 93745,
+"last_year": 155385,
+"last_year_n": 2
+},
+{
+"code": "09208",
+"pref": "栃木県",
+"name": "小山市",
+"estimate": 205195,
+"last_year": 262500,
+"last_year_n": 3
+},
+{
+"code": "09213",
+"pref": "栃木県",
+"name": "那須塩原市",
+"estimate": 80560,
+"last_year": 182857,
+"last_year_n": 1
+},
+{
+"code": "10201",
+"pref": "群馬県",
+"name": "前橋市",
+"estimate": 213403,
+"last_year": 173333,
+"last_year_n": 15
+},
+{
+"code": "10202",
+"pref": "群馬県",
+"name": "高崎市",
+"estimate": 320104,
+"last_year": 363590,
+"last_year_n": 22
+},
+{
+"code": "10205",
+"pref": "群馬県",
+"name": "太田市",
+"estimate": 121640,
+"last_year": 170769,
+"last_year_n": 4
+},
+{
+"code": "11101",
+"pref": "埼玉県",
+"name": "さいたま市西区",
+"estimate": 154848,
+"last_year": 84444,
+"last_year_n": 9
+},
+{
+"code": "11102",
+"pref": "埼玉県",
+"name": "さいたま市北区",
+"estimate": 401596,
+"last_year": 436364,
+"last_year_n": 33
+},
+{
+"code": "11103",
+"pref": "埼玉県",
+"name": "さいたま市大宮区",
+"estimate": 781337,
+"last_year": 871154,
+"last_year_n": 30
+},
+{
+"code": "11104",
+"pref": "埼玉県",
+"name": "さいたま市見沼区",
+"estimate": 259380,
+"last_year": 250000,
+"last_year_n": 17
+},
+{
+"code": "11105",
+"pref": "埼玉県",
+"name": "さいたま市中央区",
+"estimate": 614898,
+"last_year": 557937,
+"last_year_n": 20
+},
+{
+"code": "11106",
+"pref": "埼玉県",
+"name": "さいたま市桜区",
+"estimate": 387008,
+"last_year": 331373,
+"last_year_n": 18
+},
+{
+"code": "11107",
+"pref": "埼玉県",
+"name": "さいたま市浦和区",
+"estimate": 812390,
+"last_year": 817424,
+"last_year_n": 38
+},
+{
+"code": "11108",
+"pref": "埼玉県",
+"name": "さいたま市南区",
+"estimate": 582535,
+"last_year": 544231,
+"last_year_n": 40
+},
+{
+"code": "11109",
+"pref": "埼玉県",
+"name": "さいたま市緑区",
+"estimate": 420720,
+"last_year": 433333,
+"last_year_n": 15
+},
+{
+"code": "11110",
+"pref": "埼玉県",
+"name": "さいたま市岩槻区",
+"estimate": 210360,
+"last_year": 214286,
+"last_year_n": 7
+},
+{
+"code": "11201",
+"pref": "埼玉県",
+"name": "川越市",
+"estimate": 305978,
+"last_year": 264103,
+"last_year_n": 32
+},
+{
+"code": "11202",
+"pref": "埼玉県",
+"name": "熊谷市",
+"estimate": 192830,
+"last_year": 161717,
+"last_year_n": 8
+},
+{
+"code": "11203",
+"pref": "埼玉県",
+"name": "川口市",
+"estimate": 592832,
+"last_year": 600000,
+"last_year_n": 152
+},
+{
+"code": "11208",
+"pref": "埼玉県",
+"name": "所沢市",
+"estimate": 375643,
+"last_year": 333333,
+"last_year_n": 31
+},
+{
+"code": "11209",
+"pref": "埼玉県",
+"name": "飯能市",
+"estimate": 189324,
+"last_year": 200000,
+"last_year_n": 3
+},
+{
+"code": "11210",
+"pref": "埼玉県",
+"name": "加須市",
+"estimate": 139539,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "11212",
+"pref": "埼玉県",
+"name": "東松山市",
+"estimate": 143930,
+"last_year": 64000,
+"last_year_n": 5
+},
+{
+"code": "11214",
+"pref": "埼玉県",
+"name": "春日部市",
+"estimate": 210360,
+"last_year": 218750,
+"last_year_n": 12
+},
+{
+"code": "11215",
+"pref": "埼玉県",
+"name": "狭山市",
+"estimate": 103778,
+"last_year": 146667,
+"last_year_n": 3
+},
+{
+"code": "11217",
+"pref": "埼玉県",
+"name": "鴻巣市",
+"estimate": 252432,
+"last_year": 316667,
+"last_year_n": 3
+},
+{
+"code": "11218",
+"pref": "埼玉県",
+"name": "深谷市",
+"estimate": 129346,
+"last_year": 93013,
+"last_year_n": 2
+},
+{
+"code": "11219",
+"pref": "埼玉県",
+"name": "上尾市",
+"estimate": 383597,
+"last_year": 435714,
+"last_year_n": 14
+},
+{
+"code": "11221",
+"pref": "埼玉県",
+"name": "草加市",
+"estimate": 385660,
+"last_year": 375000,
+"last_year_n": 40
+},
+{
+"code": "11222",
+"pref": "埼玉県",
+"name": "越谷市",
+"estimate": 405694,
+"last_year": 451667,
+"last_year_n": 42
+},
+{
+"code": "11223",
+"pref": "埼玉県",
+"name": "蕨市",
+"estimate": 504999,
+"last_year": 553846,
+"last_year_n": 19
+},
+{
+"code": "11224",
+"pref": "埼玉県",
+"name": "戸田市",
+"estimate": 560960,
+"last_year": 542857,
+"last_year_n": 25
+},
+{
+"code": "11225",
+"pref": "埼玉県",
+"name": "入間市",
+"estimate": 179153,
+"last_year": 172000,
+"last_year_n": 19
+},
+{
+"code": "11227",
+"pref": "埼玉県",
+"name": "朝霞市",
+"estimate": 532912,
+"last_year": 567424,
+"last_year_n": 24
+},
+{
+"code": "11228",
+"pref": "埼玉県",
+"name": "志木市",
+"estimate": 371052,
+"last_year": 371429,
+"last_year_n": 19
+},
+{
+"code": "11229",
+"pref": "埼玉県",
+"name": "和光市",
+"estimate": 486715,
+"last_year": 444444,
+"last_year_n": 21
+},
+{
+"code": "11230",
+"pref": "埼玉県",
+"name": "新座市",
+"estimate": 380560,
+"last_year": 357143,
+"last_year_n": 15
+},
+{
+"code": "11231",
+"pref": "埼玉県",
+"name": "桶川市",
+"estimate": 230825,
+"last_year": 426667,
+"last_year_n": 1
+},
+{
+"code": "11232",
+"pref": "埼玉県",
+"name": "久喜市",
+"estimate": 196336,
+"last_year": 314286,
+"last_year_n": 9
+},
+{
+"code": "11234",
+"pref": "埼玉県",
+"name": "八潮市",
+"estimate": 350919,
+"last_year": 378733,
+"last_year_n": 14
+},
+{
+"code": "11235",
+"pref": "埼玉県",
+"name": "富士見市",
+"estimate": 362062,
+"last_year": 377778,
+"last_year_n": 15
+},
+{
+"code": "11237",
+"pref": "埼玉県",
+"name": "三郷市",
+"estimate": 307449,
+"last_year": 225000,
+"last_year_n": 11
+},
+{
+"code": "11238",
+"pref": "埼玉県",
+"name": "蓮田市",
+"estimate": 254185,
+"last_year": 447059,
+"last_year_n": 1
+},
+{
+"code": "11239",
+"pref": "埼玉県",
+"name": "坂戸市",
+"estimate": 165909,
+"last_year": 83077,
+"last_year_n": 7
+},
+{
+"code": "11240",
+"pref": "埼玉県",
+"name": "幸手市",
+"estimate": 120752,
+"last_year": 130000,
+"last_year_n": 1
+},
+{
+"code": "11241",
+"pref": "埼玉県",
+"name": "鶴ケ島市",
+"estimate": 262950,
+"last_year": 200000,
+"last_year_n": 9
+},
+{
+"code": "11243",
+"pref": "埼玉県",
+"name": "吉川市",
+"estimate": 429485,
+"last_year": 270833,
+"last_year_n": 4
+},
+{
+"code": "11245",
+"pref": "埼玉県",
+"name": "ふじみ野市",
+"estimate": 426256,
+"last_year": 466239,
+"last_year_n": 14
+},
+{
+"code": "11246",
+"pref": "埼玉県",
+"name": "白岡市",
+"estimate": 307449,
+"last_year": 328571,
+"last_year_n": 1
+},
+{
+"code": "11301",
+"pref": "埼玉県",
+"name": "北足立郡伊奈町",
+"estimate": 154681,
+"last_year": 141818,
+"last_year_n": 3
+},
+{
+"code": "11324",
+"pref": "埼玉県",
+"name": "入間郡三芳町",
+"estimate": 289554,
+"last_year": 232721,
+"last_year_n": 4
+},
+{
+"code": "11464",
+"pref": "埼玉県",
+"name": "北葛飾郡杉戸町",
+"estimate": 138178,
+"last_year": 129412,
+"last_year_n": 5
+},
+{
+"code": "12101",
+"pref": "千葉県",
+"name": "千葉市中央区",
+"estimate": 456420,
+"last_year": 476961,
+"last_year_n": 46
+},
+{
+"code": "12102",
+"pref": "千葉県",
+"name": "千葉市花見川区",
+"estimate": 227475,
+"last_year": 311538,
+"last_year_n": 22
+},
+{
+"code": "12103",
+"pref": "千葉県",
+"name": "千葉市稲毛区",
+"estimate": 253238,
+"last_year": 230769,
+"last_year_n": 33
+},
+{
+"code": "12104",
+"pref": "千葉県",
+"name": "千葉市若葉区",
+"estimate": 187051,
+"last_year": 183333,
+"last_year_n": 15
+},
+{
+"code": "12105",
+"pref": "千葉県",
+"name": "千葉市緑区",
+"estimate": 257195,
+"last_year": 295513,
+"last_year_n": 4
+},
+{
+"code": "12106",
+"pref": "千葉県",
+"name": "千葉市美浜区",
+"estimate": 288059,
+"last_year": 221429,
+"last_year_n": 54
+},
+{
+"code": "12203",
+"pref": "千葉県",
+"name": "市川市",
+"estimate": 506477,
+"last_year": 533333,
+"last_year_n": 70
+},
+{
+"code": "12204",
+"pref": "千葉県",
+"name": "船橋市",
+"estimate": 397795,
+"last_year": 428718,
+"last_year_n": 102
+},
+{
+"code": "12207",
+"pref": "千葉県",
+"name": "松戸市",
+"estimate": 342927,
+"last_year": 384615,
+"last_year_n": 69
+},
+{
+"code": "12208",
+"pref": "千葉県",
+"name": "野田市",
+"estimate": 197183,
+"last_year": 91667,
+"last_year_n": 3
+},
+{
+"code": "12211",
+"pref": "千葉県",
+"name": "成田市",
+"estimate": 235301,
+"last_year": 305263,
+"last_year_n": 9
+},
+{
+"code": "12212",
+"pref": "千葉県",
+"name": "佐倉市",
+"estimate": 263727,
+"last_year": 273932,
+"last_year_n": 18
+},
+{
+"code": "12216",
+"pref": "千葉県",
+"name": "習志野市",
+"estimate": 377220,
+"last_year": 360000,
+"last_year_n": 37
+},
+{
+"code": "12217",
+"pref": "千葉県",
+"name": "柏市",
+"estimate": 355397,
+"last_year": 371429,
+"last_year_n": 51
+},
+{
+"code": "12219",
+"pref": "千葉県",
+"name": "市原市",
+"estimate": 205756,
+"last_year": 139804,
+"last_year_n": 8
+},
+{
+"code": "12220",
+"pref": "千葉県",
+"name": "流山市",
+"estimate": 437333,
+"last_year": 323077,
+"last_year_n": 27
+},
+{
+"code": "12221",
+"pref": "千葉県",
+"name": "八千代市",
+"estimate": 274342,
+"last_year": 294118,
+"last_year_n": 27
+},
+{
+"code": "12222",
+"pref": "千葉県",
+"name": "我孫子市",
+"estimate": 297329,
+"last_year": 396032,
+"last_year_n": 8
+},
+{
+"code": "12224",
+"pref": "千葉県",
+"name": "鎌ケ谷市",
+"estimate": 213105,
+"last_year": 214286,
+"last_year_n": 7
+},
+{
+"code": "12227",
+"pref": "千葉県",
+"name": "浦安市",
+"estimate": 663055,
+"last_year": 626667,
+"last_year_n": 37
+},
+{
+"code": "12228",
+"pref": "千葉県",
+"name": "四街道市",
+"estimate": 288191,
+"last_year": 272727,
+"last_year_n": 5
+},
+{
+"code": "12229",
+"pref": "千葉県",
+"name": "袖ケ浦市",
+"estimate": 147770,
+"last_year": 22500,
+"last_year_n": 1
+},
+{
+"code": "12231",
+"pref": "千葉県",
+"name": "印西市",
+"estimate": 279241,
+"last_year": 271842,
+"last_year_n": 18
+},
+{
+"code": "12232",
+"pref": "千葉県",
+"name": "白井市",
+"estimate": 134053,
+"last_year": 122249,
+"last_year_n": 8
+},
+{
+"code": "12233",
+"pref": "千葉県",
+"name": "富里市",
+"estimate": 208679,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "12322",
+"pref": "千葉県",
+"name": "印旛郡酒々井町",
+"estimate": 83588,
+"last_year": 34118,
+"last_year_n": 1
+},
+{
+"code": "13101",
+"pref": "東京都",
+"name": "千代田区",
+"estimate": 1697066,
+"last_year": 1550000,
+"last_year_n": 73
+},
+{
+"code": "13102",
+"pref": "東京都",
+"name": "中央区",
+"estimate": 1678818,
+"last_year": 1714286,
+"last_year_n": 186
+},
+{
+"code": "13103",
+"pref": "東京都",
+"name": "港区",
+"estimate": 2007282,
+"last_year": 1910000,
+"last_year_n": 172
+},
+{
+"code": "13104",
+"pref": "東京都",
+"name": "新宿区",
+"estimate": 1474179,
+"last_year": 1400000,
+"last_year_n": 233
+},
+{
+"code": "13105",
+"pref": "東京都",
+"name": "文京区",
+"estimate": 1368601,
+"last_year": 1375000,
+"last_year_n": 122
+},
+{
+"code": "13106",
+"pref": "東京都",
+"name": "台東区",
+"estimate": 1270062,
+"last_year": 1166667,
+"last_year_n": 146
+},
+{
+"code": "13107",
+"pref": "東京都",
+"name": "墨田区",
+"estimate": 1182472,
+"last_year": 1142857,
+"last_year_n": 167
+},
+{
+"code": "13108",
+"pref": "東京都",
+"name": "江東区",
+"estimate": 1195947,
+"last_year": 1160000,
+"last_year_n": 338
+},
+{
+"code": "13109",
+"pref": "東京都",
+"name": "品川区",
+"estimate": 1423345,
+"last_year": 1400000,
+"last_year_n": 230
+},
+{
+"code": "13110",
+"pref": "東京都",
+"name": "目黒区",
+"estimate": 1493020,
+"last_year": 1536667,
+"last_year_n": 86
+},
+{
+"code": "13111",
+"pref": "東京都",
+"name": "大田区",
+"estimate": 1094881,
+"last_year": 1050000,
+"last_year_n": 301
+},
+{
+"code": "13112",
+"pref": "東京都",
+"name": "世田谷区",
+"estimate": 1204369,
+"last_year": 1153846,
+"last_year_n": 221
+},
+{
+"code": "13113",
+"pref": "東京都",
+"name": "渋谷区",
+"estimate": 1678818,
+"last_year": 1600000,
+"last_year_n": 154
+},
+{
+"code": "13114",
+"pref": "東京都",
+"name": "中野区",
+"estimate": 1204369,
+"last_year": 1100000,
+"last_year_n": 120
+},
+{
+"code": "13115",
+"pref": "東京都",
+"name": "杉並区",
+"estimate": 1138676,
+"last_year": 1040000,
+"last_year_n": 188
+},
+{
+"code": "13116",
+"pref": "東京都",
+"name": "豊島区",
+"estimate": 1313857,
+"last_year": 1258333,
+"last_year_n": 128
+},
+{
+"code": "13117",
+"pref": "東京都",
+"name": "北区",
+"estimate": 1077335,
+"last_year": 1043077,
+"last_year_n": 128
+},
+{
+"code": "13118",
+"pref": "東京都",
+"name": "荒川区",
+"estimate": 948897,
+"last_year": 833333,
+"last_year_n": 81
+},
+{
+"code": "13119",
+"pref": "東京都",
+"name": "板橋区",
+"estimate": 960126,
+"last_year": 883333,
+"last_year_n": 211
+},
+{
+"code": "13120",
+"pref": "東京都",
+"name": "練馬区",
+"estimate": 985393,
+"last_year": 938462,
+"last_year_n": 197
+},
+{
+"code": "13121",
+"pref": "東京都",
+"name": "足立区",
+"estimate": 656929,
+"last_year": 653846,
+"last_year_n": 172
+},
+{
+"code": "13122",
+"pref": "東京都",
+"name": "葛飾区",
+"estimate": 715322,
+"last_year": 750000,
+"last_year_n": 100
+},
+{
+"code": "13123",
+"pref": "東京都",
+"name": "江戸川区",
+"estimate": 711673,
+"last_year": 700000,
+"last_year_n": 105
+},
+{
+"code": "13201",
+"pref": "東京都",
+"name": "八王子市",
+"estimate": 416055,
+"last_year": 362500,
+"last_year_n": 94
+},
+{
+"code": "13202",
+"pref": "東京都",
+"name": "立川市",
+"estimate": 700724,
+"last_year": 426667,
+"last_year_n": 41
+},
+{
+"code": "13203",
+"pref": "東京都",
+"name": "武蔵野市",
+"estimate": 1103303,
+"last_year": 1247619,
+"last_year_n": 26
+},
+{
+"code": "13204",
+"pref": "東京都",
+"name": "三鷹市",
+"estimate": 993214,
+"last_year": 937500,
+"last_year_n": 35
+},
+{
+"code": "13205",
+"pref": "東京都",
+"name": "青梅市",
+"estimate": 218976,
+"last_year": 200000,
+"last_year_n": 22
+},
+{
+"code": "13206",
+"pref": "東京都",
+"name": "府中市",
+"estimate": 724306,
+"last_year": 678676,
+"last_year_n": 52
+},
+{
+"code": "13207",
+"pref": "東京都",
+"name": "昭島市",
+"estimate": 437952,
+"last_year": 425000,
+"last_year_n": 17
+},
+{
+"code": "13208",
+"pref": "東京都",
+"name": "調布市",
+"estimate": 821161,
+"last_year": 800000,
+"last_year_n": 50
+},
+{
+"code": "13209",
+"pref": "東京都",
+"name": "町田市",
+"estimate": 505330,
+"last_year": 483333,
+"last_year_n": 37
+},
+{
+"code": "13210",
+"pref": "東京都",
+"name": "小金井市",
+"estimate": 832110,
+"last_year": 920000,
+"last_year_n": 17
+},
+{
+"code": "13211",
+"pref": "東京都",
+"name": "小平市",
+"estimate": 572707,
+"last_year": 493333,
+"last_year_n": 23
+},
+{
+"code": "13212",
+"pref": "東京都",
+"name": "日野市",
+"estimate": 422833,
+"last_year": 360000,
+"last_year_n": 19
+},
+{
+"code": "13213",
+"pref": "東京都",
+"name": "東村山市",
+"estimate": 469235,
+"last_year": 427500,
+"last_year_n": 16
+},
+{
+"code": "13214",
+"pref": "東京都",
+"name": "国分寺市",
+"estimate": 894280,
+"last_year": 880000,
+"last_year_n": 25
+},
+{
+"code": "13215",
+"pref": "東京都",
+"name": "国立市",
+"estimate": 738142,
+"last_year": 553846,
+"last_year_n": 9
+},
+{
+"code": "13218",
+"pref": "東京都",
+"name": "福生市",
+"estimate": 262771,
+"last_year": 319231,
+"last_year_n": 8
+},
+{
+"code": "13219",
+"pref": "東京都",
+"name": "狛江市",
+"estimate": 757229,
+"last_year": 576471,
+"last_year_n": 14
+},
+{
+"code": "13220",
+"pref": "東京都",
+"name": "東大和市",
+"estimate": 449477,
+"last_year": 444485,
+"last_year_n": 6
+},
+{
+"code": "13221",
+"pref": "東京都",
+"name": "清瀬市",
+"estimate": 437952,
+"last_year": 466667,
+"last_year_n": 9
+},
+{
+"code": "13222",
+"pref": "東京都",
+"name": "東久留米市",
+"estimate": 367768,
+"last_year": 325000,
+"last_year_n": 12
+},
+{
+"code": "13223",
+"pref": "東京都",
+"name": "武蔵村山市",
+"estimate": 249832,
+"last_year": 181818,
+"last_year_n": 4
+},
+{
+"code": "13224",
+"pref": "東京都",
+"name": "多摩市",
+"estimate": 406670,
+"last_year": 431579,
+"last_year_n": 43
+},
+{
+"code": "13225",
+"pref": "東京都",
+"name": "稲城市",
+"estimate": 483312,
+"last_year": 423077,
+"last_year_n": 18
+},
+{
+"code": "13227",
+"pref": "東京都",
+"name": "羽村市",
+"estimate": 281683,
+"last_year": 223939,
+"last_year_n": 2
+},
+{
+"code": "13229",
+"pref": "東京都",
+"name": "西東京市",
+"estimate": 673773,
+"last_year": 546667,
+"last_year_n": 35
+},
+{
+"code": "14101",
+"pref": "神奈川県",
+"name": "横浜市鶴見区",
+"estimate": 587994,
+"last_year": 580000,
+"last_year_n": 75
+},
+{
+"code": "14102",
+"pref": "神奈川県",
+"name": "横浜市神奈川区",
+"estimate": 839992,
+"last_year": 857143,
+"last_year_n": 93
+},
+{
+"code": "14103",
+"pref": "神奈川県",
+"name": "横浜市西区",
+"estimate": 1090080,
+"last_year": 1112500,
+"last_year_n": 99
+},
+{
+"code": "14104",
+"pref": "神奈川県",
+"name": "横浜市中区",
+"estimate": 991354,
+"last_year": 1018333,
+"last_year_n": 102
+},
+{
+"code": "14105",
+"pref": "神奈川県",
+"name": "横浜市南区",
+"estimate": 717493,
+"last_year": 578022,
+"last_year_n": 84
+},
+{
+"code": "14106",
+"pref": "神奈川県",
+"name": "横浜市保土ケ谷区",
+"estimate": 419996,
+"last_year": 400000,
+"last_year_n": 39
+},
+{
+"code": "14107",
+"pref": "神奈川県",
+"name": "横浜市磯子区",
+"estimate": 419996,
+"last_year": 375120,
+"last_year_n": 40
+},
+{
+"code": "14108",
+"pref": "神奈川県",
+"name": "横浜市金沢区",
+"estimate": 349997,
+"last_year": 333333,
+"last_year_n": 40
+},
+{
+"code": "14109",
+"pref": "神奈川県",
+"name": "横浜市港北区",
+"estimate": 723326,
+"last_year": 735417,
+"last_year_n": 118
+},
+{
+"code": "14110",
+"pref": "神奈川県",
+"name": "横浜市戸塚区",
+"estimate": 448996,
+"last_year": 421267,
+"last_year_n": 50
+},
+{
+"code": "14111",
+"pref": "神奈川県",
+"name": "横浜市港南区",
+"estimate": 396663,
+"last_year": 480000,
+"last_year_n": 41
+},
+{
+"code": "14112",
+"pref": "神奈川県",
+"name": "横浜市旭区",
+"estimate": 303330,
+"last_year": 276667,
+"last_year_n": 38
+},
+{
+"code": "14113",
+"pref": "神奈川県",
+"name": "横浜市緑区",
+"estimate": 403842,
+"last_year": 381818,
+"last_year_n": 37
+},
+{
+"code": "14114",
+"pref": "神奈川県",
+"name": "横浜市瀬谷区",
+"estimate": 384996,
+"last_year": 320000,
+"last_year_n": 5
+},
+{
+"code": "14115",
+"pref": "神奈川県",
+"name": "横浜市栄区",
+"estimate": 403842,
+"last_year": 706443,
+"last_year_n": 10
+},
+{
+"code": "14116",
+"pref": "神奈川県",
+"name": "横浜市泉区",
+"estimate": 334612,
+"last_year": 343636,
+"last_year_n": 10
+},
+{
+"code": "14117",
+"pref": "神奈川県",
+"name": "横浜市青葉区",
+"estimate": 659993,
+"last_year": 583591,
+"last_year_n": 48
+},
+{
+"code": "14118",
+"pref": "神奈川県",
+"name": "横浜市都筑区",
+"estimate": 721868,
+"last_year": 687500,
+"last_year_n": 49
+},
+{
+"code": "14131",
+"pref": "神奈川県",
+"name": "川崎市川崎区",
+"estimate": 892491,
+"last_year": 1000000,
+"last_year_n": 102
+},
+{
+"code": "14132",
+"pref": "神奈川県",
+"name": "川崎市幸区",
+"estimate": 944991,
+"last_year": 925824,
+"last_year_n": 56
+},
+{
+"code": "14133",
+"pref": "神奈川県",
+"name": "川崎市中原区",
+"estimate": 1079989,
+"last_year": 1066667,
+"last_year_n": 88
+},
+{
+"code": "14134",
+"pref": "神奈川県",
+"name": "川崎市高津区",
+"estimate": 763629,
+"last_year": 716084,
+"last_year_n": 68
+},
+{
+"code": "14135",
+"pref": "神奈川県",
+"name": "川崎市多摩区",
+"estimate": 516184,
+"last_year": 615385,
+"last_year_n": 29
+},
+{
+"code": "14136",
+"pref": "神奈川県",
+"name": "川崎市宮前区",
+"estimate": 581533,
+"last_year": 573333,
+"last_year_n": 51
+},
+{
+"code": "14137",
+"pref": "神奈川県",
+"name": "川崎市麻生区",
+"estimate": 500764,
+"last_year": 505882,
+"last_year_n": 29
+},
+{
+"code": "14151",
+"pref": "神奈川県",
+"name": "相模原市緑区",
+"estimate": 349997,
+"last_year": 307692,
+"last_year_n": 11
+},
+{
+"code": "14152",
+"pref": "神奈川県",
+"name": "相模原市中央区",
+"estimate": 355381,
+"last_year": 353846,
+"last_year_n": 41
+},
+{
+"code": "14153",
+"pref": "神奈川県",
+"name": "相模原市南区",
+"estimate": 354372,
+"last_year": 400000,
+"last_year_n": 53
+},
+{
+"code": "14201",
+"pref": "神奈川県",
+"name": "横須賀市",
+"estimate": 314997,
+"last_year": 266667,
+"last_year_n": 47
+},
+{
+"code": "14203",
+"pref": "神奈川県",
+"name": "平塚市",
+"estimate": 346815,
+"last_year": 344762,
+"last_year_n": 32
+},
+{
+"code": "14204",
+"pref": "神奈川県",
+"name": "鎌倉市",
+"estimate": 548620,
+"last_year": 529167,
+"last_year_n": 26
+},
+{
+"code": "14205",
+"pref": "神奈川県",
+"name": "藤沢市",
+"estimate": 590619,
+"last_year": 622500,
+"last_year_n": 56
+},
+{
+"code": "14206",
+"pref": "神奈川県",
+"name": "小田原市",
+"estimate": 361360,
+"last_year": 284545,
+"last_year_n": 16
+},
+{
+"code": "14207",
+"pref": "神奈川県",
+"name": "茅ヶ崎市",
+"estimate": 569994,
+"last_year": 500000,
+"last_year_n": 29
+},
+{
+"code": "14208",
+"pref": "神奈川県",
+"name": "逗子市",
+"estimate": 565379,
+"last_year": 488725,
+"last_year_n": 12
+},
+{
+"code": "14210",
+"pref": "神奈川県",
+"name": "三浦市",
+"estimate": 400905,
+"last_year": 397500,
+"last_year_n": 4
+},
+{
+"code": "14211",
+"pref": "神奈川県",
+"name": "秦野市",
+"estimate": 223998,
+"last_year": 185263,
+"last_year_n": 10
+},
+{
+"code": "14212",
+"pref": "神奈川県",
+"name": "厚木市",
+"estimate": 314997,
+"last_year": 300000,
+"last_year_n": 17
+},
+{
+"code": "14213",
+"pref": "神奈川県",
+"name": "大和市",
+"estimate": 381814,
+"last_year": 371429,
+"last_year_n": 51
+},
+{
+"code": "14214",
+"pref": "神奈川県",
+"name": "伊勢原市",
+"estimate": 174998,
+"last_year": 118182,
+"last_year_n": 6
+},
+{
+"code": "14215",
+"pref": "神奈川県",
+"name": "海老名市",
+"estimate": 404996,
+"last_year": 376471,
+"last_year_n": 33
+},
+{
+"code": "14216",
+"pref": "神奈川県",
+"name": "座間市",
+"estimate": 284997,
+"last_year": 266667,
+"last_year_n": 23
+},
+{
+"code": "14218",
+"pref": "神奈川県",
+"name": "綾瀬市",
+"estimate": 127399,
+"last_year": 184615,
+"last_year_n": 3
+},
+{
+"code": "14301",
+"pref": "神奈川県",
+"name": "三浦郡葉山町",
+"estimate": 598640,
+"last_year": 479167,
+"last_year_n": 4
+},
+{
+"code": "14321",
+"pref": "神奈川県",
+"name": "高座郡寒川町",
+"estimate": 209998,
+"last_year": 216667,
+"last_year_n": 2
+},
+{
+"code": "14341",
+"pref": "神奈川県",
+"name": "中郡大磯町",
+"estimate": 466662,
+"last_year": 466667,
+"last_year_n": 3
+},
+{
+"code": "14366",
+"pref": "神奈川県",
+"name": "足柄上郡開成町",
+"estimate": 349997,
+"last_year": 158333,
+"last_year_n": 1
+},
+{
+"code": "15102",
+"pref": "新潟県",
+"name": "新潟市東区",
+"estimate": 199113,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "15103",
+"pref": "新潟県",
+"name": "新潟市中央区",
+"estimate": 252203,
+"last_year": 214286,
+"last_year_n": 53
+},
+{
+"code": "15107",
+"pref": "新潟県",
+"name": "新潟市西区",
+"estimate": 198160,
+"last_year": 214286,
+"last_year_n": 5
+},
+{
+"code": "15202",
+"pref": "新潟県",
+"name": "長岡市",
+"estimate": 238509,
+"last_year": 366667,
+"last_year_n": 15
+},
+{
+"code": "16201",
+"pref": "富山県",
+"name": "富山市",
+"estimate": 316548,
+"last_year": 232000,
+"last_year_n": 21
+},
+{
+"code": "16202",
+"pref": "富山県",
+"name": "高岡市",
+"estimate": 256293,
+"last_year": 200000,
+"last_year_n": 3
+},
+{
+"code": "17201",
+"pref": "石川県",
+"name": "金沢市",
+"estimate": 284537,
+"last_year": 289560,
+"last_year_n": 26
+},
+{
+"code": "17203",
+"pref": "石川県",
+"name": "小松市",
+"estimate": 114171,
+"last_year": 66667,
+"last_year_n": 1
+},
+{
+"code": "18201",
+"pref": "福井県",
+"name": "福井市",
+"estimate": 258330,
+"last_year": 243571,
+"last_year_n": 8
+},
+{
+"code": "19201",
+"pref": "山梨県",
+"name": "甲府市",
+"estimate": 279065,
+"last_year": 162987,
+"last_year_n": 12
+},
+{
+"code": "20201",
+"pref": "長野県",
+"name": "長野市",
+"estimate": 353131,
+"last_year": 318095,
+"last_year_n": 10
+},
+{
+"code": "20202",
+"pref": "長野県",
+"name": "松本市",
+"estimate": 373455,
+"last_year": 385897,
+"last_year_n": 8
+},
+{
+"code": "20203",
+"pref": "長野県",
+"name": "上田市",
+"estimate": 335347,
+"last_year": 310476,
+"last_year_n": 4
+},
+{
+"code": "21201",
+"pref": "岐阜県",
+"name": "岐阜市",
+"estimate": 284537,
+"last_year": 294737,
+"last_year_n": 27
+},
+{
+"code": "21202",
+"pref": "岐阜県",
+"name": "大垣市",
+"estimate": 255595,
+"last_year": 310000,
+"last_year_n": 2
+},
+{
+"code": "21204",
+"pref": "岐阜県",
+"name": "多治見市",
+"estimate": 325185,
+"last_year": 135238,
+"last_year_n": 4
+},
+{
+"code": "21213",
+"pref": "岐阜県",
+"name": "各務原市",
+"estimate": 170722,
+"last_year": 314286,
+"last_year_n": 3
+},
+{
+"code": "22101",
+"pref": "静岡県",
+"name": "静岡市葵区",
+"estimate": 320104,
+"last_year": 169444,
+"last_year_n": 8
+},
+{
+"code": "22102",
+"pref": "静岡県",
+"name": "静岡市駿河区",
+"estimate": 365834,
+"last_year": 374583,
+"last_year_n": 12
+},
+{
+"code": "22103",
+"pref": "静岡県",
+"name": "静岡市清水区",
+"estimate": 228646,
+"last_year": 306667,
+"last_year_n": 7
+},
+{
+"code": "22138",
+"pref": "静岡県",
+"name": "浜松市中央区",
+"estimate": 219019,
+"last_year": 216667,
+"last_year_n": 49
+},
+{
+"code": "22139",
+"pref": "静岡県",
+"name": "浜松市浜名区",
+"estimate": 59753,
+"last_year": 105000,
+"last_year_n": 1
+},
+{
+"code": "22203",
+"pref": "静岡県",
+"name": "沼津市",
+"estimate": 240183,
+"last_year": 260294,
+"last_year_n": 16
+},
+{
+"code": "22206",
+"pref": "静岡県",
+"name": "三島市",
+"estimate": 266480,
+"last_year": 207143,
+"last_year_n": 8
+},
+{
+"code": "22207",
+"pref": "静岡県",
+"name": "富士宮市",
+"estimate": 184141,
+"last_year": 276923,
+"last_year_n": 1
+},
+{
+"code": "22210",
+"pref": "静岡県",
+"name": "富士市",
+"estimate": 198160,
+"last_year": 221429,
+"last_year_n": 12
+},
+{
+"code": "22211",
+"pref": "静岡県",
+"name": "磐田市",
+"estimate": 279065,
+"last_year": 226667,
+"last_year_n": 5
+},
+{
+"code": "22212",
+"pref": "静岡県",
+"name": "焼津市",
+"estimate": 172056,
+"last_year": 223246,
+"last_year_n": 2
+},
+{
+"code": "22213",
+"pref": "静岡県",
+"name": "掛川市",
+"estimate": 396320,
+"last_year": 265714,
+"last_year_n": 2
+},
+{
+"code": "22214",
+"pref": "静岡県",
+"name": "藤枝市",
+"estimate": 365834,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "23101",
+"pref": "愛知県",
+"name": "名古屋市千種区",
+"estimate": 508607,
+"last_year": 538961,
+"last_year_n": 42
+},
+{
+"code": "23102",
+"pref": "愛知県",
+"name": "名古屋市東区",
+"estimate": 610328,
+"last_year": 692308,
+"last_year_n": 41
+},
+{
+"code": "23103",
+"pref": "愛知県",
+"name": "名古屋市北区",
+"estimate": 418511,
+"last_year": 261538,
+"last_year_n": 17
+},
+{
+"code": "23104",
+"pref": "愛知県",
+"name": "名古屋市西区",
+"estimate": 457746,
+"last_year": 360924,
+"last_year_n": 30
+},
+{
+"code": "23105",
+"pref": "愛知県",
+"name": "名古屋市中村区",
+"estimate": 676447,
+"last_year": 712727,
+"last_year_n": 22
+},
+{
+"code": "23106",
+"pref": "愛知県",
+"name": "名古屋市中区",
+"estimate": 732393,
+"last_year": 807692,
+"last_year_n": 118
+},
+{
+"code": "23107",
+"pref": "愛知県",
+"name": "名古屋市昭和区",
+"estimate": 359477,
+"last_year": 350000,
+"last_year_n": 31
+},
+{
+"code": "23108",
+"pref": "愛知県",
+"name": "名古屋市瑞穂区",
+"estimate": 393322,
+"last_year": 397879,
+"last_year_n": 20
+},
+{
+"code": "23109",
+"pref": "愛知県",
+"name": "名古屋市熱田区",
+"estimate": 422535,
+"last_year": 171282,
+"last_year_n": 4
+},
+{
+"code": "23110",
+"pref": "愛知県",
+"name": "名古屋市中川区",
+"estimate": 343309,
+"last_year": 300000,
+"last_year_n": 16
+},
+{
+"code": "23111",
+"pref": "愛知県",
+"name": "名古屋市港区",
+"estimate": 187793,
+"last_year": 143590,
+"last_year_n": 16
+},
+{
+"code": "23112",
+"pref": "愛知県",
+"name": "名古屋市南区",
+"estimate": 189880,
+"last_year": 123077,
+"last_year_n": 15
+},
+{
+"code": "23113",
+"pref": "愛知県",
+"name": "名古屋市守山区",
+"estimate": 244131,
+"last_year": 259341,
+"last_year_n": 20
+},
+{
+"code": "23114",
+"pref": "愛知県",
+"name": "名古屋市緑区",
+"estimate": 232506,
+"last_year": 314286,
+"last_year_n": 29
+},
+{
+"code": "23115",
+"pref": "愛知県",
+"name": "名古屋市名東区",
+"estimate": 381455,
+"last_year": 246154,
+"last_year_n": 23
+},
+{
+"code": "23116",
+"pref": "愛知県",
+"name": "名古屋市天白区",
+"estimate": 312989,
+"last_year": 262500,
+"last_year_n": 19
+},
+{
+"code": "23201",
+"pref": "愛知県",
+"name": "豊橋市",
+"estimate": 189880,
+"last_year": 186667,
+"last_year_n": 13
+},
+{
+"code": "23202",
+"pref": "愛知県",
+"name": "岡崎市",
+"estimate": 241588,
+"last_year": 200000,
+"last_year_n": 15
+},
+{
+"code": "23203",
+"pref": "愛知県",
+"name": "一宮市",
+"estimate": 203443,
+"last_year": 200000,
+"last_year_n": 9
+},
+{
+"code": "23204",
+"pref": "愛知県",
+"name": "瀬戸市",
+"estimate": 155004,
+"last_year": 150769,
+"last_year_n": 11
+},
+{
+"code": "23205",
+"pref": "愛知県",
+"name": "半田市",
+"estimate": 182903,
+"last_year": 185714,
+"last_year_n": 7
+},
+{
+"code": "23206",
+"pref": "愛知県",
+"name": "春日井市",
+"estimate": 221975,
+"last_year": 221053,
+"last_year_n": 13
+},
+{
+"code": "23207",
+"pref": "愛知県",
+"name": "豊川市",
+"estimate": 117384,
+"last_year": 123077,
+"last_year_n": 2
+},
+{
+"code": "23208",
+"pref": "愛知県",
+"name": "津島市",
+"estimate": 102504,
+"last_year": 100000,
+"last_year_n": 3
+},
+{
+"code": "23210",
+"pref": "愛知県",
+"name": "刈谷市",
+"estimate": 305164,
+"last_year": 338333,
+"last_year_n": 12
+},
+{
+"code": "23211",
+"pref": "愛知県",
+"name": "豊田市",
+"estimate": 264660,
+"last_year": 262745,
+"last_year_n": 16
+},
+{
+"code": "23212",
+"pref": "愛知県",
+"name": "安城市",
+"estimate": 274648,
+"last_year": 288889,
+"last_year_n": 13
+},
+{
+"code": "23213",
+"pref": "愛知県",
+"name": "西尾市",
+"estimate": 142591,
+"last_year": 220000,
+"last_year_n": 2
+},
+{
+"code": "23215",
+"pref": "愛知県",
+"name": "犬山市",
+"estimate": 188911,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "23217",
+"pref": "愛知県",
+"name": "江南市",
+"estimate": 173262,
+"last_year": 115789,
+"last_year_n": 3
+},
+{
+"code": "23219",
+"pref": "愛知県",
+"name": "小牧市",
+"estimate": 177165,
+"last_year": 187500,
+"last_year_n": 9
+},
+{
+"code": "23220",
+"pref": "愛知県",
+"name": "稲沢市",
+"estimate": 165297,
+"last_year": 287500,
+"last_year_n": 9
+},
+{
+"code": "23222",
+"pref": "愛知県",
+"name": "東海市",
+"estimate": 261569,
+"last_year": 344444,
+"last_year_n": 5
+},
+{
+"code": "23223",
+"pref": "愛知県",
+"name": "大府市",
+"estimate": 269138,
+"last_year": 155556,
+"last_year_n": 1
+},
+{
+"code": "23224",
+"pref": "愛知県",
+"name": "知多市",
+"estimate": 94940,
+"last_year": 118667,
+"last_year_n": 3
+},
+{
+"code": "23225",
+"pref": "愛知県",
+"name": "知立市",
+"estimate": 276101,
+"last_year": 371429,
+"last_year_n": 1
+},
+{
+"code": "23226",
+"pref": "愛知県",
+"name": "尾張旭市",
+"estimate": 139867,
+"last_year": 140972,
+"last_year_n": 8
+},
+{
+"code": "23228",
+"pref": "愛知県",
+"name": "岩倉市",
+"estimate": 217974,
+"last_year": 146667,
+"last_year_n": 3
+},
+{
+"code": "23229",
+"pref": "愛知県",
+"name": "豊明市",
+"estimate": 154538,
+"last_year": 72727,
+"last_year_n": 1
+},
+{
+"code": "23230",
+"pref": "愛知県",
+"name": "日進市",
+"estimate": 339257,
+"last_year": 266667,
+"last_year_n": 6
+},
+{
+"code": "23233",
+"pref": "愛知県",
+"name": "清須市",
+"estimate": 203443,
+"last_year": 264286,
+"last_year_n": 4
+},
+{
+"code": "23234",
+"pref": "愛知県",
+"name": "北名古屋市",
+"estimate": 172144,
+"last_year": 255556,
+"last_year_n": 4
+},
+{
+"code": "23236",
+"pref": "愛知県",
+"name": "みよし市",
+"estimate": 227178,
+"last_year": 177778,
+"last_year_n": 1
+},
+{
+"code": "23237",
+"pref": "愛知県",
+"name": "あま市",
+"estimate": 176317,
+"last_year": 117059,
+"last_year_n": 2
+},
+{
+"code": "23238",
+"pref": "愛知県",
+"name": "長久手市",
+"estimate": 395250,
+"last_year": 414286,
+"last_year_n": 7
+},
+{
+"code": "23302",
+"pref": "愛知県",
+"name": "愛知郡東郷町",
+"estimate": 162754,
+"last_year": 146667,
+"last_year_n": 1
+},
+{
+"code": "23424",
+"pref": "愛知県",
+"name": "海部郡大治町",
+"estimate": 125335,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "23425",
+"pref": "愛知県",
+"name": "海部郡蟹江町",
+"estimate": 203443,
+"last_year": 231875,
+"last_year_n": 2
+},
+{
+"code": "23445",
+"pref": "愛知県",
+"name": "知多郡南知多町",
+"estimate": 127310,
+"last_year": 120000,
+"last_year_n": 7
+},
+{
+"code": "24201",
+"pref": "三重県",
+"name": "津市",
+"estimate": 268532,
+"last_year": 270000,
+"last_year_n": 7
+},
+{
+"code": "24202",
+"pref": "三重県",
+"name": "四日市市",
+"estimate": 284537,
+"last_year": 341176,
+"last_year_n": 9
+},
+{
+"code": "24203",
+"pref": "三重県",
+"name": "伊勢市",
+"estimate": 557515,
+"last_year": 575000,
+"last_year_n": 7
+},
+{
+"code": "24204",
+"pref": "三重県",
+"name": "松阪市",
+"estimate": 288094,
+"last_year": 280000,
+"last_year_n": 3
+},
+{
+"code": "24205",
+"pref": "三重県",
+"name": "桑名市",
+"estimate": 274375,
+"last_year": 325000,
+"last_year_n": 7
+},
+{
+"code": "24207",
+"pref": "三重県",
+"name": "鈴鹿市",
+"estimate": 189952,
+"last_year": 155556,
+"last_year_n": 10
+},
+{
+"code": "25201",
+"pref": "滋賀県",
+"name": "大津市",
+"estimate": 340189,
+"last_year": 371429,
+"last_year_n": 57
+},
+{
+"code": "25202",
+"pref": "滋賀県",
+"name": "彦根市",
+"estimate": 177836,
+"last_year": 148333,
+"last_year_n": 5
+},
+{
+"code": "25206",
+"pref": "滋賀県",
+"name": "草津市",
+"estimate": 465036,
+"last_year": 418254,
+"last_year_n": 18
+},
+{
+"code": "26101",
+"pref": "京都府",
+"name": "京都市北区",
+"estimate": 352710,
+"last_year": 266667,
+"last_year_n": 4
+},
+{
+"code": "26102",
+"pref": "京都府",
+"name": "京都市上京区",
+"estimate": 650807,
+"last_year": 555000,
+"last_year_n": 24
+},
+{
+"code": "26103",
+"pref": "京都府",
+"name": "京都市左京区",
+"estimate": 600745,
+"last_year": 615385,
+"last_year_n": 17
+},
+{
+"code": "26104",
+"pref": "京都府",
+"name": "京都市中京区",
+"estimate": 834368,
+"last_year": 800000,
+"last_year_n": 39
+},
+{
+"code": "26105",
+"pref": "京都府",
+"name": "京都市東山区",
+"estimate": 682990,
+"last_year": 630769,
+"last_year_n": 3
+},
+{
+"code": "26106",
+"pref": "京都府",
+"name": "京都市下京区",
+"estimate": 809894,
+"last_year": 784615,
+"last_year_n": 43
+},
+{
+"code": "26107",
+"pref": "京都府",
+"name": "京都市南区",
+"estimate": 824356,
+"last_year": 800000,
+"last_year_n": 36
+},
+{
+"code": "26108",
+"pref": "京都府",
+"name": "京都市右京区",
+"estimate": 455784,
+"last_year": 472078,
+"last_year_n": 34
+},
+{
+"code": "26109",
+"pref": "京都府",
+"name": "京都市伏見区",
+"estimate": 352191,
+"last_year": 410000,
+"last_year_n": 28
+},
+{
+"code": "26110",
+"pref": "京都府",
+"name": "京都市山科区",
+"estimate": 300373,
+"last_year": 228571,
+"last_year_n": 15
+},
+{
+"code": "26111",
+"pref": "京都府",
+"name": "京都市西京区",
+"estimate": 388935,
+"last_year": 383333,
+"last_year_n": 2
+},
+{
+"code": "26204",
+"pref": "京都府",
+"name": "宇治市",
+"estimate": 317616,
+"last_year": 300000,
+"last_year_n": 10
+},
+{
+"code": "26207",
+"pref": "京都府",
+"name": "城陽市",
+"estimate": 371890,
+"last_year": 507692,
+"last_year_n": 3
+},
+{
+"code": "26208",
+"pref": "京都府",
+"name": "向日市",
+"estimate": 648026,
+"last_year": 707143,
+"last_year_n": 2
+},
+{
+"code": "26209",
+"pref": "京都府",
+"name": "長岡京市",
+"estimate": 358273,
+"last_year": 353846,
+"last_year_n": 3
+},
+{
+"code": "26210",
+"pref": "京都府",
+"name": "八幡市",
+"estimate": 200248,
+"last_year": 223558,
+"last_year_n": 10
+},
+{
+"code": "26211",
+"pref": "京都府",
+"name": "京田辺市",
+"estimate": 433872,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "26214",
+"pref": "京都府",
+"name": "木津川市",
+"estimate": 224683,
+"last_year": 243333,
+"last_year_n": 4
+},
+{
+"code": "26366",
+"pref": "京都府",
+"name": "相楽郡精華町",
+"estimate": 277196,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "27102",
+"pref": "大阪府",
+"name": "大阪市都島区",
+"estimate": 717521,
+"last_year": 800000,
+"last_year_n": 69
+},
+{
+"code": "27103",
+"pref": "大阪府",
+"name": "大阪市福島区",
+"estimate": 935028,
+"last_year": 900000,
+"last_year_n": 58
+},
+{
+"code": "27104",
+"pref": "大阪府",
+"name": "大阪市此花区",
+"estimate": 484014,
+"last_year": 496833,
+"last_year_n": 18
+},
+{
+"code": "27106",
+"pref": "大阪府",
+"name": "大阪市西区",
+"estimate": 880026,
+"last_year": 850000,
+"last_year_n": 139
+},
+{
+"code": "27107",
+"pref": "大阪府",
+"name": "大阪市港区",
+"estimate": 676339,
+"last_year": 643077,
+"last_year_n": 48
+},
+{
+"code": "27108",
+"pref": "大阪府",
+"name": "大阪市大正区",
+"estimate": 682020,
+"last_year": 850000,
+"last_year_n": 17
+},
+{
+"code": "27109",
+"pref": "大阪府",
+"name": "大阪市天王寺区",
+"estimate": 864312,
+"last_year": 840000,
+"last_year_n": 59
+},
+{
+"code": "27111",
+"pref": "大阪府",
+"name": "大阪市浪速区",
+"estimate": 968029,
+"last_year": 950000,
+"last_year_n": 74
+},
+{
+"code": "27113",
+"pref": "大阪府",
+"name": "大阪市西淀川区",
+"estimate": 469478,
+"last_year": 365714,
+"last_year_n": 30
+},
+{
+"code": "27114",
+"pref": "大阪府",
+"name": "大阪市東淀川区",
+"estimate": 550016,
+"last_year": 460000,
+"last_year_n": 47
+},
+{
+"code": "27115",
+"pref": "大阪府",
+"name": "大阪市東成区",
+"estimate": 924028,
+"last_year": 941667,
+"last_year_n": 42
+},
+{
+"code": "27116",
+"pref": "大阪府",
+"name": "大阪市生野区",
+"estimate": 498943,
+"last_year": 880000,
+"last_year_n": 21
+},
+{
+"code": "27117",
+"pref": "大阪府",
+"name": "大阪市旭区",
+"estimate": 372319,
+"last_year": 457143,
+"last_year_n": 11
+},
+{
+"code": "27118",
+"pref": "大阪府",
+"name": "大阪市城東区",
+"estimate": 500015,
+"last_year": 400000,
+"last_year_n": 72
+},
+{
+"code": "27119",
+"pref": "大阪府",
+"name": "大阪市阿倍野区",
+"estimate": 644305,
+"last_year": 625000,
+"last_year_n": 29
+},
+{
+"code": "27120",
+"pref": "大阪府",
+"name": "大阪市住吉区",
+"estimate": 473860,
+"last_year": 331469,
+"last_year_n": 18
+},
+{
+"code": "27121",
+"pref": "大阪府",
+"name": "大阪市東住吉区",
+"estimate": 473860,
+"last_year": 415385,
+"last_year_n": 21
+},
+{
+"code": "27122",
+"pref": "大阪府",
+"name": "大阪市西成区",
+"estimate": 350177,
+"last_year": 236364,
+"last_year_n": 7
+},
+{
+"code": "27123",
+"pref": "大阪府",
+"name": "大阪市淀川区",
+"estimate": 612875,
+"last_year": 666667,
+"last_year_n": 129
+},
+{
+"code": "27124",
+"pref": "大阪府",
+"name": "大阪市鶴見区",
+"estimate": 480014,
+"last_year": 460294,
+"last_year_n": 16
+},
+{
+"code": "27125",
+"pref": "大阪府",
+"name": "大阪市住之江区",
+"estimate": 311676,
+"last_year": 316667,
+"last_year_n": 22
+},
+{
+"code": "27126",
+"pref": "大阪府",
+"name": "大阪市平野区",
+"estimate": 366678,
+"last_year": 407143,
+"last_year_n": 24
+},
+{
+"code": "27127",
+"pref": "大阪府",
+"name": "大阪市北区",
+"estimate": 911456,
+"last_year": 807692,
+"last_year_n": 92
+},
+{
+"code": "27128",
+"pref": "大阪府",
+"name": "大阪市中央区",
+"estimate": 920027,
+"last_year": 882857,
+"last_year_n": 184
+},
+{
+"code": "27141",
+"pref": "大阪府",
+"name": "堺市堺区",
+"estimate": 361902,
+"last_year": 400549,
+"last_year_n": 38
+},
+{
+"code": "27142",
+"pref": "大阪府",
+"name": "堺市中区",
+"estimate": 220007,
+"last_year": 290000,
+"last_year_n": 8
+},
+{
+"code": "27143",
+"pref": "大阪府",
+"name": "堺市東区",
+"estimate": 203083,
+"last_year": 183333,
+"last_year_n": 3
+},
+{
+"code": "27144",
+"pref": "大阪府",
+"name": "堺市西区",
+"estimate": 364058,
+"last_year": 285417,
+"last_year_n": 12
+},
+{
+"code": "27145",
+"pref": "大阪府",
+"name": "堺市南区",
+"estimate": 275008,
+"last_year": 263333,
+"last_year_n": 18
+},
+{
+"code": "27146",
+"pref": "大阪府",
+"name": "堺市北区",
+"estimate": 408584,
+"last_year": 237500,
+"last_year_n": 19
+},
+{
+"code": "27202",
+"pref": "大阪府",
+"name": "岸和田市",
+"estimate": 234674,
+"last_year": 160000,
+"last_year_n": 7
+},
+{
+"code": "27203",
+"pref": "大阪府",
+"name": "豊中市",
+"estimate": 440013,
+"last_year": 407692,
+"last_year_n": 92
+},
+{
+"code": "27204",
+"pref": "大阪府",
+"name": "池田市",
+"estimate": 440013,
+"last_year": 400000,
+"last_year_n": 9
+},
+{
+"code": "27205",
+"pref": "大阪府",
+"name": "吹田市",
+"estimate": 526323,
+"last_year": 557143,
+"last_year_n": 116
+},
+{
+"code": "27206",
+"pref": "大阪府",
+"name": "泉大津市",
+"estimate": 288104,
+"last_year": 245128,
+"last_year_n": 4
+},
+{
+"code": "27207",
+"pref": "大阪府",
+"name": "高槻市",
+"estimate": 410679,
+"last_year": 373333,
+"last_year_n": 31
+},
+{
+"code": "27208",
+"pref": "大阪府",
+"name": "貝塚市",
+"estimate": 127028,
+"last_year": 92857,
+"last_year_n": 5
+},
+{
+"code": "27209",
+"pref": "大阪府",
+"name": "守口市",
+"estimate": 399679,
+"last_year": 357143,
+"last_year_n": 19
+},
+{
+"code": "27210",
+"pref": "大阪府",
+"name": "枚方市",
+"estimate": 304624,
+"last_year": 238012,
+"last_year_n": 36
+},
+{
+"code": "27211",
+"pref": "大阪府",
+"name": "茨木市",
+"estimate": 385012,
+"last_year": 316667,
+"last_year_n": 45
+},
+{
+"code": "27212",
+"pref": "大阪府",
+"name": "八尾市",
+"estimate": 330010,
+"last_year": 386667,
+"last_year_n": 18
+},
+{
+"code": "27213",
+"pref": "大阪府",
+"name": "泉佐野市",
+"estimate": 203083,
+"last_year": 250000,
+"last_year_n": 6
+},
+{
+"code": "27214",
+"pref": "大阪府",
+"name": "富田林市",
+"estimate": 176005,
+"last_year": 141471,
+"last_year_n": 4
+},
+{
+"code": "27215",
+"pref": "大阪府",
+"name": "寝屋川市",
+"estimate": 280008,
+"last_year": 350000,
+"last_year_n": 19
+},
+{
+"code": "27216",
+"pref": "大阪府",
+"name": "河内長野市",
+"estimate": 130226,
+"last_year": 173333,
+"last_year_n": 7
+},
+{
+"code": "27217",
+"pref": "大阪府",
+"name": "松原市",
+"estimate": 220007,
+"last_year": 184615,
+"last_year_n": 9
+},
+{
+"code": "27218",
+"pref": "大阪府",
+"name": "大東市",
+"estimate": 360199,
+"last_year": 275000,
+"last_year_n": 8
+},
+{
+"code": "27219",
+"pref": "大阪府",
+"name": "和泉市",
+"estimate": 235721,
+"last_year": 228571,
+"last_year_n": 17
+},
+{
+"code": "27220",
+"pref": "大阪府",
+"name": "箕面市",
+"estimate": 389242,
+"last_year": 366667,
+"last_year_n": 15
+},
+{
+"code": "27221",
+"pref": "大阪府",
+"name": "柏原市",
+"estimate": 275008,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "27222",
+"pref": "大阪府",
+"name": "羽曳野市",
+"estimate": 293342,
+"last_year": 319872,
+"last_year_n": 2
+},
+{
+"code": "27223",
+"pref": "大阪府",
+"name": "門真市",
+"estimate": 320010,
+"last_year": 279487,
+"last_year_n": 6
+},
+{
+"code": "27224",
+"pref": "大阪府",
+"name": "摂津市",
+"estimate": 374011,
+"last_year": 385714,
+"last_year_n": 5
+},
+{
+"code": "27225",
+"pref": "大阪府",
+"name": "高石市",
+"estimate": 282342,
+"last_year": 200000,
+"last_year_n": 13
+},
+{
+"code": "27226",
+"pref": "大阪府",
+"name": "藤井寺市",
+"estimate": 418012,
+"last_year": 280000,
+"last_year_n": 2
+},
+{
+"code": "27227",
+"pref": "大阪府",
+"name": "東大阪市",
+"estimate": 348344,
+"last_year": 403333,
+"last_year_n": 64
+},
+{
+"code": "27228",
+"pref": "大阪府",
+"name": "泉南市",
+"estimate": 80951,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "27229",
+"pref": "大阪府",
+"name": "四條畷市",
+"estimate": 314295,
+"last_year": 64000,
+"last_year_n": 1
+},
+{
+"code": "27230",
+"pref": "大阪府",
+"name": "交野市",
+"estimate": 253854,
+"last_year": 208036,
+"last_year_n": 6
+},
+{
+"code": "27231",
+"pref": "大阪府",
+"name": "大阪狭山市",
+"estimate": 110003,
+"last_year": 50000,
+"last_year_n": 7
+},
+{
+"code": "27232",
+"pref": "大阪府",
+"name": "阪南市",
+"estimate": 141433,
+"last_year": 132500,
+"last_year_n": 2
+},
+{
+"code": "27301",
+"pref": "大阪府",
+"name": "三島郡島本町",
+"estimate": 322112,
+"last_year": 265128,
+"last_year_n": 12
+},
+{
+"code": "27361",
+"pref": "大阪府",
+"name": "泉南郡熊取町",
+"estimate": 136004,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "28101",
+"pref": "兵庫県",
+"name": "神戸市東灘区",
+"estimate": 455566,
+"last_year": 400000,
+"last_year_n": 68
+},
+{
+"code": "28102",
+"pref": "兵庫県",
+"name": "神戸市灘区",
+"estimate": 466902,
+"last_year": 523077,
+"last_year_n": 19
+},
+{
+"code": "28105",
+"pref": "兵庫県",
+"name": "神戸市兵庫区",
+"estimate": 835204,
+"last_year": 825000,
+"last_year_n": 60
+},
+{
+"code": "28106",
+"pref": "兵庫県",
+"name": "神戸市長田区",
+"estimate": 360656,
+"last_year": 271429,
+"last_year_n": 13
+},
+{
+"code": "28107",
+"pref": "兵庫県",
+"name": "神戸市須磨区",
+"estimate": 197201,
+"last_year": 183333,
+"last_year_n": 33
+},
+{
+"code": "28108",
+"pref": "兵庫県",
+"name": "神戸市垂水区",
+"estimate": 223218,
+"last_year": 312157,
+"last_year_n": 40
+},
+{
+"code": "28109",
+"pref": "兵庫県",
+"name": "神戸市北区",
+"estimate": 127833,
+"last_year": 187594,
+"last_year_n": 18
+},
+{
+"code": "28110",
+"pref": "兵庫県",
+"name": "神戸市中央区",
+"estimate": 793444,
+"last_year": 850000,
+"last_year_n": 125
+},
+{
+"code": "28111",
+"pref": "兵庫県",
+"name": "神戸市西区",
+"estimate": 270213,
+"last_year": 304167,
+"last_year_n": 20
+},
+{
+"code": "28201",
+"pref": "兵庫県",
+"name": "姫路市",
+"estimate": 189819,
+"last_year": 228571,
+"last_year_n": 41
+},
+{
+"code": "28202",
+"pref": "兵庫県",
+"name": "尼崎市",
+"estimate": 417602,
+"last_year": 486111,
+"last_year_n": 64
+},
+{
+"code": "28203",
+"pref": "兵庫県",
+"name": "明石市",
+"estimate": 243601,
+"last_year": 246154,
+"last_year_n": 39
+},
+{
+"code": "28204",
+"pref": "兵庫県",
+"name": "西宮市",
+"estimate": 477260,
+"last_year": 440000,
+"last_year_n": 117
+},
+{
+"code": "28206",
+"pref": "兵庫県",
+"name": "芦屋市",
+"estimate": 458057,
+"last_year": 533333,
+"last_year_n": 45
+},
+{
+"code": "28207",
+"pref": "兵庫県",
+"name": "伊丹市",
+"estimate": 352352,
+"last_year": 500000,
+"last_year_n": 20
+},
+{
+"code": "28210",
+"pref": "兵庫県",
+"name": "加古川市",
+"estimate": 167041,
+"last_year": 148571,
+"last_year_n": 20
+},
+{
+"code": "28214",
+"pref": "兵庫県",
+"name": "宝塚市",
+"estimate": 330602,
+"last_year": 266667,
+"last_year_n": 45
+},
+{
+"code": "28217",
+"pref": "兵庫県",
+"name": "川西市",
+"estimate": 326459,
+"last_year": 311111,
+"last_year_n": 19
+},
+{
+"code": "28219",
+"pref": "兵庫県",
+"name": "三田市",
+"estimate": 208801,
+"last_year": 232692,
+"last_year_n": 10
+},
+{
+"code": "29201",
+"pref": "奈良県",
+"name": "奈良市",
+"estimate": 304861,
+"last_year": 358235,
+"last_year_n": 36
+},
+{
+"code": "29202",
+"pref": "奈良県",
+"name": "大和高田市",
+"estimate": 170722,
+"last_year": 207051,
+"last_year_n": 4
+},
+{
+"code": "29203",
+"pref": "奈良県",
+"name": "大和郡山市",
+"estimate": 259132,
+"last_year": 242857,
+"last_year_n": 3
+},
+{
+"code": "29204",
+"pref": "奈良県",
+"name": "天理市",
+"estimate": 142269,
+"last_year": 146667,
+"last_year_n": 2
+},
+{
+"code": "29205",
+"pref": "奈良県",
+"name": "橿原市",
+"estimate": 243156,
+"last_year": 164286,
+"last_year_n": 8
+},
+{
+"code": "29206",
+"pref": "奈良県",
+"name": "桜井市",
+"estimate": 134549,
+"last_year": 125495,
+"last_year_n": 4
+},
+{
+"code": "29209",
+"pref": "奈良県",
+"name": "生駒市",
+"estimate": 259132,
+"last_year": 258824,
+"last_year_n": 9
+},
+{
+"code": "29210",
+"pref": "奈良県",
+"name": "香芝市",
+"estimate": 323661,
+"last_year": 306667,
+"last_year_n": 3
+},
+{
+"code": "29425",
+"pref": "奈良県",
+"name": "北葛城郡王寺町",
+"estimate": 311897,
+"last_year": 292308,
+"last_year_n": 3
+},
+{
+"code": "30201",
+"pref": "和歌山県",
+"name": "和歌山市",
+"estimate": 255668,
+"last_year": 236364,
+"last_year_n": 17
+},
+{
+"code": "31201",
+"pref": "鳥取県",
+"name": "鳥取市",
+"estimate": 302266,
+"last_year": 226667,
+"last_year_n": 3
+},
+{
+"code": "31202",
+"pref": "鳥取県",
+"name": "米子市",
+"estimate": 213403,
+"last_year": 483333,
+"last_year_n": 7
+},
+{
+"code": "32201",
+"pref": "島根県",
+"name": "松江市",
+"estimate": 262650,
+"last_year": 218182,
+"last_year_n": 5
+},
+{
+"code": "33101",
+"pref": "岡山県",
+"name": "岡山市北区",
+"estimate": 355671,
+"last_year": 314286,
+"last_year_n": 33
+},
+{
+"code": "33102",
+"pref": "岡山県",
+"name": "岡山市中区",
+"estimate": 279065,
+"last_year": 261538,
+"last_year_n": 4
+},
+{
+"code": "33104",
+"pref": "岡山県",
+"name": "岡山市南区",
+"estimate": 256083,
+"last_year": 100000,
+"last_year_n": 1
+},
+{
+"code": "33202",
+"pref": "岡山県",
+"name": "倉敷市",
+"estimate": 292025,
+"last_year": 251250,
+"last_year_n": 10
+},
+{
+"code": "34101",
+"pref": "広島県",
+"name": "広島市中区",
+"estimate": 426806,
+"last_year": 392949,
+"last_year_n": 18
+},
+{
+"code": "34102",
+"pref": "広島県",
+"name": "広島市東区",
+"estimate": 322912,
+"last_year": 384615,
+"last_year_n": 7
+},
+{
+"code": "34103",
+"pref": "広島県",
+"name": "広島市南区",
+"estimate": 441096,
+"last_year": 413393,
+"last_year_n": 10
+},
+{
+"code": "34104",
+"pref": "広島県",
+"name": "広島市西区",
+"estimate": 361143,
+"last_year": 350000,
+"last_year_n": 11
+},
+{
+"code": "34105",
+"pref": "広島県",
+"name": "広島市安佐南区",
+"estimate": 411563,
+"last_year": 457692,
+"last_year_n": 6
+},
+{
+"code": "34106",
+"pref": "広島県",
+"name": "広島市安佐北区",
+"estimate": 225259,
+"last_year": 231410,
+"last_year_n": 2
+},
+{
+"code": "34107",
+"pref": "広島県",
+"name": "広島市安芸区",
+"estimate": 229818,
+"last_year": 150000,
+"last_year_n": 4
+},
+{
+"code": "34108",
+"pref": "広島県",
+"name": "広島市佐伯区",
+"estimate": 337141,
+"last_year": 276190,
+"last_year_n": 8
+},
+{
+"code": "34202",
+"pref": "広島県",
+"name": "呉市",
+"estimate": 237411,
+"last_year": 269231,
+"last_year_n": 10
+},
+{
+"code": "34204",
+"pref": "広島県",
+"name": "三原市",
+"estimate": 252683,
+"last_year": 165714,
+"last_year_n": 2
+},
+{
+"code": "34205",
+"pref": "広島県",
+"name": "尾道市",
+"estimate": 317296,
+"last_year": 257143,
+"last_year_n": 2
+},
+{
+"code": "34207",
+"pref": "広島県",
+"name": "福山市",
+"estimate": 272681,
+"last_year": 270635,
+"last_year_n": 22
+},
+{
+"code": "34212",
+"pref": "広島県",
+"name": "東広島市",
+"estimate": 349526,
+"last_year": 367914,
+"last_year_n": 2
+},
+{
+"code": "34213",
+"pref": "広島県",
+"name": "廿日市市",
+"estimate": 412579,
+"last_year": 283333,
+"last_year_n": 4
+},
+{
+"code": "35201",
+"pref": "山口県",
+"name": "下関市",
+"estimate": 179708,
+"last_year": 188889,
+"last_year_n": 13
+},
+{
+"code": "35202",
+"pref": "山口県",
+"name": "宇部市",
+"estimate": 213403,
+"last_year": 254412,
+"last_year_n": 4
+},
+{
+"code": "35203",
+"pref": "山口県",
+"name": "山口市",
+"estimate": 224635,
+"last_year": 169328,
+"last_year_n": 10
+},
+{
+"code": "35206",
+"pref": "山口県",
+"name": "防府市",
+"estimate": 227630,
+"last_year": 308333,
+"last_year_n": 2
+},
+{
+"code": "35208",
+"pref": "山口県",
+"name": "岩国市",
+"estimate": 245062,
+"last_year": 154808,
+"last_year_n": 4
+},
+{
+"code": "35215",
+"pref": "山口県",
+"name": "周南市",
+"estimate": 193228,
+"last_year": 200000,
+"last_year_n": 5
+},
+{
+"code": "36201",
+"pref": "徳島県",
+"name": "徳島市",
+"estimate": 195619,
+"last_year": 171429,
+"last_year_n": 23
+},
+{
+"code": "37201",
+"pref": "香川県",
+"name": "高松市",
+"estimate": 198160,
+"last_year": 167949,
+"last_year_n": 22
+},
+{
+"code": "37202",
+"pref": "香川県",
+"name": "丸亀市",
+"estimate": 180059,
+"last_year": 130357,
+"last_year_n": 2
+},
+{
+"code": "38201",
+"pref": "愛媛県",
+"name": "松山市",
+"estimate": 230594,
+"last_year": 206667,
+"last_year_n": 32
+},
+{
+"code": "38202",
+"pref": "愛媛県",
+"name": "今治市",
+"estimate": 220516,
+"last_year": 251748,
+"last_year_n": 4
+},
+{
+"code": "38205",
+"pref": "愛媛県",
+"name": "新居浜市",
+"estimate": 154717,
+"last_year": 247059,
+"last_year_n": 1
+},
+{
+"code": "38206",
+"pref": "愛媛県",
+"name": "西条市",
+"estimate": 213403,
+"last_year": 221429,
+"last_year_n": 2
+},
+{
+"code": "39201",
+"pref": "高知県",
+"name": "高知市",
+"estimate": 246234,
+"last_year": 230769,
+"last_year_n": 9
+},
+{
+"code": "40101",
+"pref": "福岡県",
+"name": "北九州市門司区",
+"estimate": 189403,
+"last_year": 140643,
+"last_year_n": 6
+},
+{
+"code": "40103",
+"pref": "福岡県",
+"name": "北九州市若松区",
+"estimate": 154540,
+"last_year": 100000,
+"last_year_n": 3
+},
+{
+"code": "40105",
+"pref": "福岡県",
+"name": "北九州市戸畑区",
+"estimate": 210137,
+"last_year": 154808,
+"last_year_n": 8
+},
+{
+"code": "40106",
+"pref": "福岡県",
+"name": "北九州市小倉北区",
+"estimate": 203062,
+"last_year": 184615,
+"last_year_n": 31
+},
+{
+"code": "40107",
+"pref": "福岡県",
+"name": "北九州市小倉南区",
+"estimate": 200330,
+"last_year": 174107,
+"last_year_n": 10
+},
+{
+"code": "40108",
+"pref": "福岡県",
+"name": "北九州市八幡東区",
+"estimate": 242558,
+"last_year": 271429,
+"last_year_n": 4
+},
+{
+"code": "40109",
+"pref": "福岡県",
+"name": "北九州市八幡西区",
+"estimate": 170541,
+"last_year": 130256,
+"last_year_n": 14
+},
+{
+"code": "40131",
+"pref": "福岡県",
+"name": "福岡市東区",
+"estimate": 422970,
+"last_year": 440196,
+"last_year_n": 70
+},
+{
+"code": "40132",
+"pref": "福岡県",
+"name": "福岡市博多区",
+"estimate": 619202,
+"last_year": 580000,
+"last_year_n": 125
+},
+{
+"code": "40133",
+"pref": "福岡県",
+"name": "福岡市中央区",
+"estimate": 635758,
+"last_year": 600000,
+"last_year_n": 130
+},
+{
+"code": "40134",
+"pref": "福岡県",
+"name": "福岡市南区",
+"estimate": 349667,
+"last_year": 376471,
+"last_year_n": 66
+},
+{
+"code": "40135",
+"pref": "福岡県",
+"name": "福岡市西区",
+"estimate": 382448,
+"last_year": 400000,
+"last_year_n": 27
+},
+{
+"code": "40136",
+"pref": "福岡県",
+"name": "福岡市城南区",
+"estimate": 365147,
+"last_year": 298295,
+"last_year_n": 22
+},
+{
+"code": "40137",
+"pref": "福岡県",
+"name": "福岡市早良区",
+"estimate": 531265,
+"last_year": 514286,
+"last_year_n": 37
+},
+{
+"code": "40202",
+"pref": "福岡県",
+"name": "大牟田市",
+"estimate": 178727,
+"last_year": 131882,
+"last_year_n": 2
+},
+{
+"code": "40203",
+"pref": "福岡県",
+"name": "久留米市",
+"estimate": 204883,
+"last_year": 204000,
+"last_year_n": 24
+},
+{
+"code": "40205",
+"pref": "福岡県",
+"name": "飯塚市",
+"estimate": 250551,
+"last_year": 284314,
+"last_year_n": 2
+},
+{
+"code": "40218",
+"pref": "福岡県",
+"name": "春日市",
+"estimate": 282819,
+"last_year": 273162,
+"last_year_n": 16
+},
+{
+"code": "41201",
+"pref": "佐賀県",
+"name": "佐賀市",
+"estimate": 227301,
+"last_year": 357143,
+"last_year_n": 7
+},
+{
+"code": "41202",
+"pref": "佐賀県",
+"name": "唐津市",
+"estimate": 243889,
+"last_year": 233036,
+"last_year_n": 2
+},
+{
+"code": "42201",
+"pref": "長崎県",
+"name": "長崎市",
+"estimate": 361451,
+"last_year": 386667,
+"last_year_n": 26
+},
+{
+"code": "42202",
+"pref": "長崎県",
+"name": "佐世保市",
+"estimate": 251193,
+"last_year": 294118,
+"last_year_n": 9
+},
+{
+"code": "42204",
+"pref": "長崎県",
+"name": "諫早市",
+"estimate": 197532,
+"last_year": 553846,
+"last_year_n": 1
+},
+{
+"code": "43101",
+"pref": "熊本県",
+"name": "熊本市中央区",
+"estimate": 256083,
+"last_year": 325000,
+"last_year_n": 29
+},
+{
+"code": "43102",
+"pref": "熊本県",
+"name": "熊本市東区",
+"estimate": 227693,
+"last_year": 170833,
+"last_year_n": 6
+},
+{
+"code": "43103",
+"pref": "熊本県",
+"name": "熊本市西区",
+"estimate": 462373,
+"last_year": 300000,
+"last_year_n": 5
+},
+{
+"code": "43104",
+"pref": "熊本県",
+"name": "熊本市南区",
+"estimate": 337443,
+"last_year": 463158,
+"last_year_n": 1
+},
+{
+"code": "43105",
+"pref": "熊本県",
+"name": "熊本市北区",
+"estimate": 288722,
+"last_year": 247059,
+"last_year_n": 1
+},
+{
+"code": "44201",
+"pref": "大分県",
+"name": "大分市",
+"estimate": 239294,
+"last_year": 220000,
+"last_year_n": 36
+},
+{
+"code": "44202",
+"pref": "大分県",
+"name": "別府市",
+"estimate": 208957,
+"last_year": 211667,
+"last_year_n": 16
+},
+{
+"code": "45201",
+"pref": "宮崎県",
+"name": "宮崎市",
+"estimate": 232281,
+"last_year": 206667,
+"last_year_n": 18
+},
+{
+"code": "46201",
+"pref": "鹿児島県",
+"name": "鹿児島市",
+"estimate": 320104,
+"last_year": 347899,
+"last_year_n": 38
+},
+{
+"code": "46215",
+"pref": "鹿児島県",
+"name": "薩摩川内市",
+"estimate": 338396,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "46218",
+"pref": "鹿児島県",
+"name": "霧島市",
+"estimate": 296393,
+"last_year": null,
+"last_year_n": 0
+},
+{
+"code": "47201",
+"pref": "沖縄県",
+"name": "那覇市",
+"estimate": 502124,
+"last_year": 450769,
+"last_year_n": 30
+},
+{
+"code": "47208",
+"pref": "沖縄県",
+"name": "浦添市",
+"estimate": 497809,
+"last_year": 582083,
+"last_year_n": 4
+},
+{
+"code": "47211",
+"pref": "沖縄県",
+"name": "沖縄市",
+"estimate": 444589,
+"last_year": 483333,
+"last_year_n": 5
+}
+]
+}

@@ -98,3 +98,13 @@ h2.list { font-size: 15px; color: var(--ink); margin: 0; padding-bottom: 8px; bo
   nav { gap: 12px; font-size: 13px; }
   .lead-t { font-size: 19px; }
 }
+
+/* 公開中の推定 */
+.facts th { width: 12em; color: var(--ink2); font-weight: 500; }
+.note { color: var(--ink2); font-size: 14px; }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 2px solid var(--rule); }
+summary { cursor: pointer; padding: 12px 0; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
+summary span { color: var(--ink2); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
+.est { margin: 0 0 16px; }
+.est .n, .est th.n { text-align: right; font-variant-numeric: tabular-nums; }
