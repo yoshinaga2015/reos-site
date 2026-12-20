@@ -30,6 +30,11 @@ nav a:hover { color: var(--accent); }
 main.wrap { padding-top: 56px; padding-bottom: 80px; }
 footer.site { border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; line-height: 1.8; padding: 24px 0 48px; }
 footer.site a { color: var(--ink2); }
+.foot-links { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0; }
+.feed { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.feed:hover { color: var(--accent); }
+.feed-icon { flex: none; }
+.feed-url code { font-size: 15px; padding: 4px 8px; }
 
 /* 見出しと本文 */
 h1 { font-size: 26px; line-height: 1.5; margin: 8px 0 16px; font-weight: 700; }

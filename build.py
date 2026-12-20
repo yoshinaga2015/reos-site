@@ -97,6 +97,11 @@ def body_without_title(text):
     return re.sub(r"^#\s+.+\n", "", text.lstrip(), count=1)
 
 # ---------- ページの型 ----------
+# フィードのアイコン(点と2本の弧。currentColor で文字と同じ色になる)
+FEED_ICON = ('<svg class="feed-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">'
+             '<circle cx="3" cy="13" r="2" fill="currentColor"/>'
+             '<path d="M1 7.5a7.5 7.5 0 0 1 7.5 7.5M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+
 # スタイルシートを直したとき、ブラウザに残った古いものを使わせないため、中身のハッシュをURLに付ける
 CSS_VER = hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]
 
@@ -116,7 +121,8 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <meta property="og:type" content="{kind}"><meta property="og:url" content="{url}"><meta property="og:site_name" content="{SITE['title']}">
 <meta name="application-name" content="{SITE['title']}">
 {og_img}
-<link rel="alternate" type="application/atom+xml" title="{SITE['title']}" href="{PATH}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{SITE['title']}(RSS)" href="{PATH}/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="{SITE['title']}(Atom)" href="{PATH}/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{PATH}/style.css?v={CSS_VER}">
@@ -132,7 +138,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 </main>
 <footer class="site"><div class="wrap">
 <p>{html.escape(SITE['footer'])}</p>
-<p><a href="{PATH}/about/">reosについて</a> · <a href="{PATH}/feed.xml">更新情報(Atom)</a></p>
+<p class="foot-links"><a href="{PATH}/about/">reosについて</a><a class="feed" href="{PATH}/feed/" aria-label="RSSで新しい記事を受け取る">{FEED_ICON}RSS</a></p>
 </div></footer>
 </body>
 </html>
@@ -212,6 +218,23 @@ def build(out):
 <author><name>{SITE['title']}</name></author>
 {entries}</feed>
 """, encoding="utf-8")
+    items = "".join(f"""<item><title>{html.escape(a['title'])}</title><link>{BASE}/articles/{a['slug']}/</link><guid isPermaLink="true">{BASE}/articles/{a['slug']}/</guid>
+<pubDate>{dt.datetime.fromisoformat(a['published'][:10]).strftime('%a, %d %b %Y')} 00:00:00 +0900</pubDate><description>{html.escape(a['desc'])}</description></item>
+""" for a in arts[:30])
+    (out / "rss.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{SITE['title']}</title><link>{BASE}/</link>
+<description>{html.escape(SITE['descriptor'])}</description><language>ja</language><atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>
+{items}</channel></rss>
+""", encoding="utf-8")
+    # フィードの案内のページ。フッターの RSS ボタンはここに来る(XMLのファイルはブラウザで開いても読めないため)
+    latest = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/">{inline(a["title"])}</a>(<time>{a["published"][:10].replace("-", ".")}</time>)</li>' for a in arts[:5])
+    fd = out / "feed"; fd.mkdir(parents=True, exist_ok=True)
+    fd.joinpath("index.html").write_text(page("RSSで新しい記事を受け取る", f"""<article><h1>RSSで新しい記事を受け取る</h1>
+<p>次のアドレスをフィードリーダー(Feedly、Inoreader、NetNewsWire など)に登録すると、reos に新しい記事が公開されるたびに届く。</p>
+<p class="feed-url"><code>{BASE}/rss.xml</code></p>
+<p>Atom 形式に対応したリーダーでは <code>{BASE}/feed.xml</code> も使える。多くのリーダーは、サイトのアドレス <code>{BASE}/</code> を入れるだけでも見つける。</p>
+<h2>最近の記事</h2>{f'<ul>{latest}</ul>' if latest else '<p>公開済みの記事はまだない。</p>'}</article>""",
+        desc="reos の新しい記事をフィードリーダーで受け取るためのアドレス。", path="/feed/"), encoding="utf-8")
     urls = [f"{BASE}/", f"{BASE}/about/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
