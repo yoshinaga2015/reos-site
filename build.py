@@ -183,41 +183,104 @@ def man(v):
     """円/㎡ を 万円/㎡ の小数1桁に。"""
     return "—" if v is None else f"{v / 10000:.1f}"
 
-def estimate_section(e):
-    jd = lambda s: f"{int(s[:4])}年{int(s[5:7])}月{int(s[8:10])}日" if s else ""
+def pct(r):
+    return None if not r["last_year"] else r["estimate"] / r["last_year"] - 1
+
+def fmt_pct(v):
+    return "—" if v is None else f"{v * 100:+.1f}%"
+
+def estimate_chart(e, n):
+    """図: 都道府県ごとの、推定値の前年同期比(市区町村の中央値)。前年同期の取引が10件以上の市区町村が3つ以上ある都道府県だけ。
+    色は voice-and-tone.md の配色(PRIMARY #1f5fae、REF 灰、ACCENT #e0702f)。SVGを直接書く(build.py は標準ライブラリだけ)。"""
+    import statistics as stt
+    ok = [r for r in e["rows"] if r["last_year"] and r["last_year_n"] >= 10]
+    by = {}
+    for r in ok: by.setdefault(r["pref"], []).append(pct(r))
+    prefs = sorted(((p, stt.median(v), len(v)) for p, v in by.items() if len(v) >= 3), key=lambda x: x[1], reverse=True)
+    if not prefs: return ""
+    nat = stt.median([pct(r) for r in ok])
+    lo = min(min(v for _, v, _ in prefs), 0, nat); hi = max(max(v for _, v, _ in prefs), 0, nat)
+    import math; step = 0.05; lo = math.floor(lo / step) * step; hi = math.ceil(hi / step) * step
+    W, L, R, T, RH = 600, 72, 52, 28, 28
+    H = T + RH * len(prefs) + 36
+    X = lambda v: L + (v - lo) / (hi - lo) * (W - L - R)
+    s = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="都道府県別の、推定値の前年同期比">']
+    k = round(lo / step)
+    while k * step <= hi + 1e-9:
+        v = k * step; x = X(v)
+        s.append(f'<line x1="{x:.1f}" y1="{T - 8}" x2="{x:.1f}" y2="{H - 30}" class="{"zero" if k == 0 else "grid"}"/>'
+                 f'<text x="{x:.1f}" y="{H - 12}" class="tick" text-anchor="middle">{v * 100:+.0f}%</text>'.replace("+0%", "0%"))
+        k += 1
+    xn = X(nat)
+    s.append(f'<line x1="{xn:.1f}" y1="{T - 12}" x2="{xn:.1f}" y2="{H - 30}" class="nat"/><text x="{xn + 4:.1f}" y="{T - 14}" class="natl">全国 {nat * 100:+.1f}%</text>')
+    for i, (p, v, c) in enumerate(prefs):
+        y = T + RH * i + RH / 2; x = X(v)
+        s.append(f'<g><title>{p}: {v * 100:+.1f}%({c}市区町村の中央値)</title>'
+                 f'<text x="{L - 12}" y="{y + 4:.1f}" class="lab" text-anchor="end">{p}</text>'
+                 f'<line x1="{X(0):.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y:.1f}" class="stem"/>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="dot"/>'
+                 f'<text x="{x + (10 if v >= 0 else -10):.1f}" y="{y + 4:.1f}" class="val" text-anchor="{"start" if v >= 0 else "end"}">{v * 100:+.1f}%</text></g>')
+    s.append("</svg>")
+    return (f'<figure class="fig"><figcaption><strong>図{n} 都道府県別の、推定値の前年同期比</strong>'
+            f'<span>推定値 ÷ 前年同期の実績 − 1。市区町村ごとの値の中央値。前年同期の取引が10件以上の市区町村が3つ以上ある{len(prefs)}都道府県</span></figcaption>'
+            + "".join(s) + "</figure>")
+
+def estimate_main(e, n):
     rows = e["rows"]; by = {}
     for r in rows: by.setdefault(r["pref"], []).append(r)
     groups = ""
     for p in sorted(by, key=lambda p: PREF_ORDER.index(p) if p in PREF_ORDER else 99):
-        trs = "".join(f'<tr><td>{html.escape(r["name"])}</td><td class="n">{man(r["estimate"])}</td><td class="n">{man(r["last_year"])}</td>'
-                      f'<td class="n">{r["last_year_n"]}</td></tr>' for r in by[p])
+        trs = "".join(f'<tr data-q="{html.escape(p + r["name"])}"><td>{html.escape(r["name"])}</td><td class="n">{man(r["estimate"])}</td>'
+                      f'<td class="n">{man(r["last_year"])}</td><td class="n">{fmt_pct(pct(r))}</td><td class="n">{r["last_year_n"]}</td></tr>' for r in by[p])
         groups += (f'<details><summary>{html.escape(p)}<span>{len(by[p])}市区町村</span></summary>'
-                   f'<table class="est"><thead><tr><th>市区町村</th><th class="n">推定値(万円/㎡)</th><th class="n">前年同期の実績(万円/㎡)</th><th class="n">前年同期の件数</th></tr></thead>'
+                   f'<table class="est"><thead><tr><th>市区町村</th><th class="n">推定値</th><th class="n">前年同期の実績</th><th class="n">前年同期比</th><th class="n">前年同期の件数</th></tr></thead>'
                    f'<tbody>{trs}</tbody></table></details>')
-    py = e["year"] - 1
-    answer = (f'<a href="{e["answer_url"]}">検証の記事</a>' if e.get("answer_url") else "未(国の公表後に、検証の記事で報告する)")
     pub = re.sub(r"^.*?(（|\()", "", e["publication"]).rstrip("）)。") or e["publication"]
-    return f"""<section class="estimate"><h2>{e['year']}年第{e['quarter']}四半期の推定({jd(e['registered'])}登録)</h2>
+    return f"""<section class="estimate"><h2>{e['year']}年第{e['quarter']}四半期の推定</h2>
+<p class="meta-line">{len(rows)}市区町村。{html.escape(pub)}。答え合わせ: {(f'<a href="{e["answer_url"]}">検証の記事</a>' if e.get("answer_url") else "未")}</p>
+{estimate_chart(e, n)}
+<div class="search"><label for="q-{e['name']}">市区町村を探す</label><input id="q-{e['name']}" type="search" placeholder="例: 港区、札幌市、福岡" autocomplete="off" data-target="t-{e['name']}"><span class="hits" aria-live="polite"></span></div>
+<p class="unit">値は1㎡あたりの価格の中央値(万円)。都道府県名を押すと開く。</p>
+<div id="t-{e['name']}" class="groups">{groups}</div></section>"""
+
+def estimate_conditions(e):
+    jd = lambda s: f"{int(s[:4])}年{int(s[5:7])}月{int(s[8:10])}日" if s else ""
+    py = e["year"] - 1
+    return f"""<h3>{e['year']}年第{e['quarter']}四半期の推定({jd(e['registered'])}登録)</h3>
 <table class="facts"><tbody>
-<tr><th>国の公表</th><td>{html.escape(pub)}</td></tr>
-<tr><th>市区町村の数</th><td>{len(rows)}</td></tr>
 <tr><th>推定の方法</th><td>{html.escape(e['method'])}</td></tr>
 <tr><th>比べる相手</th><td>{html.escape(e['baseline'])}</td></tr>
 <tr><th>採否の基準</th><td>{html.escape(e['criterion'])}</td></tr>
 <tr><th>評価する市区町村</th><td>{html.escape(e['cells'])}</td></tr>
-<tr><th>答え合わせ</th><td>{answer}</td></tr>
 <tr><th>公表前に固定した証拠</th><td><a href="{e['doc_url']}">登録の文書</a>(GitHub)と、<a href="{e['archive_url']}">Internet Archive の魚拓</a></td></tr>
 </tbody></table>
-<p class="note">値は1㎡あたりの価格の中央値(万円)。前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。都道府県名を押すと開く。</p>
-{groups}</section>"""
+<p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。</p>"""
+
+SEARCH_JS = """<script>
+document.querySelectorAll('.search input').forEach(function (inp) {
+  var box = document.getElementById(inp.dataset.target), hits = inp.parentNode.querySelector('.hits');
+  inp.addEventListener('input', function () {
+    var q = inp.value.trim(), n = 0;
+    box.querySelectorAll('details').forEach(function (d) {
+      var m = 0;
+      d.querySelectorAll('tbody tr').forEach(function (tr) { var ok = !q || tr.dataset.q.indexOf(q) >= 0; tr.hidden = !ok; if (ok) m++; });
+      d.hidden = q && !m; d.open = !!(q && m); n += q ? m : 0;
+    });
+    hits.textContent = q ? n + '件' : '';
+  });
+});
+</script>"""
 
 def estimates_page(out):
     es = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "estimates").glob("*.json"), reverse=True)] if (ROOT / "data" / "estimates").exists() else []
     body = ('<article><h1>公開中の推定</h1>'
-            '<p>国土交通省が取引価格を公表する前に、市区町村別の中古マンションの1㎡あたり価格を推定し、ここに公開している。推定値は公表前にGitHubで固定し、Internet Archive に保存しているので、あとから書き換えられない。公表後に実績と照合し、結果は検証の記事で報告する。外れた市区町村も含めて掲載する。</p>'
-            + ("".join(estimate_section(e) for e in es) if es else "<p>公開中の推定はまだない。</p>")
+            '<p>国土交通省が取引価格を公表する前に推定した、市区町村別の中古マンションの1㎡あたり価格。</p>'
+            + ("".join(estimate_main(e, i + 1) for i, e in enumerate(es)) if es else "<p>公開中の推定はまだない。</p>")
+            + ('<h2>推定の条件と証拠</h2><p>推定値は公表前にGitHubで固定し、Internet Archive に保存しているため、あとから書き換えられない。公表後に実績と照合し、外れた市区町村も含めて検証の記事で報告する。</p>'
+               + "".join(estimate_conditions(e) for e in es) if es else "")
             + '<h2>出典</h2><p>出典:国土交通省 不動産情報ライブラリ(https://www.reinfolib.mlit.go.jp/)「不動産取引価格情報」をもとに作成者が加工して作成。推定は作成者によるもので、国土交通省が作成・公表したものではない。</p>'
-            '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></article>')
+            '<p>このサービスは、国土交通省の不動産情報ライブラリのAPI機能を使用していますが、提供情報の最新性、正確性、完全性等が保証されたものではありません。</p></article>'
+            + SEARCH_JS)
     d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page("公開中の推定", body, desc="国の公表前に公開した、市区町村別の中古マンションの1㎡あたり価格の推定値。", path="/estimates/"), encoding="utf-8")
 

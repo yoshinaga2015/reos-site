@@ -108,3 +108,24 @@ summary { cursor: pointer; padding: 12px 0; font-weight: 700; display: flex; gap
 summary span { color: var(--ink2); font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; }
 .est { margin: 0 0 16px; }
 .est .n, .est th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+.meta-line { color: var(--ink2); font-size: 14px; }
+.fig { margin: 24px 0 32px; }
+.fig figcaption { display: grid; gap: 4px; margin-bottom: 8px; font-size: 15px; }
+.fig figcaption span { color: var(--ink2); font-size: 13px; }
+.chart { width: 100%; height: auto; display: block; font-family: var(--font); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .zero { stroke: #8b949e; stroke-width: 1.5; }
+.chart .nat { stroke: #e0702f; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.chart .natl { fill: #e0702f; font-size: 12px; }
+.chart .stem { stroke: var(--line); stroke-width: 2; }
+.chart .dot { fill: #1f5fae; stroke: var(--bg); stroke-width: 2; }
+.chart .lab { fill: var(--ink); font-size: 13px; }
+.chart .val, .chart .tick { fill: var(--ink2); font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { .chart .dot { fill: #8fbcf0; } }
+.search { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; flex-wrap: wrap; }
+.search label { font-weight: 700; font-size: 15px; }
+.search input { flex: 1; min-width: 200px; font: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.hits { color: var(--ink2); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 3em; }
+.unit { color: var(--ink2); font-size: 13px; margin: 4px 0 12px; }
