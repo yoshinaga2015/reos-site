@@ -161,3 +161,11 @@ summary:hover { color: var(--accent); }
 .map .inset { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 :root { --land: #e9ecef; }
 @media (prefers-color-scheme: dark) { :root { --land: #262b31; } }
+
+.map.dragging { cursor: grabbing; }
+.map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.maphint { position: absolute; inset: 40% 0 auto; margin: 0 auto; width: fit-content; padding: 8px 16px; border-radius: 4px; background: rgba(29, 33, 37, .82); color: #fff; font-size: 14px; pointer-events: none; }
+.maphint kbd { font: inherit; font-weight: 700; }
+.maphint .win { display: none; }
+html.win .maphint .win { display: inline; }
+html.win .maphint .mac { display: none; }

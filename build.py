@@ -249,7 +249,7 @@ def estimate_map(e):
         m = mcode(r["code"])
         if m and pct(r) is not None: agg.setdefault(m, []).append(r)
     x0, y0, x1, y1 = geo["bbox"]; ok = geo["okinawa_box"]
-    s = [f'<svg class="map" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" data-full="{x0} {y0} {x1 - x0} {y1 - y0}" role="img" aria-label="市区町村別の、推定値の前年同期比の地図">',
+    s = [f'<svg class="map" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" data-full="{x0} {y0} {x1 - x0} {y1 - y0}" tabindex="0" role="application" aria-roledescription="地図" aria-label="市区町村別の、推定値の前年同期比の地図。プラスとマイナスのキーで拡大・縮小、矢印キーで移動、0で全国">',
          f'<rect x="{ok[0]}" y="{ok[1]}" width="{ok[2] - ok[0]}" height="{ok[3] - ok[1]}" class="inset"/><g class="land">']
     for c, d in muni.items():
         if c in agg: continue
@@ -268,7 +268,8 @@ def estimate_map(e):
     legend = "".join(f'<li><i style="background:{c}"></i>{lab}</li>' for (_, _, c), lab in zip(BINS, BIN_LABEL))
     return (f'<div class="mapview" hidden><div class="mapbar"><ul class="legend">{legend}<li><i class="nodata"></i>推定なし</li></ul>'
             f'<div class="zoom"><button type="button" data-z="in" aria-label="拡大">+</button><button type="button" data-z="out" aria-label="縮小">−</button>'
-            f'<button type="button" data-z="reset">全国</button></div></div>' + "".join(s) + '</div>')
+            f'<button type="button" data-z="reset">全国</button></div></div>' + "".join(s)
+            + f'<div class="maphint" hidden><kbd class="mac">⌘</kbd><kbd class="win">Ctrl</kbd> + スクロールで拡大・縮小</div></div>')
 
 def estimate_main(e, n):
     rows = e["rows"]; by = {}
@@ -310,11 +311,12 @@ def estimate_conditions(e):
 <p class="note">前年同期の実績と件数は、国土交通省の{py}年第{e['quarter']}四半期の公表値(取得日 {html.escape(e['snapshot'])})から集計した。前年同期の件数が10件未満の市区町村は、答え合わせの評価に入らない。前年同期比は、推定値 ÷ 前年同期の実績 − 1 である。図は、前年同期の取引が10件以上の市区町村が3つ以上ある都道府県について、市区町村の前年同期比の中央値を示した。地図の行政界は2015年時点のもので、政令指定都市は区の値の中央値で市を塗っている。</p>"""
 
 SEARCH_JS = """<script>
+if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.documentElement.classList.add('win');
 document.querySelectorAll('.estimate').forEach(function (sec) {
   var inp = sec.querySelector('.search input'), hits = sec.querySelector('.hits');
   var tv = sec.querySelector('.tableview'), mv = sec.querySelector('.mapview'), svg = mv && mv.querySelector('svg');
   var full = svg ? svg.getAttribute('data-full').split(' ').map(Number) : null, vb = full && full.slice();
-  function setVB(v) { vb = v; svg.setAttribute('viewBox', v.join(' ')); }
+  var setVB = function (v) { vb = v; svg.setAttribute('viewBox', v.join(' ')); };
   function zoomTo(cx, cy, w) { var h = w * full[3] / full[2]; setVB([cx - w / 2, cy - h / 2, w, h]); }
   function run() {
     var q = inp.value.trim(), n = 0;
@@ -341,19 +343,87 @@ document.querySelectorAll('.estimate').forEach(function (sec) {
     });
   });
   if (!svg) return;
+  // 地図の操作(地図アプリの慣習に合わせる)
+  //  Ctrl(Mac は Command)+スクロール、トラックパッドのピンチ: カーソルの位置を中心に拡大・縮小。ただのスクロールはページを動かす
+  //  ドラッグ: 移動 / ダブルクリック: その位置で拡大、Shift+ダブルクリック: 縮小 / 2本指のピンチ(タッチ): 拡大・縮小
+  //  キーボード(地図を選んだ状態): + = 拡大、- 縮小、矢印 移動(Shift で大きく)、0 か Home で全国
+  var MINW = full[2] / 48;
+  function clampVB(v) {
+    var w = Math.max(MINW, Math.min(full[2], v[2])), h = w * full[3] / full[2];
+    var cx = Math.max(full[0], Math.min(full[0] + full[2], v[0] + v[2] / 2)), cy = Math.max(full[1], Math.min(full[1] + full[3], v[1] + v[3] / 2));
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+  setVB = function (v) { vb = clampVB(v); svg.setAttribute('viewBox', vb.join(' ')); };
+  function toMap(clientX, clientY) {
+    var r = svg.getBoundingClientRect();
+    return [vb[0] + (clientX - r.left) / r.width * vb[2], vb[1] + (clientY - r.top) / r.height * vb[3]];
+  }
+  function zoomAt(px, py, f) {          // (px, py) の地点を画面上の同じ場所に保ったまま f 倍に拡大
+    var w = Math.max(MINW, Math.min(full[2], vb[2] / f)), k = w / vb[2], h = vb[3] * k;
+    setVB([px - (px - vb[0]) * k, py - (py - vb[1]) * k, w, h]);
+  }
+  function zoomCenter(f) { zoomAt(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, f); }
+  function pan(dx, dy) { setVB([vb[0] + dx * vb[2], vb[1] + dy * vb[3], vb[2], vb[3]]); }
   mv.querySelectorAll('.zoom button').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.z === 'reset') return setVB(full.slice());
-      var f = b.dataset.z === 'in' ? 0.5 : 2, w = Math.min(full[2], vb[2] * f); zoomTo(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, w);
+      zoomCenter(b.dataset.z === 'in' ? 2 : 0.5);
     });
   });
-  var drag = null;
-  svg.addEventListener('pointerdown', function (ev) { drag = [ev.clientX, ev.clientY, vb.slice()]; svg.setPointerCapture(ev.pointerId); });
-  svg.addEventListener('pointermove', function (ev) {
-    if (!drag) return; var k = vb[2] / svg.clientWidth;
-    setVB([drag[2][0] - (ev.clientX - drag[0]) * k, drag[2][1] - (ev.clientY - drag[1]) * k, vb[2], vb[3]]);
+  var hint = mv.querySelector('.maphint'), hintT;
+  svg.addEventListener('wheel', function (ev) {
+    if (!(ev.ctrlKey || ev.metaKey)) {   // ただのスクロールはページに渡し、拡大の方法を一瞬だけ示す
+      if (hint) { hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(function () { hint.hidden = true; }, 1200); }
+      return;
+    }
+    ev.preventDefault();
+    var p = toMap(ev.clientX, ev.clientY), d = ev.deltaMode === 1 ? ev.deltaY * 16 : ev.deltaY;
+    zoomAt(p[0], p[1], Math.exp(-d * 0.004));
+  }, { passive: false });
+  svg.addEventListener('dblclick', function (ev) {
+    ev.preventDefault(); var p = toMap(ev.clientX, ev.clientY); zoomAt(p[0], p[1], ev.shiftKey ? 0.5 : 2);
   });
-  svg.addEventListener('pointerup', function () { drag = null; });
+  var pts = {}, drag = null, pinch = null;
+  svg.addEventListener('pointerdown', function (ev) {
+    pts[ev.pointerId] = [ev.clientX, ev.clientY]; svg.setPointerCapture(ev.pointerId);
+    var ids = Object.keys(pts);
+    if (ids.length === 1) { drag = [ev.clientX, ev.clientY, vb.slice()]; svg.classList.add('dragging'); }
+    if (ids.length === 2) {
+      var a = pts[ids[0]], c = pts[ids[1]];
+      pinch = { d: Math.hypot(a[0] - c[0], a[1] - c[1]), w: vb[2], m: toMap((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) }; drag = null;
+    }
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!pts[ev.pointerId]) return;
+    pts[ev.pointerId] = [ev.clientX, ev.clientY];
+    var ids = Object.keys(pts);
+    if (pinch && ids.length === 2) {
+      var a = pts[ids[0]], c = pts[ids[1]], d = Math.hypot(a[0] - c[0], a[1] - c[1]);
+      zoomAt(pinch.m[0], pinch.m[1], vb[2] / (pinch.w * pinch.d / d));
+    } else if (drag) {
+      var k = vb[2] / svg.getBoundingClientRect().width;
+      setVB([drag[2][0] - (ev.clientX - drag[0]) * k, drag[2][1] - (ev.clientY - drag[1]) * k, vb[2], vb[3]]);
+    }
+  });
+  function up(ev) {
+    delete pts[ev.pointerId];
+    if (Object.keys(pts).length < 2) pinch = null;
+    if (!Object.keys(pts).length) { drag = null; svg.classList.remove('dragging'); }
+  }
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('keydown', function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var s = ev.shiftKey ? 0.5 : 0.15, k = ev.key, done = true;
+    if (k === '+' || k === '=') zoomCenter(2);
+    else if (k === '-' || k === '_') zoomCenter(0.5);
+    else if (k === 'ArrowLeft') pan(-s, 0);
+    else if (k === 'ArrowRight') pan(s, 0);
+    else if (k === 'ArrowUp') pan(0, -s);
+    else if (k === 'ArrowDown') pan(0, s);
+    else if (k === '0' || k === 'Home') setVB(full.slice());
+    else done = false;
+    if (done) ev.preventDefault();
+  });
 });
 </script>"""
 
