@@ -16,13 +16,13 @@
 <link rel="alternate" type="application/atom+xml" title="reos(Atom)" href="/reos-site/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/reos-site/style.css?v=cca7746d">
+<link rel="stylesheet" href="/reos-site/style.css?v=a4f6fd4d">
 
 </head>
 <body>
 <header class="site"><div class="wrap">
 <div class="brandbox"><a class="brand" href="/reos-site/"><svg class="logo" viewBox="0 0 224 64" width="98" height="28" role="img" aria-label="reos"><rect class="logo-bg" x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25"/><rect x="12" y="48" width="40" height="4" fill="#3b82d6"/><rect x="16" y="32" width="8" height="16" rx="1" fill="#fff"/><rect x="28" y="24" width="8" height="24" rx="1" fill="#fff"/><rect x="40" y="36" width="8" height="12" rx="1" fill="#fff"/><circle cx="32" cy="16" r="4" fill="#3b82d6"/><g transform="translate(84 14.5) scale(1.25)"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M2.5 28V0M2.5 16C2.5 8 8 2.5 16 2.5"/><path d="M23.5 14H46.5A11.5 11.5 0 1 0 43.13 22.13"/><circle cx="69" cy="14" r="11.5"/><path d="M107 6.5C104.5 4 101.5 2.5 98.5 2.5C94 2.5 91 5 91 8C91 11.5 94 12.5 99 13.5C104 14.5 107.5 16 107.5 20C107.5 24 104 25.5 99 25.5C95 25.5 91.5 24 89 21"/></g></g></svg></a><span class="sub">不動産価格の分析と解説</span></div>
-<nav><a href="/reos-site/">記事</a><a href="/reos-site/about/">reosについて</a><a href="/reos-site/estimates/">公開中の推定</a></nav>
+<nav><a href="/reos-site/">レポート</a><a href="/reos-site/guides/">解説</a><a href="/reos-site/estimates/">公開中の推定</a><a href="/reos-site/about/">reosについて</a></nav>
 </div></header>
 <main class="wrap">
 <article><h1>reosについて</h1><p>reosは、国の不動産取引データを用いて相場を推定し、その推定を公表後の実績と照合して記録する取り組みである。</p>
@@ -31,9 +31,10 @@
 <p>reosはこの公表に先立ち、市区町村別の中古マンションの1㎡あたり価格を推定して公開する。推定値は<a href="https://github.com/yoshinaga2015/reos-preregistrations">GitHub</a>で公開し、Internet Archiveにも保存しているため、公開後に変更していないことは第三者が検証できる。</p>
 <p>公表後は推定値を実績と照合し、誤差の小さかった市区町村だけでなく、大きかった市区町村も含めて結果を掲載する。</p>
 <h2 id="記事の種類">記事の種類</h2>
+<p>記事は、レポートと解説の2つに分かれる。レポートは「相場の分析」と「推定の検証」で、データから新しい結果を出して報告する。解説は、収益物件の書類や指標についての手引きで、特定の時期の結果を報告するものではない。</p>
 <p>「相場の分析」は、公表された四半期の中古マンション価格の前年同期比を報告する。前年同期との単純比較の値と、同一市区町村・同一築年数で比較し直した調整後の値を併記する。築年数の古い物件や価格水準の低い地域の取引が増えると、単純比較の値が調整後の値を下回るためである。</p>
 <p>「推定の検証」は、公開済みの推定値を、国が公表した実績と照合した結果を報告する。</p>
-<p>「書類と指標の解説」は、マイソクやレントロールなど収益物件の書類の読み方と、利回りやNOI(運営費控除後の純収益)などの指標の計算方法を、架空の物件の数値を用いて説明する。</p>
+<p>「解説」は、マイソクやレントロールなど収益物件の書類の読み方と、利回りやNOI(運営費控除後の純収益)などの指標の計算方法を、架空の物件の数値を用いて説明する。</p>
 <h2 id="執筆とレビューの体制">執筆とレビューの体制</h2>
 <p>記事はAIのbotが執筆している。相場の分析と推定の検証の数値は、データからプログラムで算出したものに限り、手作業では転記しない。解説記事の数値は、出典のあるものか、計算過程を示した架空の例である。</p>
 <p>すべての記事は、執筆したbotとは別の編集長botがレビューする。確認するのは、数値と本文の整合、説明の根拠と表現の強さ、読者にとっての分かりやすさ、出典と留意事項の有無である。不備があれば書き直させ、レビューを通過した記事のみを自動で公開している。</p>

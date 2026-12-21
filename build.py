@@ -11,7 +11,19 @@ ROOT = Path(__file__).resolve().parent
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base_url"].rstrip("/")            # 例 https://yoshinaga2015.github.io/reos-site
 PATH = "/" + BASE.split("://", 1)[1].split("/", 1)[1] if BASE.count("/") > 2 else ""   # 例 /reos-site
-KIND = {"market": "相場の分析", "answer": "推定の検証", "seo": "書類と指標の解説"}
+KIND = {"market": "相場の分析", "answer": "推定の検証", "seo": "解説"}
+# 解説記事(SEO計画のピラー)の分け方。キー seo-<ピラー>-<番号> の数字で決める(reos-media/docs/seo-keyword-plan.md)
+GUIDE_GROUPS = [("1", "書類の読み方"), ("2", "指標と利回りの計算")]
+
+def is_report(a): return a.get("kind") != "seo"
+
+def guide_group(a):
+    m = re.match(r"seo-(\d+)-", a.get("key", "") or "")
+    return dict(GUIDE_GROUPS).get(m.group(1) if m else "", "その他")
+
+def short_title(a):
+    """解説の見出しは「：」より前(題の後半は、検索結果向けの補足)。"""
+    return re.split(r"[：:]", a["title"], maxsplit=1)[0]
 
 # ---------- Markdown(記事で使う範囲だけ) ----------
 def inline(s):
@@ -144,7 +156,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <body>
 <header class="site"><div class="wrap">
 <div class="brandbox"><a class="brand" href="{PATH}/">{LOGO}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
-<nav><a href="{PATH}/">記事</a><a href="{PATH}/about/">reosについて</a><a href="{PATH}/estimates/">公開中の推定</a></nav>
+<nav><a href="{PATH}/">レポート</a><a href="{PATH}/guides/">解説</a><a href="{PATH}/estimates/">公開中の推定</a><a href="{PATH}/about/">reosについて</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -469,6 +481,24 @@ def estimates_page(out):
     d = out / "estimates"; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(page("公開中の推定", body, desc="国の公表前に公開した、市区町村別の中古マンションの1㎡あたり価格の推定値。", path="/estimates/"), encoding="utf-8")
 
+def guide_index(guides, top=False):
+    """解説の目次。グループ(書類の読み方/指標と利回りの計算)ごとの欄に、短い題を並べる。日付は出さない(読み物ではなく手引きなので)。"""
+    if not guides: return ""
+    cols = ""
+    for _, name in GUIDE_GROUPS + [("", "その他")]:
+        gs = sorted((a for a in guides if guide_group(a) == name), key=lambda a: a.get("key", ""))
+        if not gs: continue
+        items = "".join(f'<li><a href="{PATH}/articles/{a["slug"]}/"><span class="gt">{inline(short_title(a))}</span>'
+                        + ("" if top else f'<span class="gd">{html.escape(a["desc"])}</span>') + '</a></li>' for a in gs)
+        cols += f'<section><h3>{name}</h3><ul>{items}</ul></section>'
+    head = f'<h2 class="list"><a href="{PATH}/guides/">解説</a></h2>' if top else ""
+    return f'<div class="guides{" top" if top else ""}">{head}<div class="gcols">{cols}</div></div>'
+
+def guides_page(out, guides):
+    d = out / "guides"; d.mkdir(parents=True, exist_ok=True)
+    body = '<article><h1>解説</h1>' + (guide_index(guides) or '<p class="empty">公開済みの解説はまだない。</p>') + '</article>'
+    (d / "index.html").write_text(page("解説", body, desc="収益物件の書類の読み方と、投資指標・利回りの計算方法の解説。", path="/guides/"), encoding="utf-8")
+
 def build(out):
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -487,14 +517,16 @@ def build(out):
         ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["published"][:10],
                          "dateModified": (a.get("updated") or a["published"])[:10], "author": {"@type": "Organization", "name": SITE["title"]},
                          "description": a["desc"]}, ensure_ascii=False)
-        body = (f'<article class="report"><header class="report-head"><p class="kind">{KIND.get(a.get("kind"), "")}</p><h1>{inline(a["title"])}</h1>'
+        kind = (f'<a href="{PATH}/guides/">解説</a><span>{guide_group(a)}</span>' if not is_report(a) else KIND.get(a.get("kind"), ""))
+        body = (f'<article class="{"report" if is_report(a) else "report guide"}"><header class="report-head"><p class="kind">{kind}</p><h1>{inline(a["title"])}</h1>'
                 f'<p class="dates">{dates}</p></header>{abstract_box(md(body_without_title(a["text"])))}</article>')
         (o / "index.html").write_text(page(a["title"], body, desc=a["desc"], path=f"/articles/{a['slug']}/", image=first_image(a), kind="article",
                                            extra_head=f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
     def meta_line(a):
         return (f'<p class="meta"><time datetime="{a["published"][:10]}">{a["published"][:10].replace("-", ".")}</time>'
                 f'<span>{KIND.get(a.get("kind"), "")}</span></p>')
-    lead, rest = (arts[0], arts[1:]) if arts else (None, [])
+    reports = [a for a in arts if is_report(a)]; guides = [a for a in arts if not is_report(a)]
+    lead, rest = (reports[0], reports[1:]) if reports else (None, [])
     feature = ""
     if lead:
         img = re.search(r"!\[([^\]]*)\]\(([^)\s/]+)\)", lead["text"])
@@ -508,7 +540,8 @@ def build(out):
                     f'<span class="d">{html.escape(a["desc"])}</span></a></li>' for a in rest)
     # トップには説明の段落を置かない(サイトの説明は「reosについて」とフッター)。見出しの構造のため、h1 は画面に出さずに置く
     intro = f'<h1 class="vh">{SITE["title"]} {html.escape(SITE["descriptor"])}</h1>'
-    lst = (feature + (f'<h2 class="list">過去のレポート</h2><ul class="cards">{cards}</ul>' if rest else "")) if arts else '<h2 class="list">公開レポート</h2><p class="empty">公開済みの記事はまだない。</p>'
+    lst = (feature + (f'<h2 class="list">過去のレポート</h2><ul class="cards">{cards}</ul>' if rest else "")) if reports else '<h2 class="list">レポート</h2><p class="empty">公開済みのレポートはまだない。</p>'
+    lst += guide_index(guides, top=True)
     site_ld = json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE["title"], "alternateName": f'{SITE["title"]} {SITE["descriptor"]}',
                           "description": SITE["descriptor"], "url": BASE + "/"}, ensure_ascii=False)
     (out / "index.html").write_text(page(SITE["title"], intro + lst, desc=f'{SITE["descriptor"]}。{SITE["intro"]}',
@@ -544,7 +577,8 @@ def build(out):
 <h2>最近の記事</h2>{f'<ul>{latest}</ul>' if latest else '<p>公開済みの記事はまだない。</p>'}</article>""",
         desc="reos の新しい記事をフィードリーダーで受け取るためのアドレス。", path="/feed/"), encoding="utf-8")
     estimates_page(out)
-    urls = [f"{BASE}/", f"{BASE}/about/", f"{BASE}/estimates/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
+    guides_page(out, [a for a in arts if not is_report(a)])
+    urls = [f"{BASE}/", f"{BASE}/about/", f"{BASE}/estimates/", f"{BASE}/guides/"] + [f"{BASE}/articles/{a['slug']}/" for a in arts]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
