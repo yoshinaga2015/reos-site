@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/atom+xml" title="reos(Atom)" href="/reos-site/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/reos-site/style.css?v=a4f6fd4d">
+<link rel="stylesheet" href="/reos-site/style.css?v=b4f7800a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2025年10〜12月の中古マンション価格：前年同期比は単純比較+5.2%、築年数・市区町村調整後+8.7%", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "reos"}, "description": "2025年10〜12月の中古マンションの1㎡あたり価格は、全国で前年同期比+5.2%(単純比較)、同一市区町村・同一築年数で比較し直すと+8.7%であった。築年数の古い物件や価格水準の低い地域の取引比率が上昇したことで、単純比較の値は調整後の値を下回った。"}</script>
 </head>
 <body>
@@ -28,11 +28,11 @@
 <article class="report"><header class="report-head"><p class="kind">相場の分析</p><h1>2025年10〜12月の中古マンション価格：前年同期比は単純比較+5.2%、築年数・市区町村調整後+8.7%</h1><p class="dates"><span>公開日 <time datetime="2026-12-19">2026年12月19日</time></span></p></header><section class="abstract"><h2>要旨</h2>
 <p>2025年10〜12月の中古マンションの1㎡あたり価格は、全国で前年同期比+5.2%(単純比較)、同一市区町村・同一築年数で比較し直すと+8.7%であった。築年数の古い物件や価格水準の低い地域の取引比率が上昇したことで、単純比較の値は調整後の値を下回った。</p>
 </section><h2 id="1-都道府県別の値上がり率">1. 都道府県別の値上がり率</h2>
-<figure><img src="finding.png" alt="都道府県別の前年同期比" loading="lazy"></figure>
+<figure class="img"><img src="finding.png" alt="都道府県別の前年同期比" loading="lazy"></figure>
 <p>取引の多い11都道府県について、前年同期比を示す。灰色の点は単純比較の値、青の点は同一市区町村・同一築年数で比較し直した調整後の値である。全国では単純比較で+5.2%、調整後で+8.7%であった。調整後の値が最も高かったのは宮城県(+13.9%)、最も低かったのは北海道(+2.2%)である。ただし、都道府県単位の調整後の値の95%信頼区間はおよそ±5ポイントある(取引は都道府県ごとに数百件以上)。このため、都道府県間の差の多くは統計的に区別できず、北海道の値は前年同期から変化がない場合とも区別できない。</p>
 <p>築年数の古い物件ほど1㎡あたり価格は低い。このため、築年数の古い物件や価格水準の低い地域の取引が増えると、相場が変わらなくても単純比較の値は低くなる。今期の全国はこの向きである。調整後の値は、こうした取引の構成の変化による影響を除いたものである。</p>
 <h2 id="2-公開中の推定2026年79月">2. 公開中の推定(2026年7〜9月)</h2>
-<figure><img src="forecast.png" alt="主要都市の中心部の推定値" loading="lazy"></figure>
+<figure class="img"><img src="forecast.png" alt="主要都市の中心部の推定値" loading="lazy"></figure>
 <p>国土交通省が四半期ごとの取引価格を公表するのは、その四半期の終了からおよそ3か月後である。reosはこの公表に先立ち、488市区町村の1㎡あたり価格を推定し、公開した。推定値は公開後に変更しておらず、変更していないことは第三者が検証できる形で記録している。全市区町村の推定値は <a href="https://github.com/yoshinaga2015/reos-preregistrations">https://github.com/yoshinaga2015/reos-preregistrations</a> で公開している。図2の右の列は前年同期の実績値と取引件数であり、推定値と比べるための参照として示した。この推定値は、公表後に実績と照合し、次回の記事で報告する。</p>
 <h2 id="データと方法">データと方法</h2>
 <ul><li>対象: 国土交通省「不動産情報ライブラリ」の不動産取引価格情報のうち、中古マンション等の取引を対象とした。1㎡あたり価格は、取引価格を面積で除した値である。公表時点のデータを用いた。</li><li>値上がり率の比較: 2025年10〜12月(13,992件)と2024年10〜12月(13,215件)を比較した。築年数が記録されている取引に限った。単純比較の値は、1㎡あたり価格の対数の平均の差を変化率に換算した値(幾何平均の比から1を引いた値)である。調整後の値は、価格の対数を年と築年数で説明する回帰式を市区町村の固定効果つきで推定し、年の係数を同様に変化率に換算したものである。駅からの距離と面積は調整していない。</li><li>推定: 推定値は公表前に公開し、公開後に変更していない。</li></ul>

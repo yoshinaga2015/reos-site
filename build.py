@@ -52,7 +52,7 @@ def md(text):
             n = len(m.group(1)); hid = re.sub(r"\s+", "-", re.sub(r"[^\w\s\-ぁ-んァ-ヶ一-龠ー]", "", m.group(2))).strip("-")
             out.append(f'<h{n} id="{html.escape(hid)}">{inline(m.group(2))}</h{n}>'); i += 1; continue
         if re.match(r"^!\[[^\]]*\]\([^)]+\)\s*$", l.strip()):
-            para(buf); buf = []; out.append(f"<figure>{inline(l.strip())}</figure>"); i += 1; continue
+            para(buf); buf = []; out.append(f'<figure class="img">{inline(l.strip())}</figure>'); i += 1; continue
         if l.lstrip().startswith(">"):
             para(buf); buf = []; q = []
             while i < len(lines) and lines[i].lstrip().startswith(">"):
@@ -201,7 +201,7 @@ def pct(r):
 def fmt_pct(v):
     return "—" if v is None else f"{v * 100:+.1f}%"
 
-def estimate_chart(e, n):
+def estimate_chart(e, n, W=600, cls=""):
     """図: 都道府県ごとの、推定値の前年同期比(市区町村の中央値)。前年同期の取引が10件以上の市区町村が3つ以上ある都道府県だけ。
     色は voice-and-tone.md の配色(PRIMARY #1f5fae、REF 灰、ACCENT #e0702f)。SVGを直接書く(build.py は標準ライブラリだけ)。"""
     import statistics as stt
@@ -213,10 +213,10 @@ def estimate_chart(e, n):
     nat = stt.median([pct(r) for r in ok])
     lo = min(min(v for _, v, _ in prefs), 0, nat); hi = max(max(v for _, v, _ in prefs), 0, nat)
     import math; step = 0.05; lo = math.floor(lo / step) * step; hi = math.ceil(hi / step) * step
-    W, L, R, T, RH = 600, 72, 52, 28, 28
+    L, R, T, RH = 72, 52, 28, 28
     H = T + RH * len(prefs) + 36
     X = lambda v: L + (v - lo) / (hi - lo) * (W - L - R)
-    s = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="都道府県別の、推定値の前年同期比">']
+    s = [f'<svg class="chart{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="都道府県別の、推定値の前年同期比">']
     k = round(lo / step)
     while k * step <= hi + 1e-9:
         v = k * step; x = X(v)
@@ -233,8 +233,13 @@ def estimate_chart(e, n):
                  f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" class="dot"/>'
                  f'<text x="{x + (10 if v >= 0 else -10):.1f}" y="{y + 4:.1f}" class="val" text-anchor="{"start" if v >= 0 else "end"}">{v * 100:+.1f}%</text></g>')
     s.append("</svg>")
-    return (f'<figure class="fig"><figcaption>図{n} 都道府県別の、推定値の前年同期比(市区町村の中央値)</figcaption>'
-            + "".join(s) + "</figure>")
+    return "".join(s)
+
+def estimate_figure(e, n):
+    """パソコン用(幅600)とスマホ用(幅360。文字が潰れないよう、同じ文字の大きさで横を詰める)の2枚を作り、CSSで出し分ける。"""
+    d = estimate_chart(e, n, 600, " wide"); m = estimate_chart(e, n, 360, " narrow")
+    if not d: return ""
+    return f'<figure class="fig"><figcaption>図{n} 都道府県別の、推定値の前年同期比(市区町村の中央値)</figcaption>{d}{m}</figure>'
 
 # ---------- 地図(static/map/japan.json。tools/make_map.py が国土数値情報「行政区域」2021年から作る。政令指定都市の区まで分かれている) ----------
 # 2021年より後に区が再編された浜松市は、新しい区に当たる2021年時点の区を同じ色で塗る(北区は大半が浜名区に入ったので浜名区に含める)
@@ -304,7 +309,7 @@ def estimate_main(e, n, out):
              f'<div><dt>答え合わせ</dt><dd>{answer}</dd></div></dl>')
     return f"""<section class="estimate" data-est="{e['name']}"><h2>{e['year']}年第{e['quarter']}四半期の推定</h2>
 {stats}
-{estimate_chart(e, n)}
+{estimate_figure(e, n)}
 <div class="toolbar"><div class="search"><label for="q-{e['name']}">地名で探す</label><input id="q-{e['name']}" type="search" placeholder="港区、札幌市、福岡県" autocomplete="off"><span class="hits" aria-live="polite"></span></div>
 <div class="views" role="tablist"><button type="button" role="tab" aria-selected="true" data-view="table">表</button><button type="button" role="tab" aria-selected="false" data-view="map">地図</button></div></div>
 <div class="tableview groups">{groups}</div>

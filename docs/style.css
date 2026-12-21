@@ -27,7 +27,7 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 .logo-bg { fill: #1d2125; stroke: none; }
 .sub { font-weight: 400; font-size: 13px; color: var(--ink2); }
 nav { display: flex; gap: 20px; font-size: 14px; }
-nav a { color: var(--ink2); text-decoration: none; }
+nav a { color: var(--ink2); text-decoration: none; white-space: nowrap; }
 nav a:hover { color: var(--accent); }
 /* .wrap の padding より強くするため main.wrap で指定する(main だけだと .wrap に負けて上の余白が0になっていた) */
 main.wrap { padding-top: 56px; padding-bottom: 80px; }
@@ -91,13 +91,23 @@ h2.list { font-size: 15px; color: var(--ink); margin: 0; padding-bottom: 8px; bo
 .more { margin: 16px 0 0; font-size: 15px; }
 
 @media (max-width: 560px) {
-  main.wrap { padding-top: 40px; }
+  main.wrap { padding-top: 32px; }
   body { font-size: 15.5px; }
   h1 { font-size: 22px; }
   .sub { display: none; }
-  nav { gap: 12px; font-size: 13px; }
+  /* ヘッダー: 1段目にロゴ、2段目にナビを横一列で(文字を折り返さない。入りきらなければ横に動かせる) */
+  header.site .wrap { flex-wrap: wrap; min-height: 0; padding-top: 12px; gap: 4px; }
+  nav { width: 100%; gap: 20px; font-size: 14px; overflow-x: auto; scrollbar-width: none; padding: 8px 0 12px; }
+  nav::-webkit-scrollbar { display: none; }
   .lead-t { font-size: 19px; }
+  /* 本文の図(PNG)は縮めすぎると文字が読めないので、幅を保って横に動かせる枠に入れる */
+  figure.img, .lead-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  figure.img img, .lead-fig img { width: 560px; max-width: none; }
 }
+.chart.narrow { display: none; }
+@media (max-width: 560px) { .chart.wide { display: none; } .chart.narrow { display: block; } }
+.chart.narrow .lab { font-size: 14px; }
+.chart.narrow .val, .chart.narrow .tick, .chart.narrow .natl { font-size: 13px; }
 
 /* 公開中の推定 */
 .facts th { width: 12em; color: var(--ink2); font-weight: 500; }
@@ -218,3 +228,16 @@ html.win .maphint .mac { display: none; }
 .gd { color: var(--ink2); font-size: 14px; }
 .report-head .kind a { color: var(--ink2); }
 .report-head .kind span::before { content: " / "; }
+
+/* スマホ(公開中の推定)。上の各ルールより後に置いて上書きする */
+@media (max-width: 560px) {
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 20px; }
+  .stats dt { white-space: nowrap; }
+  .stats dd { font-size: 16px; white-space: nowrap; }
+  .toolbar { margin-top: 24px; }
+  .search label { width: 100%; }
+  .fine .facts th { width: auto; white-space: normal; }
+  .map .pref { stroke-width: .6; }
+  .map .land path, .map .data path { stroke-width: .3; }
+  .mapinfo { max-width: 240px; }
+}
