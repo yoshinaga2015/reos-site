@@ -156,7 +156,7 @@ def page(title, body, *, desc="", path="/", image="", kind="website", extra_head
 <body>
 <header class="site"><div class="wrap">
 <div class="brandbox"><a class="brand" href="{PATH}/">{LOGO}</a><span class="sub">{html.escape(SITE.get("descriptor", ""))}</span></div>
-<nav><a href="{PATH}/">レポート</a><a href="{PATH}/guides/">解説</a><a href="{PATH}/estimates/">公開中の推定</a><a href="{PATH}/about/">reosについて</a></nav>
+<nav><a href="{PATH}/">ホーム</a><a href="{PATH}/guides/">解説</a><a href="{PATH}/estimates/">公開中の推定</a><a href="{PATH}/about/">reosについて</a></nav>
 </div></header>
 <main class="wrap">
 {body}
