@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>reos</title><link href="https://yoshinaga2015.github.io/reos-site/"/><id>https://yoshinaga2015.github.io/reos-site/</id><updated>2026-12-23T12:45:18Z</updated>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>reos</title><link href="https://yoshinaga2015.github.io/reos-site/"/><id>https://yoshinaga2015.github.io/reos-site/</id><updated>2026-12-29T07:57:04Z</updated>
 <author><name>reos</name></author><icon>https://yoshinaga2015.github.io/reos-site/brand/favicon-32x32.png</icon><logo>https://yoshinaga2015.github.io/reos-site/brand/icon-512x512.png</logo>
+<entry><title>収益物件のレントロールの読み方：架空の一棟アパート8戸で見る稼働率・賃料の乖離・契約の満了時期</title><link href="https://yoshinaga2015.github.io/reos-site/articles/rent-roll/"/><id>https://yoshinaga2015.github.io/reos-site/articles/rent-roll/</id>
+<published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><summary>レントロールとは、収益物件の賃貸条件を部屋ごとに一覧にした表であり、「賃貸条件一覧表」「家賃明細表」とも呼ばれる。法令で書式が定められた書類ではなく、売主や管理会社が任意に作成する。</summary></entry>
 <entry><title>収益物件のマイソクの読み方：架空の一棟アパートで見る8項目と利回りの計算基準</title><link href="https://yoshinaga2015.github.io/reos-site/articles/baibai-maisoku/"/><id>https://yoshinaga2015.github.io/reos-site/articles/baibai-maisoku/</id>
 <published>2026-12-20T00:00:00Z</published><updated>2026-12-20T00:00:00Z</updated><summary>マイソクとは、不動産会社が作成する物件の概要資料である。売買用のマイソクには、写真、間取り、所在地、希望販売価格などが記載される。</summary></entry>
 <entry><title>2025年10〜12月の中古マンション価格：前年同期比は単純比較+5.2%、築年数・市区町村調整後+8.7%</title><link href="https://yoshinaga2015.github.io/reos-site/articles/2025q4-market/"/><id>https://yoshinaga2015.github.io/reos-site/articles/2025q4-market/</id>
