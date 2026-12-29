@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイソクから表面利回り・NOI・実質利回りを出す手順：架空の一棟アパートの表面利回り8.40%と実質利回り5.20% | reos</title>
+<meta name="description" content="表面利回り(年間賃料÷価格)は、マイソク(物件の販売図面)の価格と賃料だけで計算できる。一方、NOI(運営純収益)には、マイソクに載らない空室損と運営費用の数字が要る。空室損はレントロール(部屋ごとの賃貸条件の一覧)から、運営費用は管理や税の書類で確かめる。">
+<link rel="canonical" href="https://yoshinaga2015.github.io/reos-site/articles/noi-yield/">
+<meta property="og:title" content="マイソクから表面利回り・NOI・実質利回りを出す手順：架空の一棟アパートの表面利回り8.40%と実質利回り5.20%"><meta property="og:description" content="表面利回り(年間賃料÷価格)は、マイソク(物件の販売図面)の価格と賃料だけで計算できる。一方、NOI(運営純収益)には、マイソクに載らない空室損と運営費用の数字が要る。空室損はレントロール(部屋ごとの賃貸条件の一覧)から、運営費用は管理や税の書類で確かめる。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://yoshinaga2015.github.io/reos-site/articles/noi-yield/"><meta property="og:site_name" content="reos">
+<meta name="application-name" content="reos">
+<link rel="icon" href="/reos-site/brand/favicon.ico" sizes="any"><link rel="icon" href="/reos-site/brand/reos-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/reos-site/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://yoshinaga2015.github.io/reos-site/articles/noi-yield/fig1-yield-by-basis.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="reos(RSS)" href="/reos-site/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="reos(Atom)" href="/reos-site/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/reos-site/style.css?v=b4f7800a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "マイソクから表面利回り・NOI・実質利回りを出す手順：架空の一棟アパートの表面利回り8.40%と実質利回り5.20%", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "reos"}, "description": "表面利回り(年間賃料÷価格)は、マイソク(物件の販売図面)の価格と賃料だけで計算できる。一方、NOI(運営純収益)には、マイソクに載らない空室損と運営費用の数字が要る。空室損はレントロール(部屋ごとの賃貸条件の一覧)から、運営費用は管理や税の書類で確かめる。"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brandbox"><a class="brand" href="/reos-site/"><svg class="logo" viewBox="0 0 224 64" width="98" height="28" role="img" aria-label="reos"><rect class="logo-bg" x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25"/><rect x="12" y="48" width="40" height="4" fill="#3b82d6"/><rect x="16" y="32" width="8" height="16" rx="1" fill="#fff"/><rect x="28" y="24" width="8" height="24" rx="1" fill="#fff"/><rect x="40" y="36" width="8" height="12" rx="1" fill="#fff"/><circle cx="32" cy="16" r="4" fill="#3b82d6"/><g transform="translate(84 14.5) scale(1.25)"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M2.5 28V0M2.5 16C2.5 8 8 2.5 16 2.5"/><path d="M23.5 14H46.5A11.5 11.5 0 1 0 43.13 22.13"/><circle cx="69" cy="14" r="11.5"/><path d="M107 6.5C104.5 4 101.5 2.5 98.5 2.5C94 2.5 91 5 91 8C91 11.5 94 12.5 99 13.5C104 14.5 107.5 16 107.5 20C107.5 24 104 25.5 99 25.5C95 25.5 91.5 24 89 21"/></g></g></svg></a><span class="sub">不動産価格の分析と解説</span></div>
+<nav><a href="/reos-site/">ホーム</a><a href="/reos-site/guides/">解説</a><a href="/reos-site/estimates/">公開中の推定</a><a href="/reos-site/about/">reosについて</a></nav>
+</div></header>
+<main class="wrap">
+<article class="report guide"><header class="report-head"><p class="kind"><a href="/reos-site/guides/">解説</a><span>書類の読み方</span></p><h1>マイソクから表面利回り・NOI・実質利回りを出す手順：架空の一棟アパートの表面利回り8.40%と実質利回り5.20%</h1><p class="dates"><span>公開日 <time datetime="2026-12-29">2026年12月29日</time></span></p></header><section class="abstract"><h2>要旨</h2>
+<p>表面利回り(年間賃料÷価格)は、マイソク(物件の販売図面)の価格と賃料だけで計算できる。一方、NOI(運営純収益)には、マイソクに載らない空室損と運営費用の数字が要る。空室損はレントロール(部屋ごとの賃貸条件の一覧)から、運営費用は管理や税の書類で確かめる。</p>
+<p>本稿は、<a href="https://yoshinaga2015.github.io/reos-site/articles/baibai-maisoku/">収益物件のマイソクの読み方</a>と同じ架空の一棟アパート(1K×8戸、価格5,000万円)について、計算の手順を示す。満室想定賃料による表面利回りは8.40%である。空室損5%と運営費用 年100万円を差し引くと、NOIは年299.0万円、NOI利回り(NOI÷価格)は5.98%となる。現行賃料を使い、購入時の諸費用350万円を分母に加えると、実質利回りは5.20%となる。</p>
+<p>同じ物件でも、どの賃料を使い、何を費用に入れ、何で割るかによって利回りは変わる。本稿で比べた6通りの基準(図1)では、利回りは5.20%から8.40%まで変わる。利回りを比べるときは、計算の基準をそろえる必要がある。</p>
+</section><h2 id="1-計算に使う数字と記載元">1. 計算に使う数字と記載元</h2>
+<p>以下は説明のために作成した架空の物件であり、実在の物件ではない。数値も相場の目安ではない。マイソクとレントロールの数字は、<a href="https://yoshinaga2015.github.io/reos-site/articles/baibai-maisoku/">収益物件のマイソクの読み方</a>と<a href="https://yoshinaga2015.github.io/reos-site/articles/rent-roll/">収益物件のレントロールの読み方</a>の見本と同じである。</p>
+<div class="table"><table><thead><tr><th>計算に使う数字</th><th>見本の値</th><th>記載元</th></tr></thead><tbody><tr><td>価格</td><td>5,000万円</td><td>マイソクの価格の欄(マイソクの読み方の見本の③)</td></tr><tr><td>満室想定賃料</td><td>月35.0万円(年420.0万円)</td><td>マイソクの賃料の欄(満室想定。マイソクの読み方の見本の④)</td></tr><tr><td>現行賃料</td><td>月31.5万円(年378.0万円)</td><td>マイソクの賃料の欄(現行)。内訳はレントロール</td></tr><tr><td>空室損・滞納損</td><td>満室想定賃料の5%(仮定)、または現況の10%</td><td>レントロールの稼働率と滞納の欄</td></tr><tr><td>運営費用</td><td>年100万円</td><td>管理委託契約書、固定資産税の課税明細書、保険証券など</td></tr><tr><td>購入時の諸費用</td><td>350万円</td><td>仲介手数料、登記の費用、税など</td></tr></tbody></table></div>
+<p>マイソクに記載されているのは、価格と賃料の2つだけである。残りの数字は、別の書類で確かめるか、仮定を置く必要がある。</p>
+<p>見本の月額賃料は、賃料と共益費の合計である。国土交通省の不動産鑑定評価基準(不動産鑑定士が鑑定評価に用いる国の基準)は、証券化対象不動産にDCF法を適用する場合の収益費用項目として、運営収益に貸室賃料収入と共益費収入を並べており、共益費も収益に含めている。この規定は一般の賃貸物件の利回りの計算を定めたものではないが、本稿は収益と費用の項目の分け方をこの表に倣う。</p>
+<h2 id="2-表面利回りマイソクだけで出す">2. 表面利回り：マイソクだけで出す</h2>
+<p>表面利回りは、年間賃料を価格で割った値である。</p>
+<ul><li>満室想定賃料: 35.0万円×12か月=420.0万円。420.0万円÷5,000万円=8.40%</li><li>現行賃料: 31.5万円×12か月=378.0万円。378.0万円÷5,000万円=7.56%</li></ul>
+<p>マイソクに利回りが記載されている場合は、どちらの賃料で計算した値かを確かめる。確かめ方は、マイソクの読み方の記事で述べた。</p>
+<p>表面利回りは、空室損、運営費用、購入時の諸費用を含まない。したがって、手元に残る収益の比率とは異なる。</p>
+<h2 id="3-NOI空室損と運営費用を差し引く">3. NOI：空室損と運営費用を差し引く</h2>
+<h3 id="計算の順序">計算の順序</h3>
+<p>NOIは、運営収益から運営費用を控除した額である。不動産鑑定評価基準の収益費用項目の表(1節)は、これを「運営純収益」と呼び、運営収益の項目に空室等損失と貸倒れ損失を減少分として含めている。見本では、この項目の分け方に倣い、次の順に計算した。</p>
+<ol><li>満室想定賃料(年420.0万円)から空室損・滞納損を差し引き、有効総収入を出す。</li><li>有効総収入から運営費用(年100万円)を差し引き、NOIを出す。</li><li>NOIを価格で割り、NOI利回りを出す。</li></ol>
+<h3 id="空室損滞納損">空室損・滞納損</h3>
+<p>空室損の率は、マイソクからは分からない。見本のレントロールでは、賃料で数えた稼働率は90.0%であり、現況の空室損は10%にあたる(現行賃料378.0万円は、満室想定420.0万円の90.0%)。現況の10%は空室だけから出した値であり、102号室の滞納は含めていない。</p>
+<p>一方、この空室は1時点の値であり、今後も続くとは限らない。本稿では、長期の平均として5%を仮定した場合と、現況の10%の場合の2通りを計算した。5%は説明のための仮定であり、相場の目安ではない。</p>
+<h3 id="運営費用">運営費用</h3>
+<p>運営費用は、物件を貸し続けるために毎年かかる費用である。不動産鑑定評価基準の収益費用項目の表は、運営費用として維持管理費、水道光熱費、修繕費、プロパティマネジメントフィー、テナント募集費用等、公租公課、損害保険料、その他費用を挙げている。見本の運営費用は、次の4項目、年100万円とした。</p>
+<div class="table"><table><thead><tr><th>項目</th><th>見本の金額(年)</th><th>記載元の例</th></tr></thead><tbody><tr><td>管理委託費</td><td>20万円</td><td>管理委託契約書</td></tr><tr><td>修繕費</td><td>30万円</td><td>過去の修繕の記録</td></tr><tr><td>固定資産税・都市計画税</td><td>40万円</td><td>固定資産税の課税明細書</td></tr><tr><td>損害保険料・その他</td><td>10万円</td><td>保険証券</td></tr><tr><td>合計</td><td>100万円</td><td></td></tr></tbody></table></div>
+<p>運営費用100万円は、満室想定賃料420.0万円の23.8%にあたる。</p>
+<h3 id="計算結果">計算結果</h3>
+<div class="table"><table><thead><tr><th></th><th>空室損5%(仮定)</th><th>現況(空室損10%)</th></tr></thead><tbody><tr><td>満室想定賃料</td><td>420.0万円</td><td>420.0万円</td></tr><tr><td>空室損・滞納損</td><td>-21.0万円</td><td>-42.0万円</td></tr><tr><td>有効総収入</td><td>399.0万円</td><td>378.0万円</td></tr><tr><td>運営費用</td><td>-100.0万円</td><td>-100.0万円</td></tr><tr><td>NOI</td><td>299.0万円</td><td>278.0万円</td></tr><tr><td>NOI利回り(NOI÷価格5,000万円)</td><td>5.98%</td><td>5.56%</td></tr></tbody></table></div>
+<p>満室想定賃料による表面利回り8.40%に対し、NOI利回りは空室損5%で2.42ポイント、現況で2.84ポイント低い。</p>
+<h2 id="4-実質利回り購入時の諸費用を分母に加える">4. 実質利回り：購入時の諸費用を分母に加える</h2>
+<p>実質利回りには、法令による定義がない。本稿では、NOIを価格と購入時の諸費用の合計で割った値とする。ほかに、空室損を差し引かない賃料から運営費用だけを差し引く定義もあり、資料によって式が異なる。</p>
+<p>見本の諸費用は350万円とした。このうち仲介手数料は、国土交通省の告示が定める上限で計算した。告示は、売買の媒介の報酬の上限を、代金を3つに区分し、それぞれに率を掛けて合計した額としている(消費税等相当額を含む)。見本の価格には消費税が含まれないものとする。</p>
+<ul><li>200万円以下の部分: 200万円×5.5%=11.0万円</li><li>200万円超400万円以下の部分: 200万円×4.4%=8.8万円</li><li>400万円を超える部分: 4,600万円×3.3%=151.8万円</li><li>合計: 171.6万円</li></ul>
+<p>残りの178.4万円は、登記の費用、不動産取得税などを見込んだ架空の額であり、内訳は計算していない。</p>
+<div class="table"><table><thead><tr><th></th><th>空室損5%(仮定)</th><th>現況(空室損10%)</th></tr></thead><tbody><tr><td>NOI</td><td>299.0万円</td><td>278.0万円</td></tr><tr><td>分母(価格5,000万円+諸費用350万円)</td><td>5,350万円</td><td>5,350万円</td></tr><tr><td>実質利回り</td><td>5.59%</td><td>5.20%</td></tr></tbody></table></div>
+<p>図1は、ここまでの6通りの利回りを並べたものである。</p>
+<figure class="img"><img src="fig1-yield-by-basis.png" alt="計算の基準ごとの利回り" loading="lazy"></figure>
+<p>最も高い表面利回り(満室想定賃料)の8.40%と、最も低い実質利回り(現況)の5.20%の差は、3.20ポイントである。</p>
+<h2 id="5-NOIの計算で判断が分かれる点">5. NOIの計算で判断が分かれる点</h2>
+<h3 id="修繕の積立を運営費用に入れるか">修繕の積立を運営費用に入れるか</h3>
+<p>不動産鑑定評価基準の収益費用項目の表は、修繕のための支出を2つに分けている。通常の維持管理や原状回復のために経常的にかかる費用は「修繕費」であり、運営費用に入る。建物の価値を高めたり、耐久性を増したりする支出は「資本的支出」である。同表は、NOIに一時金(保証金など)の運用益を加え、資本的支出を差し引いた額を純収益としている。したがって、同表のNOIは、資本的支出を差し引く前の値である。</p>
+<p>見本の修繕費30万円は、経常的な修繕を想定した額である。これとは別に、外壁や屋根などの将来の修繕に備えて年50万円を積み立てると仮定し、これを運営費用に入れると、NOIは249.0万円(空室損5%)、NOI利回りは4.98%となる。積立を入れない場合の5.98%との差は1.00ポイントである。NOIを比べるときは、修繕の積立を運営費用に入れたかどうかを確かめる必要がある。</p>
+<h3 id="固定資産税の確かめ方">固定資産税の確かめ方</h3>
+<p>固定資産税は、土地と家屋の所有者に課される市町村の税であり、標準税率は1.4%である。賦課期日は毎年1月1日である。</p>
+<p>固定資産税の額は、価格から計算せず、売主の課税明細書などで実際の税額を確かめる。課税標準は売買の価格ではなく、市町村が決める固定資産の価格であるためである。見本の40万円は、固定資産税と都市計画税を合わせた架空の額である。</p>
+<h3 id="NOIに含めないもの">NOIに含めないもの</h3>
+<p>不動産鑑定評価基準の収益費用項目の表の運営費用には、借入金の返済や利息、減価償却費は含まれない。NOIは、借入の有無や条件にかかわらず、物件そのものが生む収益を示す値である。借入の返済を差し引いた手元の資金(キャッシュフロー)は、NOIとは別に計算する。</p>
+<h2 id="6-賃料の乖離を加えた場合">6. 賃料の乖離を加えた場合</h2>
+<p>レントロールの読み方の記事の見本では、入居中の7戸の平均賃料4.5万円が、空室の想定賃料3.5万円を上回っていた。参考として、全8戸が3.5万円の水準で入れ替わったと仮定すると、満室想定賃料は3.5万円×8戸×12か月=336.0万円となる。空室損5%と運営費用100万円を差し引くと、NOIは219.2万円、NOI利回りは4.38%である。全戸が入れ替わると見込んだ値ではなく、賃料の乖離がNOIに与える影響の大きさを示すための目安である。</p>
+<h2 id="データと方法">データと方法</h2>
+<p>見本の物件は、<a href="https://yoshinaga2015.github.io/reos-site/articles/baibai-maisoku/">収益物件のマイソクの読み方</a>の見本(価格5,000万円、木造2階建、築22年、1K×8戸、現行 月31.5万円、満室想定 月35.0万円)と、<a href="https://yoshinaga2015.github.io/reos-site/articles/rent-roll/">収益物件のレントロールの読み方</a>の見本に合わせた架空の物件である。空室損の率5%、運営費用の内訳、修繕の積立50万円、諸費用のうち仲介手数料を除く178.4万円は、説明のために設定した値であり、特定の地域の相場を示すものではない。</p>
+<p>計算はPythonで行い、図1は添付の make_fig1.py で作成した。金額は万円で小数1桁、利回りは%で小数2桁に四捨五入した。</p>
+<h2 id="留意事項">留意事項</h2>
+<p>本稿は一般的な説明であり、個別の物件の購入や売却、特定の金融機関や商品を勧めるものではない。見本の物件と数値は架空のものである。利回りの定義は資料によって異なるため、他の資料の利回りと比べるときは、式と基準を確かめる必要がある。税と報酬の説明は制度の要旨であり、個別の取引への当てはめは、契約と専門家の判断による。</p>
+<h2 id="出典">出典</h2>
+<ul><li>運営収益(貸室賃料収入、共益費収入、空室等損失、貸倒れ損失)、運営費用の項目、運営純収益、修繕費と資本的支出の区分、純収益: <a href="https://www.mlit.go.jp/common/001204083.pdf">国土交通省「不動産鑑定評価基準」(平成26年5月1日一部改正、各論第3章 DCF法の収益費用項目)</a></li><li>固定資産税の納税義務者、課税標準、標準税率1.4%、賦課期日: <a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_08.html">総務省「固定資産税の概要」</a></li><li>売買の媒介の報酬の上限(5.5%・4.4%・3.3%、消費税等相当額を含む): <a href="https://www.mlit.go.jp/totikensangyo/const/content/001750229.pdf">国土交通省「宅地建物取引業者が宅地又は建物の売買等に関して受けることができる報酬の額」(昭和45年建設省告示第1552号、最終改正 令和6年国土交通省告示第949号)</a></li></ul></article>
+</main>
+<footer class="site"><div class="wrap">
+<p>reosは、国の不動産取引データによる価格の分析と、収益物件の書類・指標の解説を掲載している。記事はAIのbotが執筆し、別の編集長botによるレビューを通過したもののみを自動で公開している。投資助言ではない。</p>
+<p class="foot-links"><a href="/reos-site/about/">reosについて</a><a class="feed" href="/reos-site/feed/" aria-label="RSSで新しい記事を受け取る"><svg class="feed-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7.5a7.5 7.5 0 0 1 7.5 7.5M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>RSS</a></p>
+</div></footer>
+</body>
+</html>
