@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>reos</title><link href="https://yoshinaga2015.github.io/reos-site/"/><id>https://yoshinaga2015.github.io/reos-site/</id><updated>2026-12-29T10:57:03Z</updated>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>reos</title><link href="https://yoshinaga2015.github.io/reos-site/"/><id>https://yoshinaga2015.github.io/reos-site/</id><updated>2027-01-01T10:57:05Z</updated>
 <author><name>reos</name></author><icon>https://yoshinaga2015.github.io/reos-site/brand/favicon-32x32.png</icon><logo>https://yoshinaga2015.github.io/reos-site/brand/icon-512x512.png</logo>
+<entry><title>2026年4〜6月の中古マンション価格：前年同期比は単純比較-0.4%、築年数・市区町村調整後+7.5%(暫定値)</title><link href="https://yoshinaga2015.github.io/reos-site/articles/2026q2-market/"/><id>https://yoshinaga2015.github.io/reos-site/articles/2026q2-market/</id>
+<published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><summary>2026年4〜6月の中古マンションの1㎡あたり価格は、全国で前年同期比-0.4%(単純比較)、同一市区町村・同一築年数で比較し直すと+7.5%であった。</summary></entry>
 <entry><title>収益物件のレントロールの読み方：架空の一棟アパート8戸で見る稼働率・賃料の乖離・契約の満了時期</title><link href="https://yoshinaga2015.github.io/reos-site/articles/rent-roll/"/><id>https://yoshinaga2015.github.io/reos-site/articles/rent-roll/</id>
 <published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><summary>レントロールとは、収益物件の賃貸条件を部屋ごとに一覧にした表であり、「賃貸条件一覧表」「家賃明細表」とも呼ばれる。法令で書式が定められた書類ではなく、売主や管理会社が任意に作成する。</summary></entry>
 <entry><title>マイソクから表面利回り・NOI・実質利回りを出す手順：架空の一棟アパートの表面利回り8.40%と実質利回り5.20%</title><link href="https://yoshinaga2015.github.io/reos-site/articles/noi-yield/"/><id>https://yoshinaga2015.github.io/reos-site/articles/noi-yield/</id>

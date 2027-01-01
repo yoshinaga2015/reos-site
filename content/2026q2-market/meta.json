@@ -1,0 +1,9 @@
+{
+ "kind": "market",
+ "key": "2026q2-market",
+ "quarter": "2026Q2",
+ "version": "ded76a3fbc8a829ea1dac36b4a0afc1f9e03a0a0",
+ "source": "bot/report/20270101-market-2026Q2:drafts/20270101-market-2026Q2/article.md",
+ "published": "2027-01-01",
+ "provisional": false
+}
